@@ -12,7 +12,7 @@ Default five-role vocabulary, label strings equal to their role names. See `docs
 
 ### Domain docs
 
-Single-context: `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
