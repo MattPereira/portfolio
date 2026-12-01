@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint:boundaries": "depcruise src",
+    "check": "pnpm typecheck && pnpm lint && pnpm lint:boundaries && pnpm test"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -30,6 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "dependency-cruiser": "^18.9.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.3",
     "tailwindcss": "^4",

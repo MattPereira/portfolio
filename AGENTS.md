@@ -1,5 +1,9 @@
 # Portfolio
 
+## Modules
+
+Modules are deep modules: see [src/modules/README.md](./src/modules/README.md) before adding or importing one. Run `pnpm check` before committing.
+
 ## Verifying in a browser
 
 agent-browser lets you drive a real browser through the site from the
