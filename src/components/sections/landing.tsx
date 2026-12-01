@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { owner } from "@/lib/site-content";
+import { owner } from "@/content/site";
 import { SocialLinks } from "@/components/social-links";
 
 export function Landing() {

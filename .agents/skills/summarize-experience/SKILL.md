@@ -4,11 +4,11 @@ description: Rewrite the Experience section's role summaries from the resume.
 disable-model-invocation: true
 ---
 
-Reseed `src/lib/experience.ts` from the resume: the three most recent roles, each as one paragraph.
+Reseed `src/content/roles.ts` from the resume: the three most recent roles, each as one paragraph.
 
 ## Fetch the resume
 
-`resumeUrl` in `src/lib/site-content.ts` is a Google Doc `/edit` link. Swap the trailing `/edit?...` for `/export?format=txt` and `curl -sL` it — the `/edit` URL returns the editor's HTML shell, not the document.
+`resumeUrl` in `src/content/site.ts` is a Google Doc `/edit` link. Swap the trailing `/edit?...` for `/export?format=txt` and `curl -sL` it — the `/edit` URL returns the editor's HTML shell, not the document.
 
 Completion: the plain-text EXPERIENCE section is on disk.
 

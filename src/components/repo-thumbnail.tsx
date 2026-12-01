@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Thumbnail } from "@/lib/repo-readme";
+import type { Thumbnail } from "@/modules/profile-readme/thumbnail";
 
 interface RepoThumbnailProps {
   thumbnail: Thumbnail;

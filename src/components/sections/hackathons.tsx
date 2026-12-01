@@ -1,7 +1,7 @@
 import { RepoThumbnail } from "@/components/repo-thumbnail";
 import { Section } from "@/components/section";
 import { Card, CardContent } from "@/components/ui/card";
-import { getHackathonWins } from "@/lib/hackathons";
+import { getHackathonWins } from "@/modules/profile-readme/hackathon-wins";
 
 export async function Hackathons() {
   const wins = await getHackathonWins();

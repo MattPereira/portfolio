@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { cubano, didactGothic } from "@/lib/fonts";
-import { owner, siteMetadata, siteUrl } from "@/lib/site-content";
+import { cubano, didactGothic } from "./fonts";
+import { owner, siteMetadata, siteUrl } from "@/content/site";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
