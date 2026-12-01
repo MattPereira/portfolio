@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { vi } from "vitest";
 
 /** Committed snapshots of the real READMEs, so tests break when their shape drifts. */
-export function fixture(path: string): string {
+function fixture(path: string): string {
   return readFileSync(new URL(`./fixtures/${path}`, import.meta.url), "utf8");
 }
 

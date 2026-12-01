@@ -40,6 +40,14 @@ describe("getHackathonWins", () => {
     });
   });
 
+  it("keeps every Proof Link rather than only the first", async () => {
+    stubGitHub(profileReadme, realRepos);
+
+    for (const win of await getHackathonWins()) {
+      expect(win.links).toHaveLength(3);
+    }
+  });
+
   it("takes the Thumbnail from whichever Proof Link is a repo", async () => {
     stubGitHub("### Hackathons\n\n- Win | [Site](https://e.com) | [Code](https://github.com/a/b) | Jan 2024", {
       "a/b": { main: "![hero](https://e.com/hero.png)" },

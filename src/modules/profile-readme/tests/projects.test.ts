@@ -53,6 +53,14 @@ describe("getProjects", () => {
     expect(second.thumbnail).toEqual({ light: hero, dark: hero });
   });
 
+  it("takes the Hero of a Repo README whose later images are committed screenshots", async () => {
+    stubGitHub(profileReadme, realRepos);
+    const [, , holdsight] = await getProjects();
+    const hero = "https://github.com/user-attachments/assets/a6b5ce5a-781f-4297-8a2b-49e957c6af2f";
+
+    expect(holdsight.thumbnail).toEqual({ light: hero, dark: hero });
+  });
+
   it("reads owner and repo from a URL with a trailing path", async () => {
     stubGitHub("### Projects\n\n- [H](https://github.com/MattPereira/holdsight/tree/main) – h");
 
@@ -137,11 +145,28 @@ describe("Project Thumbnails", () => {
     });
   });
 
+  it("resolves committed colour-scheme variants against the branch", async () => {
+    const markdown = `<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-black.svg">
+  <img alt="logo" src="assets/logo.svg">
+</picture>`;
+    const raw = "https://raw.githubusercontent.com/MattPereira/demo/main";
+
+    expect(await thumbnailFor(markdown)).toEqual({
+      light: `${raw}/assets/logo-black.svg`,
+      dark: `${raw}/assets/logo.svg`,
+    });
+  });
+
   it("reads main without asking for master", async () => {
     const fetched = stubGitHub(oneProject(), { "MattPereira/demo": { main: "![h](https://e.com/h.png)" } });
     await getProjects();
 
-    expect(fetched).not.toContain("https://raw.githubusercontent.com/MattPereira/demo/master/README.md");
+    expect(fetched).toEqual([
+      "https://raw.githubusercontent.com/MattPereira/MattPereira/main/README.md",
+      "https://raw.githubusercontent.com/MattPereira/demo/main/README.md",
+    ]);
   });
 
   it("falls back to master, resolving committed images against it", async () => {

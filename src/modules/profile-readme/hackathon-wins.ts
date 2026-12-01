@@ -1,6 +1,7 @@
 import { fetchProfileReadme } from "./lib/fetch-profile-readme";
 import { requireReadmeHeading } from "./lib/readme-heading";
-import { fetchRepoThumbnail, parseRepoRef, type RepoRef, type Thumbnail } from "./lib/repo-readme";
+import { fetchRepoThumbnail, parseRepoRef, type RepoRef } from "./lib/repo-readme";
+import type { Thumbnail } from "./thumbnail";
 
 export interface ProofLink {
   label: string;

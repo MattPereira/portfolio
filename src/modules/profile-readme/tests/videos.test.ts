@@ -32,6 +32,15 @@ describe("getVideos", () => {
     });
   });
 
+  it("derives every Thumbnail from the video id rather than the README", async () => {
+    stubGitHub(profileReadme);
+
+    for (const video of await getVideos()) {
+      expect(video.thumbnailUrl).toBe(`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`);
+      expect(profileReadme).not.toContain(video.thumbnailUrl);
+    }
+  });
+
   it("reads a youtu.be short link", async () => {
     stubGitHub("### Videos\n\n- [Short](https://youtu.be/kaz6duliRPA) – A short link");
 

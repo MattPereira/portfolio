@@ -1,3 +1,5 @@
+import type { Thumbnail } from "../thumbnail";
+
 /**
  * Reading a linked repo's own README, so a project thumbnail never has to be
  * maintained anywhere: it is an image that repo already shows near the top.
@@ -6,16 +8,6 @@
 export interface RepoRef {
   owner: string;
   repo: string;
-}
-
-/**
- * A repo hero is often a wordmark that only reads on one background, so a
- * README that ships both variants is carried through as both. `dark` equals
- * `light` when the README has only the one image.
- */
-export interface Thumbnail {
-  light: string;
-  dark: string;
 }
 
 interface RepoReadme {
