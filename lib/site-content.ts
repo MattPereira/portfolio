@@ -50,5 +50,5 @@ export const siteMetadata = {
   /** Longer title for link previews, where there is room for the role. */
   socialTitle: `${owner.name} | ${owner.role}`,
   description: owner.tagline,
-  ogImage: "/thumbnail.jpg",
+  ogImage: { url: "/thumbnail.png", width: 1044, height: 522, alt: owner.name },
 } as const;

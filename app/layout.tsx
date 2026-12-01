@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: siteMetadata.description,
     url: siteUrl,
     siteName: owner.name,
-    images: [{ url: siteMetadata.ogImage }],
+    images: [siteMetadata.ogImage],
     type: "website",
   },
   twitter: {
