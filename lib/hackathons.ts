@@ -1,5 +1,5 @@
 import { fetchProfileReadme } from "@/lib/profile-readme";
-import { requireSection } from "@/lib/readme";
+import { requireReadmeHeading } from "@/lib/readme";
 import { fetchRepoThumbnail, parseRepoRef, type RepoRef, type Thumbnail } from "@/lib/repo-readme";
 
 export interface ProofLink {
@@ -7,17 +7,17 @@ export interface ProofLink {
   url: string;
 }
 
-export interface HackathonSource {
+export interface HackathonWinSource {
   title: string;
   links: ProofLink[];
   date: string;
 }
 
-export interface Hackathon extends HackathonSource {
+export interface HackathonWin extends HackathonWinSource {
   /** Null when no proof link is a repo, or that repo's README has no image. */
   thumbnail: Thumbnail | null;
   /** The linked repo's name, or null when no proof link is a repo. */
-  projectName: string | null;
+  repoName: string | null;
 }
 
 const HACKATHONS_HEADING = "Hackathons";
@@ -25,7 +25,7 @@ const HACKATHONS_HEADING = "Hackathons";
 /** `- Title | [Label](url) | ... | Date`: plain title, any number of links, trailing date. */
 const LINK = /^\[([^\]]+)\]\(([^)]+)\)$/;
 
-function parseEntry(line: string): HackathonSource | null {
+function parseEntry(line: string): HackathonWinSource | null {
   const parts = line
     .replace(/^-\s+/, "")
     .split("|")
@@ -49,12 +49,12 @@ function parseEntry(line: string): HackathonSource | null {
   return { title, links, date };
 }
 
-export function parseHackathons(readme: string): HackathonSource[] {
-  const section = requireSection(readme, HACKATHONS_HEADING);
+export function parseHackathonWins(readme: string): HackathonWinSource[] {
+  const body = requireReadmeHeading(readme, HACKATHONS_HEADING);
 
-  if (section === "") return [];
+  if (body === "") return [];
 
-  return section
+  return body
     .split("\n")
     .map(line => line.trim())
     .filter(line => line.startsWith("-"))
@@ -62,7 +62,7 @@ export function parseHackathons(readme: string): HackathonSource[] {
       const entry = parseEntry(line);
 
       if (entry === null) {
-        console.error(`[readme] could not parse hackathon: ${line}`);
+        console.error(`[readme] could not parse hackathon win: ${line}`);
         return [];
       }
 
@@ -70,8 +70,8 @@ export function parseHackathons(readme: string): HackathonSource[] {
     });
 }
 
-export async function getHackathons(): Promise<Hackathon[]> {
-  const entries = parseHackathons(await fetchProfileReadme());
+export async function getHackathonWins(): Promise<HackathonWin[]> {
+  const entries = parseHackathonWins(await fetchProfileReadme());
 
   return Promise.all(
     entries.map(async entry => {
@@ -84,7 +84,7 @@ export async function getHackathons(): Promise<Hackathon[]> {
       return {
         ...entry,
         thumbnail: repo === undefined ? null : await fetchRepoThumbnail(repo),
-        projectName: repo?.repo ?? null,
+        repoName: repo?.repo ?? null,
       };
     }),
   );

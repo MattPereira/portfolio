@@ -29,7 +29,7 @@ describe("parseVideos", () => {
     }
   });
 
-  it("returns nothing when the Videos section is missing", () => {
+  it("returns nothing when the Videos README Heading is missing", () => {
     expect(parseVideos("### Projects\n\n- [A](https://example.com) – B")).toEqual([]);
   });
 

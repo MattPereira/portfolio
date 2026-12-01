@@ -1,5 +1,5 @@
 import { fetchProfileReadme } from "@/lib/profile-readme";
-import { parseLinkedListItems, requireSection, type LinkedListItem } from "@/lib/readme";
+import { parseLinkedListItems, requireReadmeHeading, type LinkedListItem } from "@/lib/readme";
 
 export interface Video extends LinkedListItem {
   youtubeId: string;
@@ -16,11 +16,11 @@ function extractYouTubeId(url: string): string | null {
 }
 
 export function parseVideos(readme: string): Video[] {
-  const section = requireSection(readme, VIDEOS_HEADING);
+  const body = requireReadmeHeading(readme, VIDEOS_HEADING);
 
-  if (section === "") return [];
+  if (body === "") return [];
 
-  return parseLinkedListItems(section).flatMap(item => {
+  return parseLinkedListItems(body).flatMap(item => {
     const youtubeId = extractYouTubeId(item.url);
 
     if (youtubeId === null) {

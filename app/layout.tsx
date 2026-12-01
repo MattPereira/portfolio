@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     description: siteMetadata.description,
     url: siteUrl,
     siteName: owner.name,
-    images: [siteMetadata.ogImage],
+    images: [siteMetadata.socialImage],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: siteMetadata.socialTitle,
     description: siteMetadata.description,
-    images: [siteMetadata.ogImage],
+    images: [siteMetadata.socialImage],
   },
   icons: {
     icon: [

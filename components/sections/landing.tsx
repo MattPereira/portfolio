@@ -21,7 +21,7 @@ export function Landing() {
             {owner.name}
           </h1>
           <h2 className="mb-4 text-center font-heading text-3xl sm:text-4xl xl:text-5xl lg:text-left">
-            {owner.role}
+            {owner.headline}
           </h2>
           <SocialLinks
             iconClassName="size-7"

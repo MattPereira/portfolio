@@ -21,7 +21,7 @@ export const siteUrl = "https://matt-pereira.vercel.app";
 
 export const owner = {
   name: "Matt Pereira",
-  role: "Software Engineer",
+  headline: "Software Engineer",
   tagline:
     "Full stack web3 developer specializing in decentralized finance integrations, developer tooling, and user interfaces.",
   photo: "/pfp.png",
@@ -48,7 +48,7 @@ export const siteMetadata = {
   /** Browser tab title: name only, so it stays readable in a narrow tab. */
   title: owner.name,
   /** Longer title for link previews, where there is room for the role. */
-  socialTitle: `${owner.name} | ${owner.role}`,
+  socialTitle: `${owner.name} | ${owner.headline}`,
   description: owner.tagline,
-  ogImage: { url: "/thumbnail.png", width: 1044, height: 522, alt: owner.name },
+  socialImage: { url: "/thumbnail.png", width: 1044, height: 522, alt: owner.name },
 } as const;

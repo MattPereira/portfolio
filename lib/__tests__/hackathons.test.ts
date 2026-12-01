@@ -1,19 +1,19 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseHackathons } from "@/lib/hackathons";
+import { parseHackathonWins } from "@/lib/hackathons";
 
 const readme = readFileSync(new URL("../__fixtures__/profile-readme.md", import.meta.url), "utf8");
 
-describe("parseHackathons", () => {
+describe("parseHackathonWins", () => {
   it("parses every entry in the real README, in README order", () => {
-    expect(parseHackathons(readme).map(entry => entry.title)).toEqual([
+    expect(parseHackathonWins(readme).map(entry => entry.title)).toEqual([
       "ETH Denver Bounty Winner",
       "Lukso Hackathon Bounty Winner",
     ]);
   });
 
   it("reads the title, every labelled link, and the trailing date", () => {
-    const [first] = parseHackathons(readme);
+    const [first] = parseHackathonWins(readme);
 
     expect(first).toEqual({
       title: "ETH Denver Bounty Winner",
@@ -30,16 +30,16 @@ describe("parseHackathons", () => {
   });
 
   it("keeps every proof link rather than only the first", () => {
-    for (const entry of parseHackathons(readme)) {
+    for (const entry of parseHackathonWins(readme)) {
       expect(entry.links).toHaveLength(3);
     }
   });
 
-  it("returns nothing when the Hackathons section is missing", () => {
-    expect(parseHackathons("### 🎥 Videos\n\n- [A](https://example.com) – B")).toEqual([]);
+  it("returns nothing when the Hackathons README Heading is missing", () => {
+    expect(parseHackathonWins("### 🎥 Videos\n\n- [A](https://example.com) – B")).toEqual([]);
   });
 
   it("skips a line with no links rather than inventing an entry", () => {
-    expect(parseHackathons("### Hackathons\n\n- Just a note | Feb 2024")).toEqual([]);
+    expect(parseHackathonWins("### Hackathons\n\n- Just a note | Feb 2024")).toEqual([]);
   });
 });

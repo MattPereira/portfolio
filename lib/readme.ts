@@ -1,7 +1,7 @@
 /**
  * Shared parsing for the GitHub profile README, which is the single source of
  * truth for the README-sourced sections. Pure functions: fetching lives in
- * `lib/github.ts` so these stay testable against a committed snapshot.
+ * `lib/profile-readme.ts` so these stay testable against a committed snapshot.
  */
 
 export interface LinkedListItem {
@@ -29,7 +29,7 @@ function headingKey(text: string): string {
  * An absent heading yields empty content rather than throwing — a section with
  * nothing to show is a normal state, but see the callers: it is logged.
  */
-export function findSection(markdown: string, heading: string): string {
+export function findReadmeHeading(markdown: string, heading: string): string {
   const lines = markdown.split("\n");
   const start = lines.findIndex(line => {
     const match = line.match(HEADING);
@@ -45,22 +45,22 @@ export function findSection(markdown: string, heading: string): string {
 }
 
 /**
- * `findSection`, but a missing section is reported once here rather than in
- * every caller: each section owns a heading it expects the README to carry.
+ * `findReadmeHeading`, but a missing README Heading is reported once here rather
+ * than in every caller: each Section owns a heading it expects the README to carry.
  */
-export function requireSection(markdown: string, heading: string): string {
-  const section = findSection(markdown, heading);
+export function requireReadmeHeading(markdown: string, heading: string): string {
+  const body = findReadmeHeading(markdown, heading);
 
-  if (section === "") {
-    console.error(`[readme] no "${heading}" section found in the profile README`);
+  if (body === "") {
+    console.error(`[readme] no "${heading}" heading found in the profile README`);
   }
 
-  return section;
+  return body;
 }
 
-/** Every `- [Title](url) – Description` line in `section`, in README order. */
-export function parseLinkedListItems(section: string): LinkedListItem[] {
-  return section
+/** Every `- [Title](url) – Description` line in `body`, in README order. */
+export function parseLinkedListItems(body: string): LinkedListItem[] {
+  return body
     .split("\n")
     .map(line => line.trim())
     .filter(line => line !== "")

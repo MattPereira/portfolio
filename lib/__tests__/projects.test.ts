@@ -31,7 +31,7 @@ describe("parseProjects", () => {
     expect(second.repo).toEqual({ owner: "balancer", repo: "scaffold-balancer-v3" });
   });
 
-  it("returns nothing when the Projects section is missing", () => {
+  it("returns nothing when the Projects README Heading is missing", () => {
     expect(parseProjects("### 🎥 Videos\n\n- [A](https://example.com) – B")).toEqual([]);
   });
 
