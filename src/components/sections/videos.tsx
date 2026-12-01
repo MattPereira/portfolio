@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Section } from "@/components/section";
 import { Card, CardContent } from "@/components/ui/card";
-import { getVideos } from "@/lib/videos";
+import { getVideos } from "@/modules/profile-readme/videos";
 
 export async function Videos() {
   const videos = await getVideos();

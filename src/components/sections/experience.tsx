@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Section } from "@/components/section";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { roles } from "@/lib/experience";
+import { roles } from "@/content/roles";
 
 export function Experience() {
   return (

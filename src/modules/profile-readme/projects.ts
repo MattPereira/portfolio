@@ -1,8 +1,8 @@
-import { fetchProfileReadme } from "@/lib/profile-readme";
-import { parseLinkedListItems, requireReadmeHeading, type LinkedListItem } from "@/lib/readme";
-import { fetchRepoThumbnail, parseRepoRef, type RepoRef, type Thumbnail } from "@/lib/repo-readme";
+import { fetchProfileReadme } from "./lib/fetch-profile-readme";
+import { parseLinkedListItems, requireReadmeHeading, type LinkedListItem } from "./lib/readme-heading";
+import { fetchRepoThumbnail, parseRepoRef, type RepoRef, type Thumbnail } from "./lib/repo-readme";
 
-export interface ProjectSource extends LinkedListItem {
+interface ProjectSource extends LinkedListItem {
   repo: RepoRef;
 }
 
@@ -13,7 +13,7 @@ export interface Project extends ProjectSource {
 
 const PROJECTS_HEADING = "Projects";
 
-export function parseProjects(readme: string): ProjectSource[] {
+function parseProjects(readme: string): ProjectSource[] {
   const body = requireReadmeHeading(readme, PROJECTS_HEADING);
 
   if (body === "") return [];

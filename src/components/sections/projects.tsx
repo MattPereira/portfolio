@@ -1,7 +1,7 @@
 import { RepoThumbnail } from "@/components/repo-thumbnail";
 import { Section } from "@/components/section";
 import { Card, CardContent } from "@/components/ui/card";
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/modules/profile-readme/projects";
 
 export async function Projects() {
   const projects = await getProjects();

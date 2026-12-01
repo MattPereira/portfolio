@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { resumeUrl, sections } from "@/lib/site-content";
+import { resumeUrl, sections } from "@/content/site";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 

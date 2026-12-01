@@ -18,7 +18,7 @@ export interface Thumbnail {
   dark: string;
 }
 
-export interface RepoReadme {
+interface RepoReadme {
   markdown: string;
   /** The branch the markdown came from — a repo's own images hang off it. */
   branch: string;
@@ -71,7 +71,7 @@ export function parseRepoRef(url: string): RepoRef | null {
 }
 
 /** Every image source in the README, markdown and HTML alike, in document order. */
-export function findImageSrcs(markdown: string): string[] {
+function findImageSrcs(markdown: string): string[] {
   return [...markdown.matchAll(IMAGE)].map(match => (match[1] ?? match[2]).trim());
 }
 
@@ -81,7 +81,7 @@ export function findImageSrcs(markdown: string): string[] {
  * which are as often a deep interior screenshot as a hero, so picking them
  * first made one card look unlike the rest.
  */
-export function findThumbnailUrl(markdown: string): string | null {
+function findThumbnailUrl(markdown: string): string | null {
   return findImageSrcs(markdown).find(isAbsolute) ?? null;
 }
 
@@ -90,7 +90,7 @@ export function findThumbnailUrl(markdown: string): string | null {
  * `<img>` src it falls back to — which is what the image scan already returns,
  * so a chosen thumbnail can be looked up here without parsing twice.
  */
-export function findColorSchemeVariants(markdown: string): Map<string, Thumbnail> {
+function findColorSchemeVariants(markdown: string): Map<string, Thumbnail> {
   const variants = new Map<string, Thumbnail>();
 
   for (const [, inner] of markdown.matchAll(PICTURE)) {
@@ -110,7 +110,7 @@ export function findColorSchemeVariants(markdown: string): Map<string, Thumbnail
 }
 
 /** An image committed in the repo, resolved against the branch it was read from. */
-export function resolveImageUrl(src: string, { owner, repo }: RepoRef, branch: string): string {
+function resolveImageUrl(src: string, { owner, repo }: RepoRef, branch: string): string {
   const path = src.replace(/^\.?\//, "");
 
   return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`;
@@ -120,7 +120,7 @@ export function resolveImageUrl(src: string, { owner, repo }: RepoRef, branch: s
  * The repo's README from the first branch that has one, or null. A missing
  * README is a normal state for a linked repo; it just means no thumbnail.
  */
-export async function fetchRepoReadme({ owner, repo }: RepoRef): Promise<RepoReadme | null> {
+async function fetchRepoReadme({ owner, repo }: RepoRef): Promise<RepoReadme | null> {
   for (const branch of BRANCHES) {
     const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/README.md`;
 

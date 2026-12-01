@@ -1,13 +1,13 @@
-import { fetchProfileReadme } from "@/lib/profile-readme";
-import { requireReadmeHeading } from "@/lib/readme";
-import { fetchRepoThumbnail, parseRepoRef, type RepoRef, type Thumbnail } from "@/lib/repo-readme";
+import { fetchProfileReadme } from "./lib/fetch-profile-readme";
+import { requireReadmeHeading } from "./lib/readme-heading";
+import { fetchRepoThumbnail, parseRepoRef, type RepoRef, type Thumbnail } from "./lib/repo-readme";
 
 export interface ProofLink {
   label: string;
   url: string;
 }
 
-export interface HackathonWinSource {
+interface HackathonWinSource {
   title: string;
   links: ProofLink[];
   date: string;
@@ -49,7 +49,7 @@ function parseEntry(line: string): HackathonWinSource | null {
   return { title, links, date };
 }
 
-export function parseHackathonWins(readme: string): HackathonWinSource[] {
+function parseHackathonWins(readme: string): HackathonWinSource[] {
   const body = requireReadmeHeading(readme, HACKATHONS_HEADING);
 
   if (body === "") return [];

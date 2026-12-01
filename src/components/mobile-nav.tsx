@@ -11,7 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { resumeUrl, sections } from "@/lib/site-content";
+import { resumeUrl, sections } from "@/content/site";
 
 /** Matches the sheet's close transition so scrolling starts after the scroll lock lifts. */
 const CLOSE_DURATION_MS = 200;

@@ -1,4 +1,4 @@
-import { socials } from "@/lib/site-content";
+import { socials } from "@/content/site";
 import { socialIcons } from "@/components/social-icons";
 import { cn } from "@/lib/utils";
 

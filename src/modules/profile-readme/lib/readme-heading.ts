@@ -1,7 +1,7 @@
 /**
  * Shared parsing for the GitHub profile README, which is the single source of
  * truth for the README-sourced sections. Pure functions: fetching lives in
- * `lib/profile-readme.ts` so these stay testable against a committed snapshot.
+ * `fetch-profile-readme.ts` so these stay testable against a committed snapshot.
  */
 
 export interface LinkedListItem {
@@ -29,7 +29,7 @@ function headingKey(text: string): string {
  * An absent heading yields empty content rather than throwing — a section with
  * nothing to show is a normal state, but see the callers: it is logged.
  */
-export function findReadmeHeading(markdown: string, heading: string): string {
+function findReadmeHeading(markdown: string, heading: string): string {
   const lines = markdown.split("\n");
   const start = lines.findIndex(line => {
     const match = line.match(HEADING);
