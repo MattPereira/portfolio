@@ -35,7 +35,7 @@ export async function Projects() {
                     </div>
                   )}
                   <CardContent className="p-4">
-                    <h3 className="text-xl font-bold leading-tight group-hover:text-primary">
+                    <h3 className="text-xl font-bold leading-tight group-hover:text-muted-foreground">
                       {project.title}
                     </h3>
                     <p className="mt-2 text-base text-muted-foreground">{project.description}</p>

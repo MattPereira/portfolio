@@ -35,7 +35,7 @@ export async function Videos() {
                     className="aspect-video w-full rounded-t-xl object-cover lg:w-[45%] lg:rounded-l-xl lg:rounded-tr-none"
                   />
                   <CardContent className="p-4">
-                    <h3 className="text-xl font-bold leading-tight group-hover:text-primary">
+                    <h3 className="text-xl font-bold leading-tight group-hover:text-muted-foreground">
                       {video.title}
                     </h3>
                     <p className="mt-2 text-base text-muted-foreground">{video.description}</p>

@@ -5,7 +5,7 @@ import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
-  const linkClassName = "font-heading text-2xl hover:text-primary";
+  const linkClassName = "font-heading text-2xl hover:text-muted-foreground";
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
