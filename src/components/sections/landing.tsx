@@ -46,7 +46,7 @@ export function Landing() {
           <p className="max-w-xl text-[17px] leading-[1.68] text-foreground/70 sm:text-[18.5px]">{owner.tagline}</p>
           <div className="flex flex-wrap items-center gap-3">
             <a href={contactHref} target="_blank" rel="noreferrer" className={primaryButtonClass}>
-              Get in touch
+              Message me
             </a>
             <a href="#projects" className={secondaryButtonClass}>
               Browse my work <ArrowRight className="size-4" />
