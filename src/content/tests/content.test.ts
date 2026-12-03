@@ -38,6 +38,14 @@ describe("roles", () => {
     }
   });
 
+  it("back every Code Artifact with one of their repos", () => {
+    for (const role of roles.filter(hasDetailPage)) {
+      for (const { repo } of role.detail.highlights.flatMap(highlight => highlight.artifacts)) {
+        expect(role.repos, role.slug).toContain(repo);
+      }
+    }
+  });
+
   it("date with zero-padded YYYY-MM, so they sort as strings", () => {
     for (const { start, end } of roles) {
       expect(start).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);

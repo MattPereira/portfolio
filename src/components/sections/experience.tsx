@@ -15,7 +15,7 @@ export function Experience() {
             tag={`${role.employer} · ${formatRoleDates(role)}`}
             title={role.title}
             description={role.description}
-            href={hasDetailPage(role) ? `/roles/${role.slug}` : undefined}
+            link={hasDetailPage(role) ? { href: `/roles/${role.slug}`, external: false } : undefined}
           />
         ))}
       </ListPanel>

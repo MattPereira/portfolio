@@ -14,7 +14,7 @@ export function Projects() {
             tag={`Project · ${project.repo}`}
             title={project.title}
             description={project.description}
-            href={hasDetailPage(project) ? `/projects/${project.slug}` : undefined}
+            link={hasDetailPage(project) ? { href: `/projects/${project.slug}`, external: false } : undefined}
           />
         ))}
       </ListPanel>

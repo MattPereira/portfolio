@@ -13,7 +13,7 @@ export function Videos() {
             tag="Video · YouTube"
             title={video.title}
             description={video.description}
-            externalHref={video.url}
+            link={{ href: video.url, external: true }}
           />
         ))}
       </ListPanel>

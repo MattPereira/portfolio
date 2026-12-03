@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, FileText } from "lucide-react";
 import { owner, resumeUrl } from "@/content/site";
-import { primaryButton, secondaryButton } from "@/components/link-button";
+import { primaryButtonClass, secondaryButtonClass } from "@/components/class-names";
 import { SocialLinks } from "@/components/social-links";
 
 export function Landing() {
@@ -15,10 +15,10 @@ export function Landing() {
           <h1 className="font-heading text-[44px] leading-[1.05] sm:text-[56px] lg:text-[76px]">{owner.name}</h1>
           <p className="max-w-xl text-[17px] leading-[1.68] text-foreground/70 sm:text-[18.5px]">{owner.tagline}</p>
           <div className="flex flex-wrap items-center gap-3">
-            <a href="#projects" className={primaryButton}>
+            <a href="#projects" className={primaryButtonClass}>
               See my work
             </a>
-            <a href={resumeUrl} target="_blank" rel="noreferrer" className={secondaryButton}>
+            <a href={resumeUrl} target="_blank" rel="noreferrer" className={secondaryButtonClass}>
               <FileText className="size-4" /> Resume <ArrowRight className="size-4" />
             </a>
           </div>

@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { primaryButton, secondaryButton } from "@/components/link-button";
+import { monoLabelClass, primaryButtonClass, secondaryButtonClass } from "@/components/class-names";
 import type { CodeArtifact, Detail } from "@/content/types";
-
-const tag = "font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground";
 
 interface DetailPageProps {
   icon: ReactNode;
@@ -21,7 +19,7 @@ export function DetailPage({ icon, meta, title, detail }: DetailPageProps) {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             {icon}
             <div className="space-y-3">
-              <p className={tag}>{meta}</p>
+              <p className={monoLabelClass}>{meta}</p>
               <h1 className="font-heading text-4xl sm:text-5xl">{title}</h1>
               <p className="text-xl text-foreground/70">{detail.subtitle}</p>
             </div>
@@ -34,7 +32,7 @@ export function DetailPage({ icon, meta, title, detail }: DetailPageProps) {
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  className={i === 0 ? primaryButton : secondaryButton}
+                  className={i === 0 ? primaryButtonClass : secondaryButtonClass}
                 >
                   {link.label} <ArrowUpRight className="size-4" />
                 </a>

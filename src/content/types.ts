@@ -7,6 +7,9 @@
 /** `YYYY-MM`. */
 export type YearMonth = `${number}-${number}`;
 
+/** `owner/repo` on GitHub. */
+export type RepoName = `${string}/${string}`;
+
 export interface RoleLogo {
   src: string;
   alt: string;
@@ -21,8 +24,7 @@ export interface RoleLogo {
 export interface CodeArtifact {
   kind: "pr" | "issue" | "repo" | "commit";
   title: string;
-  /** `owner/repo` on GitHub. */
-  repo: string;
+  repo: RepoName;
   url: string;
 }
 
@@ -58,8 +60,8 @@ export interface Role {
   start: YearMonth;
   /** Null while the Role is current. */
   end: YearMonth | null;
-  /** `owner/repo`s whose PRs back this Role's Highlights. */
-  repos: string[];
+  /** Repos whose PRs back this Role's Highlights, confirmed by the Owner. */
+  repos: RepoName[];
   detail?: Detail;
 }
 
@@ -78,8 +80,7 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
-  /** `owner/repo` on GitHub. */
-  repo: string;
+  repo: RepoName;
   url: string;
   thumbnail: Thumbnail | null;
   detail?: Detail;

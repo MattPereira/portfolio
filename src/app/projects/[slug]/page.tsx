@@ -1,32 +1,23 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { DetailPage } from "@/components/detail-page";
 import { RepoThumbnail } from "@/components/repo-thumbnail";
 import { projects } from "@/content/projects";
 import { owner } from "@/content/site";
-import { hasDetailPage } from "@/lib/detail-page";
-
-type Props = { params: Promise<{ slug: string }> };
+import { detailPageParams, findDetailPageEntry, type DetailPageRouteProps } from "@/lib/detail-page";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.filter(hasDetailPage).map(({ slug }) => ({ slug }));
+  return detailPageParams(projects);
 }
 
-function findProject(slug: string) {
-  const project = projects.find(entry => entry.slug === slug);
-  if (project === undefined || !hasDetailPage(project)) notFound();
-  return project;
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = findProject((await params).slug);
+export async function generateMetadata({ params }: DetailPageRouteProps): Promise<Metadata> {
+  const project = findDetailPageEntry(projects, (await params).slug);
   return { title: `${project.title} | ${owner.name}`, description: project.description };
 }
 
-export default async function ProjectDetailPage({ params }: Props) {
-  const project = findProject((await params).slug);
+export default async function ProjectDetailPage({ params }: DetailPageRouteProps) {
+  const project = findDetailPageEntry(projects, (await params).slug);
 
   return (
     <DetailPage
