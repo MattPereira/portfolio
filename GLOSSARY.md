@@ -39,10 +39,6 @@ _Avoid_: Contribution, link
 **Fidelity Ladder**:
 The three levels of detail the Owner's work is described at: Resume, then portfolio, then Code Artifacts. Each level summarises the one above it.
 
-**README Heading**:
-A heading in the Profile README together with the entries under it; each one feeds one Section.
-_Avoid_: Section
-
 ### Content
 
 **Section**:
