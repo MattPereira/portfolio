@@ -136,9 +136,11 @@ async function HeroD() {
     <section id="landing" className="scroll-mt-16 py-12 lg:pt-28 lg:pb-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
         <div className="flex flex-col gap-6">
-          <p className={eyebrow}>{owner.headline}</p>
+          <p className="font-mono text-sm font-medium uppercase tracking-[0.12em] text-muted-foreground sm:text-base">
+            {owner.headline}
+          </p>
           <h1 className="font-heading text-[44px] leading-[1.05] sm:text-[56px] lg:text-[76px]">
-            Hi, I&apos;m {owner.name.split(" ")[0]}.
+            {owner.name}
           </h1>
           <p className="max-w-xl text-[17px] leading-[1.68] text-foreground/70 sm:text-[18.5px]">
             {owner.tagline}
@@ -158,14 +160,14 @@ async function HeroD() {
             ))}
           </dl>
         </div>
-        <div className="order-first mx-auto w-full max-w-xs rounded-[13px] border bg-card p-3 sm:max-w-sm lg:order-none lg:max-w-none">
+        <div className="order-first mx-auto w-full max-w-xs sm:max-w-sm lg:order-none lg:max-w-none">
           <Image
             src={owner.photo}
             alt={`Portrait of ${owner.name}`}
             width={500}
             height={500}
             priority
-            className="aspect-square w-full rounded-[9px] object-cover"
+            className="aspect-square w-full rounded-[13px] object-cover"
           />
         </div>
       </div>
