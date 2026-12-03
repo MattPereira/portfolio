@@ -1,6 +1,6 @@
 # Portfolio
 
-A personal portfolio site for its Owner. Most of its content is read live from the Owner's Profile README; the rest is written by hand from the Resume.
+A personal portfolio site for its Owner. Its content is the source of truth: generated at authoring time from the Resume and Code Artifacts, reviewed by the Owner, and used to write the Profile README.
 
 ## Language
 
@@ -21,7 +21,7 @@ _Avoid_: Job, position
 ### Sources
 
 **Profile README**:
-The README of the `MattPereira/MattPereira` repo, which GitHub shows on the Owner's profile page; the source of truth for Projects, Videos, and Hackathon Wins.
+The README of the `MattPereira/MattPereira` repo, which GitHub shows on the Owner's profile page; written from portfolio content, never read by the site.
 _Avoid_: README (unqualified), GitHub README, profile
 
 **Repo README**:
@@ -29,8 +29,15 @@ The README of a repo linked from a Project or Proof Link; read only to find that
 _Avoid_: Project README
 
 **Resume**:
-The Owner's resume document; the source the hand-written content (Roles, Headline) was seeded from.
+The Owner's resume document, hand-edited outside the portfolio; read (never written) when Roles are generated. The lowest rung of the Fidelity Ladder.
 _Avoid_: CV
+
+**Code Artifact**:
+A public repo, PR, issue, or commit by the Owner that backs a claim in the portfolio. The highest rung of the Fidelity Ladder.
+_Avoid_: Contribution, link
+
+**Fidelity Ladder**:
+The three levels of detail the Owner's work is described at: Resume, then portfolio, then Code Artifacts. Each level summarises the one above it.
 
 **README Heading**:
 A heading in the Profile README together with the entries under it; each one feeds one Section.
@@ -45,6 +52,14 @@ _Avoid_: Page, panel
 **Project**:
 A piece of the Owner's work listed under Projects in the Profile README, always linked to a GitHub repo.
 _Avoid_: App, repo
+
+**Detail Page**:
+A page of its own for one Role or Project, made of Highlights.
+_Avoid_: Case study, project page
+
+**Highlight**:
+One claim on a Detail Page, backed by the Code Artifacts listed under it.
+_Avoid_: Bullet, achievement
 
 **Video**:
 A YouTube video by the Owner listed under Videos in the Profile README.
