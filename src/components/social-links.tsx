@@ -3,14 +3,16 @@ import { socialIcons } from "@/components/social-icons";
 import { cn } from "@/lib/utils";
 
 export function SocialLinks({
+  className,
   iconClassName,
   linkClassName,
 }: {
+  className?: string;
   iconClassName?: string;
   linkClassName?: string;
 }) {
   return (
-    <ul className="flex items-center gap-3">
+    <ul className={cn("flex items-center gap-3", className)}>
       {socials.map(({ id, label, href }) => {
         const Icon = socialIcons[id];
         return (
