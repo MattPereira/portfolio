@@ -21,7 +21,7 @@ export function SocialLinks({
               rel="noreferrer"
               aria-label={label}
               className={cn(
-                "inline-flex items-center justify-center rounded-full transition-colors hover:text-muted-foreground",
+                "inline-flex items-center justify-center rounded-full transition-colors hover:text-primary",
                 linkClassName,
               )}
             >

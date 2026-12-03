@@ -27,7 +27,7 @@ export function MobileNav() {
   }
 
   const linkClassName =
-    "block py-2 font-heading text-2xl text-left hover:text-muted-foreground";
+    "block py-2 font-heading text-2xl text-left hover:text-primary";
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

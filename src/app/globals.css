@@ -48,42 +48,10 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Dark only. <html> also carries .dark so shadcn's dark: variants apply. */
 :root {
-  --background: #f1f2f5;
-  --foreground: #14161a;
-  --card: #fff;
-  --card-foreground: #14161a;
-  --popover: #fff;
-  --popover-foreground: #14161a;
-  --primary: #f5c451;
-  --primary-foreground: #191510;
-  --secondary: #14161a0d;
-  --secondary-foreground: #14161a;
-  --muted: #fbfbfc;
-  --muted-foreground: #14161a9e;
-  --accent: #eab534;
-  --accent-foreground: #191510;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #14161a1a;
-  --input: #14161a1a;
-  --ring: #f5c451;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  color-scheme: dark;
   --radius: 9px;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
   --background: #080808;
   --foreground: #f4f3f1;
   --card: #100f0e;

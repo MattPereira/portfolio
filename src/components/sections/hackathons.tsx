@@ -52,7 +52,7 @@ export async function Hackathons() {
                           href={link.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex w-full items-center justify-center rounded-lg px-3 py-1.5 text-base font-bold ring-2 ring-foreground/20 hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                          className="flex w-full items-center justify-center rounded-lg px-3 py-1.5 text-base font-bold ring-2 ring-foreground/20 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
                           {link.label}
                         </a>
