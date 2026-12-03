@@ -8,7 +8,7 @@ export function Experience() {
     <Section id="experience" title="Experience">
       <ul className="mx-auto grid max-w-4xl gap-6 lg:max-w-none lg:grid-cols-3">
         {roles.map(role => (
-          <li key={`${role.employer}-${role.title}`}>
+          <li key={role.slug}>
             <Card className="h-full ring-2 ring-foreground/20">
               <CardHeader className="flex flex-row items-center gap-4">
                 {/* Logos are dark artwork, so they get a light tile to stay legible in dark mode. */}
@@ -30,7 +30,7 @@ export function Experience() {
               </CardHeader>
 
               <CardContent>
-                <p className="text-base">{role.summary}</p>
+                <p className="text-base">{role.description}</p>
               </CardContent>
             </Card>
           </li>

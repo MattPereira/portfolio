@@ -66,8 +66,8 @@ the HTML before React attaches its `onClick`, so the first click can be a
 silent no-op. Poll for the click's effect and click again, rather than
 waiting a fixed time.
 
-**Content is fetched live.** Projects, Videos, and Hackathon Wins are read from
-the Profile README (revalidated on a timer), so their counts and text change when it
-does. Assert on structure, not exact copy.
+**Content changes with the collections.** Every Section renders from the
+typed content in `src/content/`, so counts and copy change whenever an entry
+is added or edited. Assert on structure, not exact copy.
 
 Close the browser with `agent-browser close` when you are done.
