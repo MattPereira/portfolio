@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,11 +19,15 @@ const CLOSE_DURATION_MS = 200;
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
   function goToSection(id: string) {
     setOpen(false);
     setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      const section = document.getElementById(id);
+      // Sections only exist on the homepage; elsewhere, e.g. a Detail Page, go there.
+      if (section === null) router.push(`/#${id}`);
+      else section.scrollIntoView({ behavior: "smooth" });
     }, CLOSE_DURATION_MS);
   }
 

@@ -5,6 +5,7 @@ import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
 import { videos } from "@/content/videos";
+import { hasDetailPage } from "@/lib/detail-page";
 
 const contentDir = fileURLToPath(new URL("..", import.meta.url));
 const publicDir = fileURLToPath(new URL("../../../public", import.meta.url));
@@ -34,6 +35,14 @@ describe("roles", () => {
     for (const [newer, older] of roles.slice(0, -1).map((role, i) => [role, roles[i + 1]])) {
       expect(newer.start >= older.start).toBe(true);
       if (newer.start === older.start) expect(older.end === null && newer.end !== null).toBe(false);
+    }
+  });
+
+  it("back every Code Artifact with one of their repos", () => {
+    for (const role of roles.filter(hasDetailPage)) {
+      for (const { repo } of role.detail.highlights.flatMap(highlight => highlight.artifacts)) {
+        expect(role.repos, role.slug).toContain(repo);
+      }
     }
   });
 
@@ -67,5 +76,56 @@ describe("images", () => {
 
   it.each(paths)("%s exists in public/", path => {
     expect(existsSync(`${publicDir}${path}`)).toBe(true);
+  });
+});
+
+describe("Detail Page predicate", () => {
+  const role = roles[0];
+  const project = projects[0];
+  const detail = {
+    subtitle: "Subtitle",
+    links: [],
+    lede: "Lede.",
+    stack: [],
+    highlights: [],
+  };
+
+  it("is false for an entry without Detail fields", () => {
+    expect(hasDetailPage({ ...role, detail: undefined })).toBe(false);
+    expect(hasDetailPage({ ...project, detail: undefined })).toBe(false);
+  });
+
+  it("is true for an entry with Detail fields", () => {
+    expect(hasDetailPage({ ...role, detail })).toBe(true);
+    expect(hasDetailPage({ ...project, detail })).toBe(true);
+  });
+});
+
+function wordCount(text: string): number {
+  return text.trim().split(/\s+/).length;
+}
+
+describe("Detail Pages", () => {
+  const withDetail = [...roles, ...projects].filter(hasDetailPage).map(entry => [entry.slug, entry] as const);
+
+  it.each(withDetail)("%s: has 3–6 Highlights", (_, { detail }) => {
+    expect(detail.highlights.length).toBeGreaterThanOrEqual(3);
+    expect(detail.highlights.length).toBeLessThanOrEqual(6);
+  });
+
+  it.each(withDetail)("%s: has 1–3 Code Artifacts per Highlight", (_, { detail }) => {
+    for (const { artifacts } of detail.highlights) {
+      expect(artifacts.length).toBeGreaterThanOrEqual(1);
+      expect(artifacts.length).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it.each(withDetail)("%s: keeps to the word caps", (_, { description, detail }) => {
+    expect(wordCount(description)).toBeLessThanOrEqual(25);
+    expect(wordCount(detail.lede)).toBeLessThanOrEqual(50);
+    for (const { heading, body } of detail.highlights) {
+      expect(wordCount(heading), heading).toBeLessThanOrEqual(8);
+      expect(wordCount(body), heading).toBeLessThanOrEqual(60);
+    }
   });
 });

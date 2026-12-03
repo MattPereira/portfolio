@@ -7,6 +7,9 @@
 /** `YYYY-MM`. */
 export type YearMonth = `${number}-${number}`;
 
+/** `owner/repo` on GitHub. */
+export type RepoName = `${string}/${string}`;
+
 export interface RoleLogo {
   src: string;
   alt: string;
@@ -15,6 +18,36 @@ export interface RoleLogo {
    * visual body, so object-contain renders it smaller than square marks beside it.
    */
   scale?: number;
+}
+
+/** A snapshot, taken at authoring time, of a public Code Artifact by the Owner. */
+export interface CodeArtifact {
+  kind: "pr" | "issue" | "repo" | "commit";
+  title: string;
+  repo: RepoName;
+  url: string;
+}
+
+export interface Highlight {
+  heading: string;
+  /** Plain text, no markdown. */
+  body: string;
+  artifacts: CodeArtifact[];
+}
+
+export interface DetailLink {
+  label: string;
+  url: string;
+}
+
+/** The fields a Detail Page is built from. An entry without them has no Detail Page. */
+export interface Detail {
+  subtitle: string;
+  /** Header buttons: the first is primary, the rest secondary. */
+  links: DetailLink[];
+  lede: string;
+  stack: string[];
+  highlights: Highlight[];
 }
 
 export interface Role {
@@ -27,6 +60,9 @@ export interface Role {
   start: YearMonth;
   /** Null while the Role is current. */
   end: YearMonth | null;
+  /** Repos whose PRs back this Role's Highlights, confirmed by the Owner. */
+  repos: RepoName[];
+  detail?: Detail;
 }
 
 /**
@@ -44,10 +80,10 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
-  /** `owner/repo` on GitHub. */
-  repo: string;
+  repo: RepoName;
   url: string;
   thumbnail: Thumbnail | null;
+  detail?: Detail;
 }
 
 export interface Video {
