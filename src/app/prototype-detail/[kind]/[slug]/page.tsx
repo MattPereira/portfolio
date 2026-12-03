@@ -14,7 +14,7 @@ export default async function Page({
   searchParams: Promise<{ variant?: string }>;
 }) {
   const { kind, slug } = await params;
-  const variant = (await searchParams).variant ?? "a";
+  const variant = (await searchParams).variant ?? "d";
   const d = findDetail(kind, slug);
   if (!d) notFound();
 

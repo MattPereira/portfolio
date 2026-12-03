@@ -13,6 +13,7 @@ import { ProtoStyle } from "@/components/proto-style";
 import type { CodeArtifact, Detail } from "./prototype-detail-data";
 
 export const detailVariants = [
+  { key: "d", name: "B header + A body (refined)" },
   { key: "a", name: "aihero article" },
   { key: "b", name: "case study + facts sidebar" },
   { key: "c", name: "evidence ledger" },
@@ -261,11 +262,59 @@ function VariantC({ d }: { d: Detail }) {
   );
 }
 
+// Owner feedback: B's header band (Back on its own row, link buttons inside the band), A's body, no "On this page".
+function VariantD({ d }: { d: Detail }) {
+  return (
+    <article>
+      <header className="border-b bg-card">
+        <div className="mx-auto max-w-6xl px-4 pt-6 pb-12 lg:pb-16">
+          <Back />
+          <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              <Icon src={d.icon} className="size-24 p-3" />
+              <div className="space-y-3">
+                <p className={tag}>
+                  {kindLabel(d)}
+                  {d.dates && <> · {d.dates}</>}
+                </p>
+                <h1 className="font-heading text-4xl font-bold tracking-[-0.03em] sm:text-5xl">{d.title}</h1>
+                <p className="text-xl text-foreground/70">{d.subtitle}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {d.links.map((l, i) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className={i === 0 ? primary : outline}>
+                  {l.label} <ArrowUpRight className="size-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
+      <div className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
+        <p className="text-[19px] leading-[1.6] text-foreground/70">{d.summary}</p>
+        <p className="mt-4 text-sm text-muted-foreground">{d.stack.join(" · ")}</p>
+        <div className="mt-12">
+          <Prose d={d} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function PrototypeDetail({ d, variant }: { d: Detail; variant: string }) {
   return (
     <>
       <ProtoStyle variant="d" />
-      {variant === "b" ? <VariantB d={d} /> : variant === "c" ? <VariantC d={d} /> : <VariantA d={d} />}
+      {variant === "b" ? (
+        <VariantB d={d} />
+      ) : variant === "c" ? (
+        <VariantC d={d} />
+      ) : variant === "a" ? (
+        <VariantA d={d} />
+      ) : (
+        <VariantD d={d} />
+      )}
     </>
   );
 }

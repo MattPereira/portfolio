@@ -5,7 +5,7 @@ import { PrototypeSections, layoutVariants } from "@/components/sections/prototy
 
 // PROTOTYPE (#13): Section layout variants via ?variant=, on style D from #18. Never merge.
 export default async function Home({ searchParams }: { searchParams: Promise<{ variant?: string }> }) {
-  const variant = (await searchParams).variant ?? "a";
+  const variant = (await searchParams).variant ?? "b";
   return (
     <>
       <PrototypeLanding variant="d" />
