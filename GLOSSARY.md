@@ -71,7 +71,7 @@ _Avoid_: Link, source
 ### Images
 
 **Thumbnail**:
-The image shown on a Project, Hackathon Win, or Video card.
+The image shown on a Project, Hackathon Win, or Video row.
 _Avoid_: Preview, cover
 
 **Hero**:

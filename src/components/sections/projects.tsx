@@ -1,43 +1,21 @@
-import { RepoThumbnail } from "@/components/repo-thumbnail";
+import { ListPanel, ListRow, ThumbnailMedia } from "@/components/list-row";
 import { Section } from "@/components/section";
-import { Card, CardContent } from "@/components/ui/card";
 import { projects } from "@/content/projects";
 
 export function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <ul className="grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ListPanel>
         {projects.map(project => (
-          <li key={project.slug}>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noreferrer"
-              className="group block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <Card className="h-full gap-0 overflow-hidden py-0 ring-2 ring-foreground/20">
-                {project.thumbnail !== null && (
-                  // Thumbnails come in any size, so the image fills a fixed
-                  // aspect box rather than driving the layout itself.
-                  <div className="relative aspect-video w-full overflow-hidden rounded-t-xl bg-muted">
-                    <RepoThumbnail
-                      thumbnail={project.thumbnail}
-                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                <CardContent className="p-4">
-                  <h3 className="text-xl font-bold leading-tight group-hover:text-primary">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-base text-muted-foreground">{project.description}</p>
-                </CardContent>
-              </Card>
-            </a>
-          </li>
+          <ListRow
+            key={project.slug}
+            media={<ThumbnailMedia thumbnail={project.thumbnail} />}
+            tag={`Project · ${project.repo}`}
+            title={project.title}
+            description={project.description}
+          />
         ))}
-      </ul>
+      </ListPanel>
     </Section>
   );
 }

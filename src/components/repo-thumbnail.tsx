@@ -4,7 +4,7 @@ import type { Thumbnail } from "@/content/types";
 interface RepoThumbnailProps {
   thumbnail: Thumbnail;
   sizes: string;
-  /** Fit and padding, which differ per card; the theme swap is handled here. */
+  /** Fit and padding, which differ per use; the theme swap is handled here. */
   className: string;
 }
 
@@ -13,7 +13,7 @@ interface RepoThumbnailProps {
  * light and dark sources — GitHub renders those per color scheme, and a
  * wordmark drawn for one background disappears on the other. Both variants are
  * rendered and toggled by class rather than picked at request time, since the
- * theme is only known in the browser and these cards are server-rendered.
+ * theme is only known in the browser and these rows are server-rendered.
  */
 export function RepoThumbnail({ thumbnail, sizes, className }: RepoThumbnailProps) {
   if (thumbnail.light === thumbnail.dark) {
