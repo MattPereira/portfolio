@@ -170,7 +170,8 @@ html[data-proto-style="b"] {
   --input: #ffffff14;
 }
 html[data-proto-style="a"],
-html[data-proto-style="b"] {
+html[data-proto-style="b"],
+html[data-proto-style="d"] {
   --site-heading: var(--font-dm-sans);
 }
 html[data-proto-style="c"] {
@@ -178,10 +179,14 @@ html[data-proto-style="c"] {
 }
 /* DM Sans headings are bold with tight tracking; Cubano is single-weight. */
 html[data-proto-style="a"] .font-heading,
-html[data-proto-style="b"] .font-heading {
+html[data-proto-style="b"] .font-heading,
+html[data-proto-style="d"] .font-heading {
   font-weight: 700;
   letter-spacing: -0.03em;
 }
 html[data-proto-style="b"] [aria-label="Toggle theme"] {
   display: none;
+}
+html[data-proto-style="d"] section > div > h2.font-heading {
+  text-align: left;
 }

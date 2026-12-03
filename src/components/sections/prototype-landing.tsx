@@ -2,6 +2,8 @@
 //   A: aihero palette + DM Sans, light/dark toggle kept, centred hero.
 //   B: aihero palette + DM Sans, dark-only (toggle hidden), split hero with portrait card.
 //   C: aihero palette + DM Sans body, Cubano kept for headings, light/dark toggle, photo-led hero.
+//   D: B refined after Owner feedback: light/dark kept, 3 stats, socials in left column, image first on mobile,
+//      left-aligned Section headings.
 
 import Image from "next/image";
 import { ArrowRight, FileText } from "lucide-react";
@@ -9,11 +11,13 @@ import { roles } from "@/content/roles";
 import { owner, resumeUrl } from "@/content/site";
 import { SocialLinks } from "@/components/social-links";
 import { ProtoStyle } from "@/components/proto-style";
+import { getHackathonWins } from "@/modules/profile-readme/hackathon-wins";
 
 export const styleVariants = [
   { key: "a", name: "aihero, light+dark, centred hero" },
   { key: "b", name: "aihero, dark-only, split hero" },
   { key: "c", name: "Cubano headings + aihero palette" },
+  { key: "d", name: "B refined, light+dark" },
 ];
 
 const primary =
@@ -126,6 +130,49 @@ function HeroC() {
   );
 }
 
+async function HeroD() {
+  const wins = await getHackathonWins();
+  return (
+    <section id="landing" className="scroll-mt-16 py-12 lg:pt-28 lg:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+        <div className="flex flex-col gap-6">
+          <p className={eyebrow}>{owner.headline}</p>
+          <h1 className="font-heading text-[44px] leading-[1.05] sm:text-[56px] lg:text-[76px]">
+            Hi, I&apos;m {owner.name.split(" ")[0]}.
+          </h1>
+          <p className="max-w-xl text-[17px] leading-[1.68] text-foreground/70 sm:text-[18.5px]">
+            {owner.tagline}
+          </p>
+          <Buttons />
+          <SocialLinks iconClassName="size-5" linkClassName="size-9 -ml-1.5 text-muted-foreground hover:text-foreground" />
+          <dl className="grid max-w-md grid-cols-3 gap-4 border-t pt-6">
+            {[
+              ["579", "PRs authored"],
+              [String(roles.length), "Roles"],
+              [String(wins.length), "Hackathon wins"],
+            ].map(([n, label]) => (
+              <div key={label}>
+                <dt className={eyebrow}>{label}</dt>
+                <dd className="mt-1 font-heading text-3xl">{n}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="order-first mx-auto w-full max-w-xs rounded-[13px] border bg-card p-3 sm:max-w-sm lg:order-none lg:max-w-none">
+          <Image
+            src={owner.photo}
+            alt={`Portrait of ${owner.name}`}
+            width={500}
+            height={500}
+            priority
+            className="aspect-square w-full rounded-[9px] object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function PrototypeLanding({ variant }: { variant: string }) {
   const key = styleVariants.some(v => v.key === variant) ? variant : "a";
   return (
@@ -134,6 +181,7 @@ export function PrototypeLanding({ variant }: { variant: string }) {
       {key === "a" && <HeroA />}
       {key === "b" && <HeroB />}
       {key === "c" && <HeroC />}
+      {key === "d" && <HeroD />}
     </>
   );
 }
