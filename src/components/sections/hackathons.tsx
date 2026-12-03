@@ -11,7 +11,7 @@ export function Hackathons() {
           <ListRow
             key={win.slug}
             media={<ThumbnailMedia thumbnail={win.thumbnail} />}
-            tag={`Hackathon win · ${win.date}`}
+            tag={["Hackathon win", win.repoName, win.date].filter(Boolean).join(" · ")}
             title={win.title}
             extra={
               <ul className="flex flex-wrap gap-2">
