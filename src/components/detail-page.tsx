@@ -42,15 +42,16 @@ export function DetailPage({ icon, meta, title, detail }: DetailPageProps) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
-        <p className="text-[19px] leading-[1.6] text-foreground/70">{detail.lede}</p>
+      <div className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
+        {/* Paragraphs keep a readable line length; the artifact lists span the container. */}
+        <p className="max-w-4xl text-[19px] leading-[1.6] text-foreground/70">{detail.lede}</p>
         <p className="mt-4 text-sm text-muted-foreground">{detail.stack.join(" · ")}</p>
 
         <div className="mt-12 space-y-12">
           {detail.highlights.map(highlight => (
             <section key={highlight.heading} className="space-y-4">
               <h2 className="font-heading text-2xl">{highlight.heading}</h2>
-              <p className="text-[17px] leading-[1.75] text-foreground/85">{highlight.body}</p>
+              <p className="max-w-4xl text-[17px] leading-[1.75] text-foreground/85">{highlight.body}</p>
               <ul className="space-y-2">
                 {highlight.artifacts.map(artifact => (
                   <li key={artifact.url}>
