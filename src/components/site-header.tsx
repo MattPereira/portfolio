@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { resumeUrl, sections } from "@/content/site";
 import { MobileNav } from "@/components/mobile-nav";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   const linkClassName = "font-heading text-2xl hover:text-primary";
@@ -32,8 +31,6 @@ export function SiteHeader() {
             </li>
           </ul>
         </nav>
-
-        <ThemeToggle />
       </div>
     </header>
   );
