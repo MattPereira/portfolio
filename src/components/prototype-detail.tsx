@@ -262,14 +262,13 @@ function VariantC({ d }: { d: Detail }) {
   );
 }
 
-// Owner feedback: B's header band (Back on its own row, link buttons inside the band), A's body, no "On this page".
+// Owner feedback: B's header band (no Back, link buttons inside the band), A's body, no "On this page".
 function VariantD({ d }: { d: Detail }) {
   return (
     <article>
       <header className="border-b bg-card">
-        <div className="mx-auto max-w-6xl px-4 pt-6 pb-12 lg:pb-16">
-          <Back />
-          <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
               <Icon src={d.icon} className="size-24 p-3" />
               <div className="space-y-3">
