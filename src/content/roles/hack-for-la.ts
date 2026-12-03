@@ -9,4 +9,5 @@ export const hackForLa = {
     "Implemented Figma designs in React, TypeScript, and Sass for a volunteer matching platform, turning design handoffs into the interfaces volunteers used. Built front-end forms and fixed Express server bugs for a separate volunteer relationship management system, working across both its client interface and its Node server.",
   start: "2022-12",
   end: "2023-11",
+  repos: [],
 } satisfies Role;

@@ -17,6 +17,37 @@ export interface RoleLogo {
   scale?: number;
 }
 
+/** A snapshot, taken at authoring time, of a public Code Artifact by the Owner. */
+export interface CodeArtifact {
+  kind: "pr" | "issue" | "repo" | "commit";
+  title: string;
+  /** `owner/repo` on GitHub. */
+  repo: string;
+  url: string;
+}
+
+export interface Highlight {
+  heading: string;
+  /** Plain text, no markdown. */
+  body: string;
+  artifacts: CodeArtifact[];
+}
+
+export interface DetailLink {
+  label: string;
+  url: string;
+}
+
+/** The fields a Detail Page is built from. An entry without them has no Detail Page. */
+export interface Detail {
+  subtitle: string;
+  /** Header buttons: the first is primary, the rest secondary. */
+  links: DetailLink[];
+  lede: string;
+  stack: string[];
+  highlights: Highlight[];
+}
+
 export interface Role {
   /** Equals the entry's filename. */
   slug: string;
@@ -27,6 +58,9 @@ export interface Role {
   start: YearMonth;
   /** Null while the Role is current. */
   end: YearMonth | null;
+  /** `owner/repo`s whose PRs back this Role's Highlights. */
+  repos: string[];
+  detail?: Detail;
 }
 
 /**
@@ -48,6 +82,7 @@ export interface Project {
   repo: string;
   url: string;
   thumbnail: Thumbnail | null;
+  detail?: Detail;
 }
 
 export interface Video {

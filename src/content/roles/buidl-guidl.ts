@@ -9,4 +9,5 @@ export const buidlGuidl = {
     "Built an interactive Scaffold-ETH tutorial dapp teaching developers to integrate Chainlink price feeds, VRF, and automation into smart contracts. Used the Ponder framework to index on-chain data, aggregating funding stream totals for display on the frontend. Mentored community members through technical blockers spanning smart contracts and dapp architecture.",
   start: "2023-11",
   end: "2024-07",
+  repos: [],
 } satisfies Role;

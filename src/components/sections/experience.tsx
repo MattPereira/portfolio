@@ -1,6 +1,7 @@
 import { ListPanel, ListRow, LogoMedia } from "@/components/list-row";
 import { Section } from "@/components/section";
 import { roles } from "@/content/roles";
+import { hasDetailPage } from "@/lib/detail-page";
 import { formatRoleDates } from "@/lib/role-dates";
 
 export function Experience() {
@@ -14,6 +15,7 @@ export function Experience() {
             tag={`${role.employer} · ${formatRoleDates(role)}`}
             title={role.title}
             description={role.description}
+            href={hasDetailPage(role) ? `/roles/${role.slug}` : undefined}
           />
         ))}
       </ListPanel>

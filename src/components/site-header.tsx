@@ -11,7 +11,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <MobileNav />
 
-        <Link href="#landing" aria-label="Back to top" className="hidden shrink-0 lg:block">
+        <Link href="/#landing" aria-label="Back to top" className="hidden shrink-0 lg:block">
           <Image src="/logo.svg" alt="" width={36} height={36} className="size-9 dark:invert" />
         </Link>
 
@@ -19,7 +19,7 @@ export function SiteHeader() {
           <ul className="flex items-center gap-6">
             {sections.map(({ id, label }) => (
               <li key={id}>
-                <Link href={`#${id}`} className={linkClassName}>
+                <Link href={`/#${id}`} className={linkClassName}>
                   {label}
                 </Link>
               </li>

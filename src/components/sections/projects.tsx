@@ -1,6 +1,7 @@
 import { ListPanel, ListRow, ThumbnailMedia } from "@/components/list-row";
 import { Section } from "@/components/section";
 import { projects } from "@/content/projects";
+import { hasDetailPage } from "@/lib/detail-page";
 
 export function Projects() {
   return (
@@ -13,6 +14,7 @@ export function Projects() {
             tag={`Project · ${project.repo}`}
             title={project.title}
             description={project.description}
+            href={hasDetailPage(project) ? `/projects/${project.slug}` : undefined}
           />
         ))}
       </ListPanel>
