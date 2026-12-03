@@ -13,7 +13,7 @@ export function Section({
   return (
     <section id={id} className="scroll-mt-16 py-12 lg:py-20">
       <div className="mx-auto max-w-6xl px-4">
-        <h2 className="mb-8 text-center font-heading text-4xl sm:text-5xl">{title}</h2>
+        <h2 className="mb-8 font-heading text-4xl sm:text-5xl">{title}</h2>
         {children}
       </div>
     </section>
