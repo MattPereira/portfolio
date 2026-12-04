@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,7 +31,7 @@ export function MobileNav() {
   }
 
   const linkClassName =
-    "block py-2 font-heading text-2xl text-left hover:text-primary";
+    "block py-2 font-heading text-2xl text-left hover:text-muted-foreground dark:hover:text-primary";
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -46,7 +45,6 @@ export function MobileNav() {
       <SheetContent side="left" className="w-3/4 sm:max-w-xs">
         <SheetHeader>
           <SheetTitle className="sr-only">Menu</SheetTitle>
-          <Image src="/logo.svg" alt="" width={36} height={36} className="size-9 dark:invert" />
         </SheetHeader>
 
         <nav aria-label="Sections" className="px-4">

@@ -32,6 +32,10 @@ agent-browser get count 'section[id]'
 # What does a Section say?
 agent-browser get text '#projects'
 
+# Does the theme toggle flip the class on <html>?
+agent-browser find role button click --name "Toggle theme"
+agent-browser eval "document.documentElement.classList.contains('dark')"
+
 # The mobile menu: shrink the viewport, open it, read its links.
 agent-browser set viewport 390 844
 agent-browser find role button click --name "Open menu"
@@ -52,7 +56,7 @@ refs; `-i` for interactive elements only), `set viewport`, `screenshot`,
 change you are reporting on trust.
 
 Screenshots are PR evidence: a before and an after for a change that shows in
-the UI. Check desktop and a mobile viewport for a visual change.
+the UI. Check both themes and a mobile viewport for a visual change.
 
 ## Things that will bite you
 
@@ -61,8 +65,8 @@ the mobile menu's nav share a label, so a CSS selector hits the hidden one
 first and `is visible` says `false` with the menu open. Use `snapshot -i` or
 `find role …` instead.
 
-**Hydration lags the server HTML.** The menu button is in
-the HTML before React attaches its `onClick`, so the first click can be a
+**Hydration lags the server HTML.** The theme toggle and menu button are in
+the HTML before React attaches their `onClick`, so the first click can be a
 silent no-op. Poll for the click's effect and click again, rather than
 waiting a fixed time.
 
