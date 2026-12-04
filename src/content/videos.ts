@@ -1,5 +1,7 @@
 import type { Video } from "./types";
 
+export const videosPlaylistUrl = "https://www.youtube.com/playlist?list=PLFKRKS7Isj-LPvafy-qMuRSlnIFYxHNJw";
+
 /** Shown in this order. */
 export const videos = [
   {

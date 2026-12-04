@@ -6,7 +6,7 @@ import { hackathonWins } from "@/content/hackathon-wins";
 export function Hackathons() {
   return (
     <Section id="hackathons" title="Hackathons">
-      <ListPanel>
+      <ListPanel split>
         {hackathonWins.map(win => (
           <ListRow
             key={win.slug}

@@ -10,7 +10,7 @@ export function Projects() {
         {projects.map(project => (
           <ListRow
             key={project.slug}
-            media={<ThumbnailMedia thumbnail={project.thumbnail} />}
+            media={<ThumbnailMedia thumbnail={project.thumbnail} className="w-44" sizes="176px" />}
             tag={`Project · ${project.repo}`}
             title={project.title}
             description={project.description}

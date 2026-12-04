@@ -41,9 +41,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
+          <div className="mx-auto flex w-full max-w-[1456px] flex-1 flex-col px-2">
+            <div className="flex flex-1 flex-col border-x bg-background">
+              <SiteHeader />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+            </div>
+          </div>
         </ThemeProvider>
       </body>
     </html>

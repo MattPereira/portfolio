@@ -6,6 +6,8 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-band: var(--band);
+  --color-gutter: var(--gutter);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-dm-sans);
   --font-heading: var(--font-dm-sans);
@@ -50,7 +52,10 @@
 
 :root {
   color-scheme: light;
-  --background: #f1f2f5;
+  --background: #fbfbfc;
+  /* Alternating Section tint and the area outside the framed page column. */
+  --band: #f1f2f5;
+  --gutter: #f1f2f5;
   --foreground: #14161a;
   --card: #fff;
   --card-foreground: #14161a;
@@ -60,7 +65,7 @@
   --primary-foreground: #191510;
   --secondary: #14161a0d;
   --secondary-foreground: #14161a;
-  --muted: #fbfbfc;
+  --muted: #f5f6f8;
   --muted-foreground: #14161a9e;
   --accent: #eab534;
   --accent-foreground: #191510;
@@ -86,7 +91,9 @@
 
 .dark {
   color-scheme: dark;
-  --background: #080808;
+  --background: #0b0b0b;
+  --band: #0e0e0d;
+  --gutter: #080808;
   --foreground: #f4f3f1;
   --card: #100f0e;
   --card-foreground: #f4f3f1;
@@ -96,7 +103,7 @@
   --primary-foreground: #191510;
   --secondary: #ffffff0d;
   --secondary-foreground: #f4f3f1;
-  --muted: #0b0b0b;
+  --muted: #0d0d0c;
   --muted-foreground: #f4f3f199;
   --accent: #eab534;
   --accent-foreground: #191510;
@@ -124,7 +131,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-gutter text-foreground;
   }
   html {
     @apply font-sans;

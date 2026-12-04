@@ -6,9 +6,13 @@ import { monoLabelClass } from "@/components/class-names";
 import { RepoThumbnail } from "@/components/repo-thumbnail";
 import type { RoleLogo, Thumbnail } from "@/content/types";
 
-/** The bordered panel every Section's rows sit in, one divider between each. */
-export function ListPanel({ children }: { children: ReactNode }) {
-  return <ul className="divide-y overflow-hidden rounded-[13px] border bg-card">{children}</ul>;
+/**
+ * The bordered panel every Section's rows sit in, one divider between each.
+ * `split` lays two rows side by side on wide screens; divide-x only suits exactly two.
+ */
+export function ListPanel({ children, split = false }: { children: ReactNode; split?: boolean }) {
+  const layout = split ? "grid divide-y lg:grid-cols-2 lg:divide-x lg:divide-y-0" : "divide-y";
+  return <ul className={`${layout} overflow-hidden rounded-[13px] border bg-card`}>{children}</ul>;
 }
 
 /** An external link opens in a new tab with an ↗ arrow; a page on this site gets a → arrow. */
@@ -70,8 +74,8 @@ export function ListRow({ media, tag, title, description, link, extra }: ListRow
 /** Role logos are dark artwork, so they get a light tile to stay legible on the dark theme. */
 export function LogoMedia({
   logo,
-  className = "size-14 p-2",
-  sizes = "56px",
+  className = "size-16 p-2",
+  sizes = "64px",
 }: {
   logo: RoleLogo;
   /** Size and padding of the tile; `sizes` should match its width. */
@@ -98,13 +102,22 @@ export function LogoMedia({
  * a wordmark or logo often enough that cropping one looks broken, so those are
  * fitted whole instead.
  */
-export function ThumbnailMedia({ thumbnail }: { thumbnail: Thumbnail | null }) {
+export function ThumbnailMedia({
+  thumbnail,
+  className = "w-36",
+  sizes = "144px",
+}: {
+  thumbnail: Thumbnail | null;
+  /** Width of the frame; `sizes` should match it. */
+  className?: string;
+  sizes?: string;
+}) {
   return (
-    <div className="relative hidden aspect-video w-36 shrink-0 overflow-hidden rounded-[9px] border bg-muted sm:block">
+    <div className={`relative hidden aspect-video shrink-0 overflow-hidden rounded-[9px] border bg-muted sm:block ${className}`}>
       {thumbnail !== null && (
         <RepoThumbnail
           thumbnail={thumbnail}
-          sizes="144px"
+          sizes={sizes}
           className={thumbnail.light.endsWith(".svg") ? "object-contain p-3" : "object-cover"}
         />
       )}

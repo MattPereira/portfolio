@@ -22,7 +22,7 @@ const contactHref = socials.find(({ id }) => id === "telegram")!.href;
 
 export function Landing() {
   return (
-    <section id="landing" className="scroll-mt-16 py-12 lg:pt-28 lg:pb-24">
+    <section id="landing" className="scroll-mt-16 border-b py-12 lg:pt-28 lg:pb-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
         <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
           <p className="font-mono text-base font-medium uppercase tracking-[0.12em] text-muted-foreground sm:text-lg">
