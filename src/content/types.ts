@@ -90,6 +90,8 @@ export interface Project {
   repo: RepoName;
   url: string;
   thumbnail: Thumbnail | null;
+  /** Show the repo's live GitHub star count beside its name. */
+  showStars?: boolean;
   detail?: Detail;
 }
 

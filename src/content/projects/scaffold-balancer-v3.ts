@@ -13,6 +13,7 @@ export const scaffoldBalancerV3 = {
     light: "/content/projects/scaffold-balancer-v3/thumbnail.png",
     dark: "/content/projects/scaffold-balancer-v3/thumbnail.png",
   },
+  showStars: true,
   detail: {
     subtitle: "A starter kit for building on top of Balancer v3",
     links: [
