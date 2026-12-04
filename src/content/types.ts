@@ -48,6 +48,13 @@ export interface Detail {
   lede: string;
   stack: string[];
   highlights: Highlight[];
+  /**
+   * The entry's Resume bullets as of the last generation run, verbatim from the
+   * md export, including bullets dropped for lack of a public Code Artifact. A
+   * re-run diffs the live Resume against these, so an Owner-declined bullet is
+   * not proposed again.
+   */
+  resumeBullets: string[];
 }
 
 export interface Role {

@@ -74,5 +74,13 @@ export const balancerLabs = {
         ],
       },
     ],
+    resumeBullets: [
+      "Built [liquidity pool creation UI](https://balancer.fi/create/step-1-type) abstracting complex pool configuration parameters into simple multi-step form",
+      "Created a Scaffold-ETH starter kit for prototyping custom pools and hooks on Balancer V3 (100+ github stars)",
+      "Implemented pool creation and liquidity operation features with unit and integration tests for the [Balancer SDK](https://github.com/balancer/b-sdk)",
+      "Strengthened reliability of [frontend monorepo](https://github.com/balancer/frontend-monorepo) CI pipeline by improving unit, integration and E2E test coverage",
+      "Produced developer documentation and [educational video series](https://www.youtube.com/playlist?list=PLFKRKS7Isj-LPvafy-qMuRSlnIFYxHNJw) covering how to build on Balancer’s stack",
+      "Reviewed ERC-4626 and rate provider smart contracts to ensure compatibility with the Balancer V3 vault",
+    ],
   },
 } satisfies Role;

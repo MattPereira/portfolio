@@ -88,6 +88,7 @@ describe("Detail Page predicate", () => {
     lede: "Lede.",
     stack: [],
     highlights: [],
+    resumeBullets: [],
   };
 
   it("is false for an entry without Detail fields", () => {
