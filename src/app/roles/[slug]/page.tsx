@@ -22,7 +22,7 @@ export default async function RoleDetailPage({ params }: DetailPageRouteProps) {
 
   return (
     <DetailPage
-      icon={<LogoMedia logo={role.logo} className="size-24 p-3" sizes="96px" />}
+      icon={<LogoMedia logo={role.logo} className="size-32 p-4" sizes="128px" />}
       meta={`Role · ${formatRoleDates(role)}`}
       title={role.title}
       detail={role.detail}
