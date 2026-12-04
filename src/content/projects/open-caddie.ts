@@ -1,13 +1,162 @@
 import type { Project } from "../types";
 
+const repo = "MattPereira/open-caddie";
+
 export const openCaddie = {
   slug: "open-caddie",
   title: "Open Caddie",
-  description: "A modern golf score keeper for match play and tournament coordination",
-  repo: "MattPereira/open-caddie",
+  description:
+    "Golf scorekeeping platform for match play, skins and tournaments, with club season standings and AI scorecard import.",
+  repo,
   url: "https://github.com/MattPereira/open-caddie",
   thumbnail: {
     light: "/content/projects/open-caddie/thumbnail.png",
     dark: "/content/projects/open-caddie/thumbnail.png",
+  },
+  detail: {
+    subtitle: "Track match play, skins games, tournament rounds, and season standings for golf clubs",
+    links: [
+      { label: "opencaddie.app", url: "https://opencaddie.app" },
+      { label: "GitHub", url: "https://github.com/MattPereira/open-caddie" },
+    ],
+    lede: "Golf scorekeeping platform covering match play, skins and tournaments, where clubs run seasons on their own points rules. Scorecard photos become course data and round scores through AI, with an eval harness measuring each model.",
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "PostgreSQL",
+      "Drizzle",
+      "Vercel AI SDK",
+      "Tailwind CSS",
+      "Vitest",
+      "Playwright",
+    ],
+    highlights: [
+      {
+        heading: "Match play, skins and tournaments",
+        body: "Built scoring for singles, three-ball, four-ball and skins on relative playing handicaps, with one write path for every Round scorecard and Pairings that let players score their own group.",
+        artifacts: [
+          {
+            kind: "pr",
+            title: "Matches: centralize Match Play, Skins and format policy",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/77",
+          },
+          {
+            kind: "pr",
+            title: "Rounds: one Scorer rule and one write path for Round scorecards",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/59",
+          },
+          {
+            kind: "pr",
+            title: "Pairings: pairing-mates may write each other's scores",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/50",
+          },
+        ],
+      },
+      {
+        heading: "Club seasons and standings",
+        body: "Gave clubs numbered seasons with their own points rules, and derived standings from the underlying rounds through a pure computation, so a corrected score reorders the table.",
+        artifacts: [
+          {
+            kind: "pr",
+            title: "Add Club-owned Season records alongside legacy fields",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/23",
+          },
+          {
+            kind: "pr",
+            title: "Deepen Season Standings behind a pure computeSeasonStandings",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/108",
+          },
+          {
+            kind: "pr",
+            title: "Season Standings audit fixes (#126 step 0)",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/127",
+          },
+        ],
+      },
+      {
+        heading: "AI scorecard import with evals",
+        body: "Automated capturing course data and round scores from scorecard photos, backed by an eval harness that scores model output against hand-checked scorecards so swapping models is a measured decision.",
+        artifacts: [
+          {
+            kind: "commit",
+            title: "add scorecard parsing spike with truth-based eval",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/commit/236b1a59bdc5c9771b023659ead0c7c2bb0e2a1c",
+          },
+          {
+            kind: "commit",
+            title: "upload scorecard image and parse tees data for previously existing courses",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/commit/7741f5673312d853dffdb6918ac3c654227cc683",
+          },
+          {
+            kind: "commit",
+            title: "Consolidate scorecard eval harness under evals/scorecard-import",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/commit/3191f576de2beb5dafc6ce35d0a6e373a2f57c9b",
+          },
+        ],
+      },
+      {
+        heading: "Deep modules with enforced boundaries",
+        body: "Restructured the app into deep modules whose entry points are enforced by dependency-cruiser, split by runtime, with tests arranged through those entry points.",
+        artifacts: [
+          {
+            kind: "pr",
+            title: "Deep modules vertical slice: enforce entry-point boundaries, migrate Season Standings",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/117",
+          },
+          {
+            kind: "pr",
+            title: "Split module entry points by runtime: index.ts (anywhere) + server.ts (server-only)",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/160",
+          },
+          {
+            kind: "pr",
+            title: "Arrange module tests through entry points (#151)",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/194",
+          },
+        ],
+      },
+      {
+        heading: "Isolated test databases and CI",
+        body: "Guarded tests to local databases with one per worker, added a Playwright end-to-end harness with golden-path tests, and split CI into static, unit and integration jobs.",
+        artifacts: [
+          {
+            kind: "pr",
+            title: "Test DB guardrails: local-only guard and per-worker test databases",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/115",
+          },
+          {
+            kind: "pr",
+            title: "Add Playwright e2e harness and golden-path tests",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/323",
+          },
+          {
+            kind: "pr",
+            title: "CI: split Checks into Static, Unit and Integration jobs; rename E2e to E2E",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/326",
+          },
+        ],
+      },
+    ],
+    resumeBullets: [
+      "Built a golf scorekeeping platform with multiplayer formats including match play, skins games, and tournaments",
+      "Created club organization tools to manage memberships, track season standings, and customize point scoring",
+      "Integrated AI workflows to automate capturing course data and round scores using image uploads",
+    ],
   },
 } satisfies Project;

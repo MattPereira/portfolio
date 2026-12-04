@@ -25,12 +25,16 @@ The README of the `MattPereira/MattPereira` repo, which GitHub shows on the Owne
 _Avoid_: README (unqualified), GitHub README, profile
 
 **Repo README**:
-The README of a repo linked from a Project or Proof Link; read only to find that entry's Thumbnail.
+The README of a repo linked from a Project or Proof Link; read to find that entry's Thumbnail, and as a source when a Project's Detail Page is generated.
 _Avoid_: Project README
 
 **Resume**:
-The Owner's resume document, hand-edited outside the portfolio; read (never written) when Roles are generated. The lowest rung of the Fidelity Ladder.
+The Owner's resume document, hand-edited outside the portfolio; read (never written) when Roles and Projects are generated. The lowest rung of the Fidelity Ladder.
 _Avoid_: CV
+
+**Resume Bullet**:
+One line of the Resume listed under a Role or Project; each seeds at most one Highlight.
+_Avoid_: Bullet (unqualified), point
 
 **Code Artifact**:
 A public repo, PR, issue, or commit by the Owner that backs a claim in the portfolio. The highest rung of the Fidelity Ladder.
