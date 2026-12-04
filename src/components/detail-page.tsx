@@ -15,31 +15,30 @@ export function DetailPage({ icon, meta, title, detail }: DetailPageProps) {
   return (
     <article>
       <header className="border-b bg-card">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            {icon}
+        <div className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-4 py-12 sm:flex-row sm:items-center sm:justify-between lg:py-16">
+          <div className="space-y-6">
             <div className="space-y-3">
               <p className={monoLabelClass}>{meta}</p>
               <h1 className="font-heading text-4xl sm:text-5xl">{title}</h1>
               <p className="text-xl text-foreground/70">{detail.subtitle}</p>
             </div>
+            {detail.links.length > 0 && (
+              <div className="flex flex-wrap gap-3">
+                {detail.links.map((link, i) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`${i === 0 ? primaryButtonClass : secondaryButtonClass} justify-center`}
+                  >
+                    {link.label} <ArrowUpRight className="size-4" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
-          {detail.links.length > 0 && (
-            // Stretched column: every button takes the widest one's width.
-            <div className="flex shrink-0 flex-col gap-3 sm:w-max">
-              {detail.links.map((link, i) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`${i === 0 ? primaryButtonClass : secondaryButtonClass} justify-center`}
-                >
-                  {link.label} <ArrowUpRight className="size-4" />
-                </a>
-              ))}
-            </div>
-          )}
+          {icon}
         </div>
       </header>
 

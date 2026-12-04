@@ -23,8 +23,8 @@ export default async function ProjectDetailPage({ params }: DetailPageRouteProps
     <DetailPage
       icon={
         project.thumbnail !== null && (
-          <div className="relative aspect-video w-56 shrink-0 overflow-hidden rounded-[9px] border bg-muted">
-            <RepoThumbnail thumbnail={project.thumbnail} sizes="224px" className="object-cover" />
+          <div className="relative aspect-video w-full shrink-0 overflow-hidden sm:w-96 rounded-[9px] border bg-muted">
+            <RepoThumbnail thumbnail={project.thumbnail} sizes="(min-width: 640px) 384px, 100vw" className="object-cover" />
           </div>
         )
       }
