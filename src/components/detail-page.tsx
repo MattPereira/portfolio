@@ -25,14 +25,15 @@ export function DetailPage({ icon, meta, title, detail }: DetailPageProps) {
             </div>
           </div>
           {detail.links.length > 0 && (
-            <div className="flex flex-wrap gap-3">
+            // Stretched column: every button takes the widest one's width.
+            <div className="flex shrink-0 flex-col gap-3 sm:w-max">
               {detail.links.map((link, i) => (
                 <a
                   key={link.url}
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  className={i === 0 ? primaryButtonClass : secondaryButtonClass}
+                  className={`${i === 0 ? primaryButtonClass : secondaryButtonClass} justify-center`}
                 >
                   {link.label} <ArrowUpRight className="size-4" />
                 </a>
