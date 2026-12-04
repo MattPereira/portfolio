@@ -26,7 +26,7 @@ DOM:
 ```bash
 agent-browser open http://localhost:3000/
 
-# Did every Section render? (landing, experience, projects, videos, hackathons)
+# Did every Section render? (landing, experience, projects, videos, hackathons, education)
 agent-browser get count 'section[id]'
 
 # What does a Section say?

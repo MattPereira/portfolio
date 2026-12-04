@@ -1,3 +1,4 @@
+import { Education } from "@/components/sections/education";
 import { Experience } from "@/components/sections/experience";
 import { Hackathons } from "@/components/sections/hackathons";
 import { Landing } from "@/components/sections/landing";
@@ -12,6 +13,7 @@ export default function Home() {
       <Projects />
       <Videos />
       <Hackathons />
+      <Education />
     </>
   );
 }

@@ -35,6 +35,7 @@ export const sections: SectionLink[] = [
   { id: "projects", label: "Projects" },
   { id: "videos", label: "Videos" },
   { id: "hackathons", label: "Hackathons" },
+  { id: "education", label: "Education" },
 ];
 
 export const socials: SocialLink[] = [

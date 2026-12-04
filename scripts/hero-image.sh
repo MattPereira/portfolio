@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Renders the dark-mode hero to two images:
 #   public/thumbnail.png  OG image, square corners (social sites crop and round it themselves)
-#   <banner-path>         Profile README banner, rounded transparent corners at 2x
+#   <banner-path>         repo README banner, rounded transparent corners at 2x
 #                         (GitHub strips CSS from READMEs, so the rounding must be in the image)
 # Needs `pnpm dev` running, agent-browser and ImageMagick.
 # Usage: scripts/hero-image.sh [banner-path] [url]

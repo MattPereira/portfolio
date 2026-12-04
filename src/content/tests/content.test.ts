@@ -1,10 +1,12 @@
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { credentials } from "@/content/credentials";
 import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
 import { videos } from "@/content/videos";
+import type { DateRange } from "@/content/types";
 import { hasDetailPage } from "@/lib/detail-page";
 
 const contentDir = fileURLToPath(new URL("..", import.meta.url));
@@ -30,14 +32,32 @@ describe("per-entry collections", () => {
   });
 });
 
-describe("roles", () => {
-  it("are ordered newest first, a current Role before any that ended", () => {
-    for (const [newer, older] of roles.slice(0, -1).map((role, i) => [role, roles[i + 1]])) {
-      expect(newer.start >= older.start).toBe(true);
-      if (newer.start === older.start) expect(older.end === null && newer.end !== null).toBe(false);
+/** Newest start first; on a tie, an ongoing entry, then the later end. */
+function isNewestFirst(newer: DateRange, older: DateRange): boolean {
+  if (newer.start !== older.start) return newer.start > older.start;
+  if (newer.end === null) return true;
+  return older.end !== null && newer.end >= older.end;
+}
+
+describe.each([
+  ["roles", roles],
+  ["credentials", credentials],
+] as const)("%s", (_, entries: readonly DateRange[]) => {
+  it("are ordered newest first, an ongoing entry before any that ended", () => {
+    for (const [newer, older] of entries.slice(0, -1).map((entry, i) => [entry, entries[i + 1]])) {
+      expect(isNewestFirst(newer, older)).toBe(true);
     }
   });
 
+  it("date with zero-padded YYYY-MM, so they sort as strings", () => {
+    for (const { start, end } of entries) {
+      expect(start).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+      if (end !== null) expect(end).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+    }
+  });
+});
+
+describe("roles", () => {
   it("back every Code Artifact with one of their repos", () => {
     for (const role of roles.filter(hasDetailPage)) {
       for (const { repo } of role.detail.highlights.flatMap(highlight => highlight.artifacts)) {
@@ -45,17 +65,11 @@ describe("roles", () => {
       }
     }
   });
-
-  it("date with zero-padded YYYY-MM, so they sort as strings", () => {
-    for (const { start, end } of roles) {
-      expect(start).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
-      if (end !== null) expect(end).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
-    }
-  });
 });
 
 describe("single-file collections", () => {
   it.each([
+    ["credentials", credentials],
     ["videos", videos],
     ["hackathon wins", hackathonWins],
   ] as const)("%s: slugs are unique", (_, entries) => {
@@ -67,7 +81,7 @@ describe("single-file collections", () => {
 
 describe("images", () => {
   const paths = [
-    ...roles.map(role => role.logo.src),
+    ...[...roles, ...credentials].map(entry => entry.logo.src),
     ...[...projects, ...hackathonWins].flatMap(entry =>
       entry.thumbnail === null ? [] : [entry.thumbnail.light, entry.thumbnail.dark],
     ),

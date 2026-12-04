@@ -1,6 +1,6 @@
 # Portfolio
 
-A personal portfolio site for its Owner. Its content is the source of truth: generated at authoring time from the Resume and Code Artifacts, reviewed by the Owner, and used to write the Profile README.
+A personal portfolio site for its Owner. Its content is the source of truth: generated at authoring time from the Resume and Code Artifacts, and reviewed by the Owner.
 
 ## Language
 
@@ -20,20 +20,16 @@ _Avoid_: Job, position
 
 ### Sources
 
-**Profile README**:
-The README of the `MattPereira/MattPereira` repo, which GitHub shows on the Owner's profile page; written from portfolio content, never read by the site.
-_Avoid_: README (unqualified), GitHub README, profile
-
 **Repo README**:
 The README of a repo linked from a Project or Proof Link; read to find that entry's Thumbnail, and as a source when a Project's Detail Page is generated.
-_Avoid_: Project README
+_Avoid_: Project README, README (unqualified)
 
 **Resume**:
 The Owner's resume document, hand-edited outside the portfolio; read (never written) when Roles and Projects are generated. The lowest rung of the Fidelity Ladder.
 _Avoid_: CV
 
 **Resume Bullet**:
-One line of the Resume listed under a Role or Project; each seeds at most one Highlight.
+One line of the Resume listed under a Role, Project, or Credential. Under a Role or Project it seeds at most one Highlight; under a Credential it is shown verbatim.
 _Avoid_: Bullet (unqualified), point
 
 **Code Artifact**:
@@ -46,11 +42,11 @@ The three levels of detail the Owner's work is described at: Resume, then portfo
 ### Content
 
 **Section**:
-A titled block on the page with its own anchor: Experience, Projects, Videos, or Hackathons.
+A titled block on the page with its own anchor: Experience, Projects, Videos, Hackathons, or Education.
 _Avoid_: Page, panel
 
 **Project**:
-A piece of the Owner's work listed under Projects in the Profile README, always linked to a GitHub repo.
+A piece of the Owner's work listed under Projects, always linked to a GitHub repo.
 _Avoid_: App, repo
 
 **Detail Page**:
@@ -62,7 +58,11 @@ One claim on a Detail Page, backed by the Code Artifacts listed under it.
 _Avoid_: Bullet, achievement
 
 **Video**:
-A YouTube video by the Owner listed under Videos in the Profile README.
+A YouTube video by the Owner listed under Videos.
+
+**Credential**:
+A course, certification, or degree the Owner completed, listed under Education.
+_Avoid_: Degree, Course, School
 
 **Hackathon Win**:
 An award the Owner won at a hackathon, backed by one or more Proof Links.

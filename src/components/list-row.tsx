@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { monoLabelClass } from "@/components/class-names";
 import { RepoThumbnail } from "@/components/repo-thumbnail";
-import type { RoleLogo, Thumbnail } from "@/content/types";
+import type { Logo, Thumbnail } from "@/content/types";
 
 /**
  * The bordered panel every Section's rows sit in, one divider between each.
@@ -74,13 +74,13 @@ export function ListRow({ media, tag, title, description, link, extra, stackOnMo
   );
 }
 
-/** Role logos are dark artwork, so they get a light tile to stay legible on the dark theme. */
+/** Role and Credential logos are dark artwork, so they get a light tile to stay legible on the dark theme. */
 export function LogoMedia({
   logo,
   className = "size-16 p-2",
   sizes = "64px",
 }: {
-  logo: RoleLogo;
+  logo: Logo;
   /** Size and padding of the tile; `sizes` should match its width. */
   className?: string;
   sizes?: string;
