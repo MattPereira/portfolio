@@ -30,12 +30,15 @@ interface ListRowProps {
   link?: RowLink;
   /** Sits under the title, e.g. Proof Link chips. */
   extra?: ReactNode;
+  /** On phones, put the media above the text instead of beside it. */
+  stackOnMobile?: boolean;
 }
 
 const rowClass = "flex items-center gap-4 p-4 sm:gap-5 sm:p-5";
+const stackedRowClass = "flex flex-col items-stretch gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5";
 const linkClass = `group ${rowClass} transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary`;
 
-export function ListRow({ media, tag, title, description, link, extra }: ListRowProps) {
+export function ListRow({ media, tag, title, description, link, extra, stackOnMobile = false }: ListRowProps) {
   const content = (
     <>
       {media}
@@ -51,7 +54,7 @@ export function ListRow({ media, tag, title, description, link, extra }: ListRow
   );
 
   if (link === undefined) {
-    return <li className={rowClass}>{content}</li>;
+    return <li className={stackOnMobile ? stackedRowClass : rowClass}>{content}</li>;
   }
 
   return (
@@ -98,7 +101,7 @@ export function LogoMedia({
 }
 
 /**
- * A 16:9 frame, hidden on phones so the text keeps the row's width. An SVG is
+ * A 16:9 frame, hidden on phones (unless `showOnMobile`) so the text keeps the row's width. An SVG is
  * a wordmark or logo often enough that cropping one looks broken, so those are
  * fitted whole instead.
  */
@@ -106,14 +109,16 @@ export function ThumbnailMedia({
   thumbnail,
   className = "w-36",
   sizes = "144px",
+  showOnMobile = false,
 }: {
   thumbnail: Thumbnail | null;
   /** Width of the frame; `sizes` should match it. */
   className?: string;
   sizes?: string;
+  showOnMobile?: boolean;
 }) {
   return (
-    <div className={`relative hidden aspect-video shrink-0 overflow-hidden rounded-[9px] border bg-muted sm:block ${className}`}>
+    <div className={`relative ${showOnMobile ? "" : "hidden sm:block"} aspect-video shrink-0 overflow-hidden rounded-[9px] border bg-muted ${className}`}>
       {thumbnail !== null && (
         <RepoThumbnail
           thumbnail={thumbnail}
