@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { roles } from "@/content/roles";
-import { owner, socials } from "@/content/site";
-import { primaryButtonClass } from "@/components/class-names";
+import { contactUrl, owner } from "@/content/site";
+import { primaryButtonClass, socialIconButtonClass } from "@/components/class-names";
 import { SocialLinks } from "@/components/social-links";
 import { cn } from "@/lib/utils";
 
@@ -18,8 +18,6 @@ const stats = [
   { value: "120+", label: "Stars on GitHub" },
 ];
 
-const contactHref = socials.find(({ id }) => id === "telegram")!.href;
-
 export function Landing() {
   return (
     <section id="landing" className="scroll-mt-16 border-b py-12 lg:pt-28 lg:pb-24">
@@ -32,7 +30,7 @@ export function Landing() {
           <p className="max-w-xl text-[17px] leading-[1.68] text-foreground/70 sm:text-[18.5px]">{owner.tagline}</p>
           <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row lg:justify-start">
             <a
-              href={contactHref}
+              href={contactUrl}
               target="_blank"
               rel="noreferrer"
               className={cn(primaryButtonClass, "w-full max-w-xs justify-center sm:w-auto")}
@@ -43,7 +41,7 @@ export function Landing() {
             <SocialLinks
               exclude={["telegram"]}
               iconClassName="size-6"
-              linkClassName="size-[46px] rounded-[9px] border border-foreground/20 text-muted-foreground hover:border-foreground/40 hover:bg-secondary hover:text-foreground"
+              linkClassName={socialIconButtonClass}
             />
           </div>
           <dl className="mt-4 grid w-full grid-cols-3 gap-4 border-t border-border pt-8 sm:max-w-xl">

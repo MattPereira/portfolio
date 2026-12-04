@@ -44,6 +44,9 @@ export const socials: SocialLink[] = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/-matt-pereira-/" },
 ];
 
+/** Where the Message me button goes. */
+export const contactUrl = socials.find(({ id }) => id === "telegram")!.href;
+
 export const siteMetadata = {
   /** Browser tab title: name only, so it stays readable in a narrow tab. */
   title: owner.name,

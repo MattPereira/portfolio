@@ -6,3 +6,6 @@ const buttonBase = "inline-flex h-[46px] items-center gap-2 rounded-[9px] px-5 t
 
 export const primaryButtonClass = `${buttonBase} bg-primary font-bold text-primary-foreground hover:bg-accent`;
 export const secondaryButtonClass = `${buttonBase} border border-foreground/20 font-medium hover:border-foreground/40 hover:bg-secondary`;
+
+export const socialIconButtonClass =
+  "size-[46px] rounded-[9px] border border-foreground/20 text-muted-foreground hover:border-foreground/40 hover:bg-secondary hover:text-foreground";
