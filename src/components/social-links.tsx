@@ -1,4 +1,4 @@
-import { socials } from "@/content/site";
+import { socials, type SocialId } from "@/content/site";
 import { socialIcons } from "@/components/social-icons";
 import { cn } from "@/lib/utils";
 
@@ -6,14 +6,16 @@ export function SocialLinks({
   className,
   iconClassName,
   linkClassName,
+  exclude = [],
 }: {
   className?: string;
   iconClassName?: string;
   linkClassName?: string;
+  exclude?: SocialId[];
 }) {
   return (
     <ul className={cn("flex items-center gap-3", className)}>
-      {socials.map(({ id, label, href }) => {
+      {socials.filter(({ id }) => !exclude.includes(id)).map(({ id, label, href }) => {
         const Icon = socialIcons[id];
         return (
           <li key={id}>
