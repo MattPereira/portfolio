@@ -1,34 +1,29 @@
 # Sources
 
-A Role reads the Resume and the Owner's PRs. A Project reads its Repo README, the Resume, and the Owner's PRs and commits in its repo. These are an entry's only sources.
+A Role reads the Resume and the Owner's PRs. A Project reads its Repo README, the Resume, and the Owner's PRs and commits in its repo.
+
+Both scripts print JSON. If either fails (no token, rate limit, private repo, network), stop and report the error to the Owner.
 
 ## Resume
 
-Run `pnpm --silent resume` for JSON containing all Roles and Projects, or select one with `pnpm --silent resume role "Balancer Labs"` / `pnpm --silent resume project "Open Caddie"`. Selection uses the Resume's employer or Project name, case-insensitively; list everything first when the name is unknown. A Project absent from the Resume has no Resume Bullets.
+Run `pnpm --silent resume role <slug>` or `pnpm --silent resume project <slug>`. For an entry with no file yet, pass the Resume's employer or Project name instead; `pnpm --silent resume` lists them all. A Project absent from the Resume returns empty `bullets`.
 
-The script (`scripts/resume.ts`, Node 22.18+) downloads the Markdown export using `resumeUrl` in `src/content/site.ts` and parses it. On failure, stop and report the error to the Owner.
-
-Use the returned `bullets` verbatim for `resumeBullets` and re-run comparisons; Markdown links are preserved.
+Use the returned `bullets` verbatim for `resumeBullets`; Markdown links are preserved. On a re-run the output adds `resumeDiff`; see [re-run.md](re-run.md).
 
 ## GitHub
-
-`scripts/github.ts` gathers every GitHub source as JSON. It reads the entry from `src/content/` and picks the mode itself: an entry with `detail` is a re-run, anything else a new entry. On failure (no token, rate limit, private repo), stop and report the error to the Owner.
 
 - `pnpm --silent github role <slug>`: the Owner's PRs, with `repos` (PR counts per repo) for a new entry.
 - `pnpm --silent github project <slug>`, or `<owner/repo>` for a Project with no file yet: the Owner's PRs in the repo, `commits` no merged PR carries, the raw `readme` and its `hero`.
 - `pnpm --silent github pr <url>`: one PR's full body and file list. Bodies elsewhere are cut to 400 characters; fetch the full one when a candidate's evidence hangs on it.
 
-Private PRs never appear (`privateDropped` counts them), so every returned PR and commit satisfies Public only.
-
-A new Role covers PRs created within its months, across every repo: work spans more than the employer's org. A re-run returns only work merged after `cutoff`; see [re-run.md](re-run.md).
+A new Role covers PRs created within its months, across every repo: work spans more than the employer's org.
 
 ### Ranking PRs
 
 Each PR carries signals; rank per candidate Highlight:
 
 - `merged` over unmerged;
-- `substantiveLines`: the diff with lockfiles and generated code removed;
-- `reviews`, `commits`, `closingIssues`;
+- `substantiveLines`, `reviews`, `commits`, `closingIssues`;
 - above all, the title and body read as evidence for the claim.
 
 Prefer PRs; use a commit as a Code Artifact only where no PR carries the work.

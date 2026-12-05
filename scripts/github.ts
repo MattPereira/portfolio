@@ -3,13 +3,7 @@ import { readdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { socials } from "../src/content/site.ts";
 import type { Project, RepoName, Role, YearMonth } from "../src/content/types.ts";
-
-interface Options {
-  /** Where `roles/<slug>.ts` and `projects/<slug>.ts` live. */
-  contentDir: string;
-}
-
-const defaultOptions: Options = { contentDir: new URL("../src/content", import.meta.url).pathname };
+import { defaultOptions, loadEntry, type Options } from "./entries.ts";
 
 function token() {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
@@ -84,16 +78,6 @@ export function findHero(markdown: string, base: string) {
 }
 
 const ownerLogin = new URL(socials.find(({ id }) => id === "github")!.href).pathname.slice(1);
-
-async function loadEntry<T extends Role | Project>(options: Options, collection: "roles" | "projects", slug: string) {
-  const file = pathToFileURL(`${options.contentDir}/${collection}/${slug}.ts`).href;
-  const exports: Record<string, T> = await import(file).catch(() => {
-    throw new Error(`No ${collection} entry with slug "${slug}" in ${options.contentDir}.`);
-  });
-  const entry = Object.values(exports).find((value) => value?.slug === slug);
-  if (!entry) throw new Error(`${file} exports no entry with slug "${slug}".`);
-  return entry;
-}
 
 function firstDay(month: YearMonth) {
   return `${month}-01`;

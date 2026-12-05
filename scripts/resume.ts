@@ -1,5 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { resumeUrl } from "../src/content/site.ts";
+import type { Project, Role } from "../src/content/types.ts";
+import { defaultOptions, loadEntry, type Options } from "./entries.ts";
 
 export function parseResume(markdown: string) {
   const lines = markdown.replace(/\\([|\-])/g, "$1").split(/\r?\n/).map(line => line.trimEnd());
@@ -54,22 +56,40 @@ export async function loadResume() {
   return parseResume(await response.text());
 }
 
-async function main(args: string[]) {
-  const [kind, name] = args;
-  if (args.length !== 0 && (args.length !== 2 || !["role", "project"].includes(kind) || !name.trim())) {
-    throw new Error('Usage: pnpm resume [role "Employer" | project "Name"]');
+/** Reworded bullets show up as one removed and one added. */
+export function diffBullets(stored: string[], live: string[]) {
+  return {
+    added: live.filter(bullet => !stored.includes(bullet)),
+    removed: stored.filter(bullet => !live.includes(bullet)),
+  };
+}
+
+const usage = 'Usage: pnpm --silent resume [role <slug|"Employer"> | project <slug|"Name">]';
+
+export async function runResume(args: string[], options: Options = defaultOptions) {
+  const [kind, target] = args;
+  if (args.length !== 0 && (args.length !== 2 || !["role", "project"].includes(kind) || !target.trim())) {
+    throw new Error(usage);
   }
   const resume = await loadResume();
   if (!kind) return resume;
+  const entry = await loadEntry<Role | Project>(options, kind === "role" ? "roles" : "projects", target).catch(() => undefined);
+  const name = entry ? ("employer" in entry ? entry.employer : entry.title) : target;
   const matches = kind === "role"
     ? resume.roles.filter(role => role.employer.toLowerCase() === name.toLowerCase())
     : resume.projects.filter(project => project.name.toLowerCase() === name.toLowerCase());
-  if (matches.length !== 1) throw new Error(`Expected one ${kind} named "${name}"; found ${matches.length}. Run pnpm resume to list entries.`);
-  return matches[0];
+  // An existing Project may be absent from the Resume: it then has no Resume Bullets.
+  const absentProject = kind === "project" && entry && !matches.length;
+  if (matches.length !== 1 && !absentProject) {
+    throw new Error(`Expected one ${kind} named "${name}"; found ${matches.length}. Run pnpm --silent resume to list entries.`);
+  }
+  const match = matches[0] ?? { name, heading: null, bullets: [] };
+  if (!entry?.detail) return match;
+  return { ...match, resumeDiff: diffBullets(entry.detail.resumeBullets, match.bullets) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main(process.argv.slice(2)).then(
+  runResume(process.argv.slice(2)).then(
     result => process.stdout.write(`${JSON.stringify(result, null, 2)}\n`),
     error => {
       console.error(error.message);

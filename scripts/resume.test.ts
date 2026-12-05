@@ -1,5 +1,8 @@
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { loadResume, parseResume } from "./resume.ts";
+import { diffBullets, loadResume, parseResume, runResume } from "./resume.ts";
+
+const contentDir = fileURLToPath(new URL("./fixtures/content", import.meta.url));
 
 const markdown = String.raw`**EXPERIENCE**  
 ---
@@ -79,5 +82,48 @@ describe("Resume download", () => {
   it("reports download failures", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Forbidden", { status: 403 })));
     await expect(loadResume()).rejects.toThrow("HTTP 403");
+  });
+});
+
+describe("Resume selection", () => {
+  const acmeMarkdown = markdown.replace("Another Org", "Acme").replace("* Shipped fixes", "* Shipped fixes\n* Fixed critical bugs");
+  const run = (args: string[]) => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(acmeMarkdown)));
+    return runResume(args, { contentDir });
+  };
+
+  it("selects by employer name or by an entry's slug", async () => {
+    const byName = await run(["role", "acme"]);
+    expect(byName).toMatchObject({ employer: "Acme", bullets: ["Shipped fixes", "Fixed critical bugs"] });
+    expect(await run(["role", "Example Labs"])).toMatchObject({ employer: "Example Labs" });
+    expect(byName).not.toHaveProperty("resumeDiff");
+  });
+
+  it("diffs a re-run's live bullets against its stored resumeBullets", async () => {
+    expect(await run(["role", "acme-rerun"])).toMatchObject({
+      employer: "Acme",
+      resumeDiff: { added: ["Fixed critical bugs"], removed: ["Fixed bugs"] },
+    });
+  });
+
+  it("gives an existing Project absent from the Resume no bullets", async () => {
+    expect(await run(["project", "widget"])).toEqual({
+      name: "Widget",
+      heading: null,
+      bullets: [],
+      resumeDiff: { added: [], removed: [] },
+    });
+  });
+
+  it("rejects an unknown name", async () => {
+    await expect(run(["role", "Nobody"])).rejects.toThrow("found 0");
+    await expect(run(["project", "Nothing"])).rejects.toThrow("found 0");
+  });
+});
+
+describe("Bullet diff", () => {
+  it("is empty when nothing changed and keeps Markdown text exact", () => {
+    expect(diffBullets(["A [b](https://x)"], ["A [b](https://x)"])).toEqual({ added: [], removed: [] });
+    expect(diffBullets(["A [b](https://x)"], ["A [b](https://y)"])).toEqual({ added: ["A [b](https://y)"], removed: ["A [b](https://x)"] });
   });
 });

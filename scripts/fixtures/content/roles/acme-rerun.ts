@@ -14,7 +14,7 @@ export const acmeRerun = {
     links: [],
     lede: "Fixture.",
     stack: [],
-    resumeBullets: [],
+    resumeBullets: ["Shipped fixes", "Fixed bugs"],
     highlights: [
       {
         heading: "Shipped things",
