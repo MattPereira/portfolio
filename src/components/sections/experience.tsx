@@ -10,9 +10,10 @@ export function Experience() {
       <ListPanel>
         {roles.map(role => (
           <ListRow
+            mobileLayout="header"
             key={role.slug}
             media={<LogoMedia logo={role.logo} />}
-            tag={`${role.employer} · ${formatDates(role)}`}
+            tag={[role.employer, formatDates(role)]}
             title={role.title}
             description={role.summary}
             link={hasDetailPage(role) ? { href: `/roles/${role.slug}`, external: false } : undefined}

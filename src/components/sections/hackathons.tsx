@@ -10,7 +10,7 @@ export function Hackathons() {
         {hackathonWins.map(win => (
           <ListRow
             key={win.slug}
-            stackOnMobile
+            mobileLayout="stack"
             media={
               <ThumbnailMedia
                 thumbnail={win.thumbnail}
@@ -19,7 +19,7 @@ export function Hackathons() {
                 sizes="(min-width: 1280px) 224px, (min-width: 640px) 160px, 100vw"
               />
             }
-            tag={["Hackathon", win.repoName, win.date].filter(Boolean).join(" · ")}
+            tag={["Hackathon", win.repoName, win.date].filter((part): part is string => part !== null)}
             title={win.title}
             extra={
               <ul className="flex flex-wrap gap-2">

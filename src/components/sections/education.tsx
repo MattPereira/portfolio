@@ -9,9 +9,10 @@ export function Education() {
       <ListPanel>
         {credentials.map(credential => (
           <ListRow
+            mobileLayout="header"
             key={credential.slug}
             media={<LogoMedia logo={credential.logo} />}
-            tag={`${credential.institution} · ${formatDates(credential)}`}
+            tag={[credential.institution, formatDates(credential)]}
             title={credential.title}
             extra={
               <ul className="list-disc space-y-1 pl-5 text-[15px] text-foreground/70">
