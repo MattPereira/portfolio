@@ -2,9 +2,10 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "resume": "node --experimental-default-type=module scripts/resume.ts",
-    "github": "node --experimental-default-type=module scripts/github.ts",
+    "resume": "node scripts/resume.ts",
+    "github": "node scripts/github.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
