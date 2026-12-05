@@ -5,7 +5,7 @@ export const acme = {
   title: "Engineer",
   employer: "Acme",
   logo: { src: "/content/roles/acme/logo.svg", alt: "Acme logo" },
-  description: "Fixture Role without a Detail Page.",
+  summary: "Fixture Role without a Detail Page.",
   start: "2024-06",
   end: "2024-08",
   repos: [],

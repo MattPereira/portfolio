@@ -5,8 +5,7 @@ export const hackForLa = {
   title: "Full Stack Developer",
   employer: "Hack For LA",
   logo: { src: "/content/roles/hack-for-la/logo.png", alt: "Hack For LA logo", scale: 1.25 },
-  description:
-    "Built Figma designs into React and TypeScript interfaces for a volunteer matching platform, plus forms and Express fixes for a volunteer management system.",
+  summary: "Turned Figma designs into working front ends for two Hack for LA volunteer platforms.",
   start: "2022-12",
   end: "2023-11",
   repos: ["hackforla/CivicTechJobs", "hackforla/VRMS", "hackforla/website"],

@@ -5,8 +5,7 @@ export const walletbeat = {
   title: "Open Source Contributor",
   employer: "Walletbeat",
   logo: { src: "/content/roles/walletbeat/logo.png", alt: "Walletbeat logo" },
-  description:
-    "Cut TypeScript type checking time by 87%, hardened CI and IPFS deploys, and fixed wallet rating logic with tests across wallet variants.",
+  summary: "Hardened Walletbeat's build pipeline and the logic behind its open wallet ratings.",
   start: "2026-08",
   end: null,
   repos: ["walletbeat/walletbeat"],

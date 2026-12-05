@@ -3,7 +3,7 @@ import type { Project } from "../../../../src/content/types.ts";
 export const widget = {
   slug: "widget",
   title: "Widget",
-  description: "Fixture Project with a Detail Page.",
+  summary: "Fixture Project with a Detail Page.",
   repo: "o/widget",
   url: "https://github.com/o/widget",
   thumbnail: null,

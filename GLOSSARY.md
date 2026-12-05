@@ -49,6 +49,10 @@ _Avoid_: Page, panel
 A piece of the Owner's work listed under Projects, always linked to a GitHub repo.
 _Avoid_: App, repo
 
+**Summary**:
+The one line of text on a Role or Project row. A Role's Summary states what the Owner owned there; it is not a list of the Role's Highlights.
+_Avoid_: Description, tagline, blurb
+
 **Detail Page**:
 A page of its own for one Role or Project, made of Highlights.
 _Avoid_: Case study, project page

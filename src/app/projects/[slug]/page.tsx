@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: DetailPageRouteProps): Promise<Metadata> {
   const project = findDetailPageEntry(projects, (await params).slug);
-  return { title: `${project.title} | ${owner.name}`, description: project.description };
+  return { title: `${project.title} | ${owner.name}`, description: project.summary };
 }
 
 export default async function ProjectDetailPage({ params }: DetailPageRouteProps) {

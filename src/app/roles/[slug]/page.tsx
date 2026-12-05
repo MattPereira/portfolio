@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: DetailPageRouteProps): Promise<Metadata> {
   const role = findDetailPageEntry(roles, (await params).slug);
-  return { title: `${role.title}, ${role.employer} | ${owner.name}`, description: role.description };
+  return { title: `${role.title}, ${role.employer} | ${owner.name}`, description: role.summary };
 }
 
 export default async function RoleDetailPage({ params }: DetailPageRouteProps) {

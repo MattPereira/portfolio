@@ -6,7 +6,7 @@ const commit = (sha: string) => `https://github.com/MattPereira/holdsight/commit
 export const holdsight = {
   slug: "holdsight",
   title: "HoldSight",
-  description:
+  summary:
     "Portfolio tracker unifying wallets, exchanges and brokerages, with allocation Plans, durable transaction sync and an OAuth-protected MCP server for AI agents.",
   repo,
   url: "https://github.com/MattPereira/holdsight",

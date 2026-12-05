@@ -5,7 +5,7 @@ const repo = "MattPereira/open-caddie";
 export const openCaddie = {
   slug: "open-caddie",
   title: "Open Caddie",
-  description:
+  summary:
     "Golf scorekeeping platform for match play, skins and tournaments, with club season standings and AI scorecard import.",
   repo,
   url: "https://github.com/MattPereira/open-caddie",

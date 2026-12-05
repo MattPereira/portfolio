@@ -5,8 +5,7 @@ export const balancerLabs = {
   title: "Software Engineer",
   employer: "Balancer Labs",
   logo: { src: "/content/roles/balancer-labs/logo.svg", alt: "Balancer Labs logo" },
-  description:
-    "Built balancer.fi's multi-step pool creation UI, SDK pool creation and liquidity operations, a Scaffold-ETH starter kit for v3 pools and hooks, and CI test coverage.",
+  summary: "Shipped Balancer v3 pool creation on balancer.fi and a starter kit for building on v3.",
   start: "2024-06",
   end: "2026-04",
   repos: [

@@ -5,7 +5,7 @@ export const acmeRerun = {
   title: "Engineer",
   employer: "Acme",
   logo: { src: "/content/roles/acme/logo.svg", alt: "Acme logo" },
-  description: "Fixture Role with a Detail Page.",
+  summary: "Fixture Role with a Detail Page.",
   start: "2024-06",
   end: "2025-02",
   repos: ["acme/app"],

@@ -57,7 +57,8 @@ These bind every field the run writes.
 
 - **Voice**: third person with the subject dropped: "Shipped pool creation in the SDK", not "I shipped" or "Matt shipped".
 - **Fidelity**: every claim traces to the Resume or to a chosen Code Artifact. A claim neither backs is cut.
-- **Caps** (words): card `description` ≤25, `lede` ≤50, Highlight `heading` ≤8, Highlight `body` ≤60. 3–6 Highlights per page, 1–3 Code Artifacts per Highlight. Count every field and rewrite any over its cap before the checkpoint.
+- **Caps** (words): card `summary` ≤15 for a Role, ≤25 for a Project, `lede` ≤50, Highlight `heading` ≤8, Highlight `body` ≤60. 3–6 Highlights per page, 1–3 Code Artifacts per Highlight. Count every field and rewrite any over its cap before the checkpoint.
+- **Summary**: a Role's Summary states, in one sentence, what the Owner owned there, naming the product so an unfamiliar employer gets its context. It is not a compressed `lede` or a join of Highlight headings: no comma lists, at most one "and". A metric appears only when it is the scope itself. The verb claims no more than the sources back: "Led" or "Owned" only where they show it. A Project's Summary says what the Project is.
 - **Public only**: every Code Artifact comes from `github` script output, which carries only public work, so a private title or URL never reaches the site.
 - **Role repos**: every Code Artifact on a Role is in that Role's `repos`.
 - **Plain text**: Highlight bodies carry no markdown.

@@ -5,7 +5,7 @@ const repo = "balancer/scaffold-balancer-v3";
 export const scaffoldBalancerV3 = {
   slug: "scaffold-balancer-v3",
   title: "Scaffold Balancer",
-  description:
+  summary:
     "Starter kit for prototyping custom liquidity pools and hooks contracts on Balancer v3, with Foundry deploy scripts and a Next.js pool operations playground.",
   repo,
   url: "https://github.com/balancer/scaffold-balancer-v3",

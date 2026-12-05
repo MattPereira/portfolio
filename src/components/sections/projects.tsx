@@ -47,7 +47,7 @@ async function ProjectRow({ project }: { project: Project }) {
             project.title
           )}
         </h3>
-        <p className="mt-4 max-w-prose text-base leading-relaxed text-foreground/70">{project.description}</p>
+        <p className="mt-4 max-w-prose text-base leading-relaxed text-foreground/70">{project.summary}</p>
         {detailHref && (
           <Link href={detailHref} className={cn(secondaryButtonClass, "mt-6")}>
             Read more

@@ -135,8 +135,9 @@ describe("Detail Pages", () => {
     }
   });
 
-  it.each(withDetail)("%s: keeps to the word caps", (_, { description, detail }) => {
-    expect(wordCount(description)).toBeLessThanOrEqual(25);
+  it.each(withDetail)("%s: keeps to the word caps", (slug, { summary, detail }) => {
+    const summaryCap = roles.some(role => role.slug === slug) ? 15 : 25;
+    expect(wordCount(summary)).toBeLessThanOrEqual(summaryCap);
     expect(wordCount(detail.lede)).toBeLessThanOrEqual(50);
     for (const { heading, body } of detail.highlights) {
       expect(wordCount(heading), heading).toBeLessThanOrEqual(8);

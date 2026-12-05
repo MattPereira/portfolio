@@ -5,8 +5,7 @@ export const buidlGuidl = {
   title: "Full Stack Developer",
   employer: "Buidl Guidl",
   logo: { src: "/content/roles/buidl-guidl/logo.svg", alt: "Buidl Guidl logo" },
-  description:
-    "Built a Chainlink tutorial dapp, a Ponder indexer for stream cohort funding, and Foundry-based Scaffold-ETH and ETH Tech Tree challenges.",
+  summary: "Built Ethereum learning tools and a funding indexer for Buidl Guidl's developer community.",
   start: "2023-11",
   end: "2024-07",
   repos: [

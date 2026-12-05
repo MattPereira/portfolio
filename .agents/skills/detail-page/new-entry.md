@@ -1,6 +1,6 @@
 # New entry
 
-Draft the whole entry, card and Detail fields together. An existing card (`description`, `thumbnail`) is redrafted too.
+Draft the whole entry, card and Detail fields together. An existing card (`summary`, `thumbnail`) is redrafted too.
 
 ## Role repos (Role only)
 
@@ -20,7 +20,7 @@ Propose every repo where the Owner has public PRs inside the Role's dates, with 
 - `lede`: the whole entry in one or two sentences.
 - `stack`: languages, frameworks and tools the sources show, most central first.
 - `resumeBullets`: every Resume Bullet for the entry, including dropped ones; empty for a Project with no PROJECTS line.
-- Card `description` and, for a Project, `thumbnail` (see [sources.md](sources.md)).
+- Card `summary` (see the Summary rule in [SKILL.md](SKILL.md)) and, for a Project, `thumbnail` (see [sources.md](sources.md)).
 
 ## The proposal
 
@@ -29,5 +29,5 @@ Show, in this order:
 1. Role only: the proposed `repos` with PR counts.
 2. Each Highlight: heading, body, and its Code Artifacts as links, with the runner-up candidates beside them for swapping.
 3. Bullets dropped for lack of a public Code Artifact.
-4. `description`, `subtitle`, `links`, `lede`, `stack`, Thumbnail URL(s).
+4. `summary`, `subtitle`, `links`, `lede`, `stack`, Thumbnail URL(s).
 5. Word count beside every capped field.

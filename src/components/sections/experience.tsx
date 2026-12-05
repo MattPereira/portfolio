@@ -14,7 +14,7 @@ export function Experience() {
             media={<LogoMedia logo={role.logo} />}
             tag={`${role.employer} · ${formatDates(role)}`}
             title={role.title}
-            description={role.description}
+            description={role.summary}
             link={hasDetailPage(role) ? { href: `/roles/${role.slug}`, external: false } : undefined}
           />
         ))}

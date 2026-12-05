@@ -69,7 +69,7 @@ export interface Role extends DateRange {
   title: string;
   employer: string;
   logo: Logo;
-  description: string;
+  summary: string;
   /** Repos whose PRs back this Role's Highlights, confirmed by the Owner. */
   repos: RepoName[];
   detail?: Detail;
@@ -106,7 +106,7 @@ export interface Project {
   /** Equals the entry's filename. */
   slug: string;
   title: string;
-  description: string;
+  summary: string;
   repo: RepoName;
   url: string;
   thumbnail: Thumbnail | null;
