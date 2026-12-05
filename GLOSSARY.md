@@ -33,7 +33,7 @@ One line of the Resume listed under a Role, Project, or Credential. Under a Role
 _Avoid_: Bullet (unqualified), point
 
 **Code Artifact**:
-A public repo, PR, issue, or commit by the Owner that backs a claim in the portfolio. The highest rung of the Fidelity Ladder.
+A public repo, PR, or commit by the Owner that backs a claim in the portfolio. The highest rung of the Fidelity Ladder.
 _Avoid_: Contribution, link
 
 **Fidelity Ladder**:

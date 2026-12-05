@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "resume": "node --experimental-default-type=module scripts/resume.ts",
+    "github": "node --experimental-default-type=module scripts/github.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

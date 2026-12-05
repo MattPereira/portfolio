@@ -64,4 +64,4 @@ These bind every field the run writes.
 - **Public only**: every Code Artifact is in a public repo. Drop anything with `isPrivate: true`, so a private title or URL never reaches the site.
 - **Role repos**: every Code Artifact on a Role is in that Role's `repos`.
 - **Plain text**: Highlight bodies carry no markdown.
-- **Snapshots**: a Code Artifact's `title` is the PR, issue or commit title as GitHub shows it now.
+- **Snapshots**: a Code Artifact's `title` is the PR or commit title as GitHub shows it now.

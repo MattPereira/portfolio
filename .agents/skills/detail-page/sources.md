@@ -4,46 +4,35 @@ A Role reads the Resume and the Owner's PRs. A Project reads its Repo README, th
 
 ## Resume
 
-`resumeUrl` in `src/content/site.ts` is a Google Doc `/edit` link. Replace `/edit?…` with `/export?format=md` and `curl -sL` it. Check the body contains `EXPERIENCE` before parsing: a sign-in page means the doc's sharing changed, so stop and tell the Owner.
+Run `pnpm --silent resume` for JSON containing all Roles and Projects, or select one with `pnpm --silent resume role "Balancer Labs"` / `pnpm --silent resume project "Open Caddie"`. Selection uses the Resume's employer or Project name, case-insensitively; list everything first when the name is unknown. A Project absent from the Resume has no Resume Bullets.
 
-In the md export, unescape `\|` and `\-` first. Section titles are bold paragraphs (`**EXPERIENCE**`, `**PROJECTS**`, …), not headings.
+The script (`scripts/resume.ts`, Node 22.18+) downloads the Markdown export using `resumeUrl` in `src/content/site.ts` and parses it. On failure, stop and report the error to the Owner.
 
-- **Role**: scope to EXPERIENCE (up to `**PROJECTS**`); PROJECTS and EDUCATION lines share the pipe shape. Each `Title | Employer | Dates` line is a Role; its Resume Bullets are every `*` line until the next Role line. One Role's list has blank lines inside it, so stop at the next Role line, not at the end of the list.
-- **Project**: the `*` Resume Bullets under its PROJECTS line, if one names it. Many Projects have none.
+Use the returned `bullets` verbatim for `resumeBullets` and re-run comparisons; Markdown links are preserved.
 
-A bullet's text is the line after unescaping, with the leading `* ` and trailing whitespace removed, links kept as `[text](url)`. This exact text is what `resumeBullets` stores and what a re-run compares against.
+## GitHub
 
-## Owner's PRs
+`scripts/github.ts` gathers every GitHub source as JSON. It reads the entry from `src/content/` and picks the mode itself: an entry with `detail` is a re-run, anything else a new entry. On failure (no token, rate limit, private repo), stop and report the error to the Owner.
 
-One GraphQL search returns every ranking field. Search allows 30 requests/min, so page through one query rather than firing many.
+- `pnpm --silent github role <slug>`: the Owner's PRs, with `repos` (PR counts per repo) for a new entry.
+- `pnpm --silent github project <slug>`, or `<owner/repo>` for a Project with no file yet: the Owner's PRs in the repo, `commits` no merged PR carries, the raw `readme` and its `hero`.
+- `pnpm --silent github pr <url>`: one PR's full body and file list. Bodies elsewhere are cut to 400 characters; fetch the full one when a candidate's evidence hangs on it.
 
-```sh
-gh api graphql --paginate -f query='query($q:String!,$endCursor:String){search(query:$q,type:ISSUE,first:100,after:$endCursor){
-  issueCount pageInfo{hasNextPage endCursor}
-  nodes{... on PullRequest{number title url bodyText merged mergedAt createdAt additions deletions changedFiles
-    repository{nameWithOwner isPrivate} reviews{totalCount} commits{totalCount}
-    closingIssuesReferences(first:3){nodes{number title}} files(first:20){nodes{path}}}}}}' \
-  -f q='author:MattPereira type:pr created:<start>..<end>'
-```
+Private PRs never appear (`privateDropped` counts them), so every returned PR and commit satisfies Public only.
 
-- **Role**: bound `created:` by the Role's dates as `YYYY-MM-DD` (`end: null` means today). Group the results by repo; work spans more than the employer's org (personal forks, other orgs).
-- **Project**: `repo:<owner/repo>` instead of a date range.
+A new Role covers PRs created within its months, across every repo: work spans more than the employer's org. A re-run returns only work merged after `cutoff`; see [re-run.md](re-run.md).
 
-Keep the public nodes (see Public only in [SKILL.md](SKILL.md)) and rank them per candidate Highlight:
+### Ranking PRs
 
-- merged over unmerged;
-- diff size, discounting lockfiles and generated code (read `files`);
-- review count, commit count, linked closing issues;
+Each PR carries signals; rank per candidate Highlight:
+
+- `merged` over unmerged;
+- `substantiveLines`: the diff with lockfiles and generated code removed;
+- `reviews`, `commits`, `closingIssues`;
 - above all, the title and body read as evidence for the claim.
 
-Reactions and comments are near zero across the Owner's PRs; ignore them.
+Prefer PRs; use a commit as a Code Artifact only where no PR carries the work.
 
-## Commits (Project only)
+### Hero
 
-Solo repos have few PRs. `gh search commits --author MattPereira --repo <owner/repo> --json sha,commit,url` lists commits; prefer PRs, and use a commit as a Code Artifact only where no PR carries the work.
-
-## Repo README (Project only)
-
-`gh api repos/<owner/repo>/readme -H 'Accept: application/vnd.github.raw'` returns the raw Repo README. It sources the lede, the stack and the Thumbnail.
-
-The Thumbnail is the Repo README's Hero: its first image. A `<picture>` with a `prefers-color-scheme: dark` source, or a `#gh-dark-mode-only` / `#gh-light-mode-only` pair, gives both variants; otherwise `dark` equals `light`. Resolve relative paths against the repo's default branch on `raw.githubusercontent.com`, and keep the file's extension.
+`hero` is the Repo README's first non-badge image, `{ light, dark }` (equal when the README has one variant), or `null`. Download it as the Thumbnail, keeping the file's extension. The `readme` sources the subtitle, the lede and the stack.

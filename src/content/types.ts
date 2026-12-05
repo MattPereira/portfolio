@@ -28,7 +28,7 @@ export interface Logo {
 
 /** A snapshot, taken at authoring time, of a public Code Artifact by the Owner. */
 export interface CodeArtifact {
-  kind: "pr" | "issue" | "repo" | "commit";
+  kind: "pr" | "repo" | "commit";
   title: string;
   repo: RepoName;
   url: string;
