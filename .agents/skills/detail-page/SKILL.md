@@ -10,20 +10,17 @@ Writes one entry in `src/content/roles/` or `src/content/projects/` per run: its
 
 The run has one **checkpoint**: the Owner approves a proposal before anything is written. Everything before it is read-only.
 
-## 1. Resolve the target and the mode
+## 1. Resolve the target
 
 The argument names one Role (employer or slug) or one Project (repo or slug). Find its file; ask the Owner only when the argument matches none or several.
 
-- **New entry**: no file, or a file without `detail`.
-- **Re-run**: the file has `detail`. The file is the **baseline**.
-
-Completion: one file path (existing or to create) and one mode.
+Completion: one file path, existing or to create.
 
 ## 2. Gather the sources
 
-Follow [sources.md](sources.md) for the target's kind. It covers the Resume, the Owner's PRs and commits, and the Repo README.
+Follow [sources.md](sources.md) for the target's kind. The `github` script's `mode` sets the run's mode: `new` or `rerun`. On a re-run, the existing file is the **baseline**.
 
-Completion: the Resume lines for the target, a candidate list of public Code Artifacts, and (for a Project) the Repo README are in hand.
+Completion: the `resume` and `github` JSON for the target are in hand, and `mode` is known.
 
 ## 3. Build the proposal
 
@@ -61,7 +58,7 @@ These bind every field the run writes.
 - **Voice**: third person with the subject dropped: "Shipped pool creation in the SDK", not "I shipped" or "Matt shipped".
 - **Fidelity**: every claim traces to the Resume or to a chosen Code Artifact. A claim neither backs is cut.
 - **Caps** (words): card `description` ≤25, `lede` ≤50, Highlight `heading` ≤8, Highlight `body` ≤60. 3–6 Highlights per page, 1–3 Code Artifacts per Highlight. Count every field and rewrite any over its cap before the checkpoint.
-- **Public only**: every Code Artifact is in a public repo. Drop anything with `isPrivate: true`, so a private title or URL never reaches the site.
+- **Public only**: every Code Artifact comes from `github` script output, which carries only public work, so a private title or URL never reaches the site.
 - **Role repos**: every Code Artifact on a Role is in that Role's `repos`.
 - **Plain text**: Highlight bodies carry no markdown.
-- **Snapshots**: a Code Artifact's `title` is the PR, issue or commit title as GitHub shows it now.
+- **Snapshots**: a Code Artifact's `title` is the PR or commit title as GitHub shows it now.
