@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { roles } from "@/content/roles";
-import { contactUrl, owner } from "@/content/site";
+import { owner, resumeUrl } from "@/content/site";
 import { primaryButtonClass, socialIconButtonClass } from "@/components/class-names";
 import { SocialLinks } from "@/components/social-links";
 import { cn } from "@/lib/utils";
@@ -30,16 +30,14 @@ export function Landing() {
           <p className="max-w-xl text-[17px] leading-[1.68] text-foreground/70 sm:text-[18.5px]">{owner.tagline}</p>
           <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row lg:justify-start">
             <a
-              href={contactUrl}
+              href={resumeUrl}
               target="_blank"
               rel="noreferrer"
               className={cn(primaryButtonClass, "w-full max-w-xs justify-center sm:w-auto")}
             >
-              Message me
+              Resume
             </a>
-            {/* Telegram is already the Message me button. */}
             <SocialLinks
-              exclude={["telegram"]}
               iconClassName="size-6"
               linkClassName={socialIconButtonClass}
             />
