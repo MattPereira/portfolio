@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { monoLabelClass } from "@/components/class-names";
+import { monoLabelClass, secondaryButtonClass } from "@/components/class-names";
+import { cn } from "@/lib/utils";
 import { RepoThumbnail } from "@/components/repo-thumbnail";
 import type { Logo, Thumbnail } from "@/content/types";
 
@@ -15,7 +16,7 @@ export function ListPanel({ children, split = false }: { children: ReactNode; sp
   return <ul className={`${layout} overflow-hidden rounded-[13px] border bg-card`}>{children}</ul>;
 }
 
-/** An external link opens in a new tab with an ↗ arrow; a page on this site gets a → arrow. */
+/** An external link opens in a new tab with an ↗ arrow; a page on this site gets a Details button (a → arrow on phones). */
 export interface RowLink {
   href: string;
   external: boolean;
@@ -67,7 +68,12 @@ export function ListRow({ media, tag, title, description, link, extra, stackOnMo
       ) : (
         <Link href={link.href} className={linkClass}>
           {content}
-          <ArrowRight className="size-5 shrink-0 text-muted-foreground" />
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" />
+          {/* A span, not a second link: the whole row is already the link. */}
+          <span className={cn(secondaryButtonClass, "hidden shrink-0 group-hover:border-foreground/40 sm:inline-flex")}>
+            Details
+            <ArrowRight className="size-4" />
+          </span>
         </Link>
       )}
     </li>

@@ -50,7 +50,7 @@ async function ProjectRow({ project }: { project: Project }) {
         <p className="mt-4 max-w-prose text-base leading-relaxed text-foreground/70">{project.summary}</p>
         {detailHref && (
           <Link href={detailHref} className={cn(secondaryButtonClass, "mt-6")}>
-            Read more
+            Details
             <ArrowRight className="size-4" />
           </Link>
         )}
