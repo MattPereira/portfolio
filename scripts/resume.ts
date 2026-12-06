@@ -69,11 +69,12 @@ async function saveSnapshot(snapshotDir: string, label: string | undefined) {
   const pdf = new Uint8Array(await (await download("pdf")).arrayBuffer());
   await mkdir(snapshotDir, { recursive: true });
   const files = await readdir(snapshotDir);
-  // Same-day names don't sort by save order, so mtime breaks ties within the newest date.
+  // Same-day names don't sort by save order, so mtime breaks ties within the newest date;
+  // equal mtimes (saves within one clock tick) fall back to the longer, i.e. numbered, name.
   const dated = await Promise.all(
     files.filter(name => /^\d{4}-\d{2}-\d{2}.*\.md$/.test(name)).map(async name => ({ name, mtime: (await stat(join(snapshotDir, name))).mtimeMs })),
   );
-  const newest = dated.sort((a, b) => a.name.slice(0, 10).localeCompare(b.name.slice(0, 10)) || a.mtime - b.mtime).at(-1);
+  const newest = dated.sort((a, b) => a.name.slice(0, 10).localeCompare(b.name.slice(0, 10)) || a.mtime - b.mtime || a.name.length - b.name.length).at(-1);
   if (newest && (await readFile(join(snapshotDir, newest.name), "utf8")) === markdown) {
     return { saved: [], unchanged: newest.name };
   }
