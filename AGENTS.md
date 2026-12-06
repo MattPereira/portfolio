@@ -6,7 +6,17 @@ Modules are deep modules: see [src/modules/README.md](./src/modules/README.md) b
 
 ## Editing the Resume
 
-Before the Owner edits the Resume, run `pnpm --silent resume save "<label>"` to save a Resume Snapshot (Markdown + PDF) to `resume/snapshots/`. It does nothing if the Resume hasn't changed. After the edit, `pnpm --silent resume drift` lists the Roles and Projects whose stored `resumeBullets` no longer match the live Resume, along with entries found on only one side. Re-run `/detail-page` for each stale entry, then commit the Snapshot and the regenerated entries together. Snapshots are history only. Generation always reads the live Resume.
+Snapshots are history only. Generation always reads the live Resume.
+
+### Before the Owner edits the Resume
+
+Run `pnpm --silent resume save "<label>"`. It saves a Resume Snapshot (Markdown + PDF) to `resume/snapshots/`, and does nothing if the Resume hasn't changed since the last Snapshot.
+
+### After a Resume edit, or when asked to sync the site with the Resume
+
+1. Run `pnpm --silent resume drift`. It lists the stale Roles and Projects (stored `resumeBullets` no longer match the live Resume), Resume entries with no portfolio file, and portfolio entries missing from the Resume.
+2. Run `/detail-page` for each stale or missing entry. A portfolio entry missing from the Resume is the Owner's call: keep it or delete it.
+3. Commit the Snapshot and the regenerated entries together.
 
 ## Verifying in a browser
 
