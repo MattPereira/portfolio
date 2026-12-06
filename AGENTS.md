@@ -4,6 +4,10 @@
 
 Modules are deep modules: see [src/modules/README.md](./src/modules/README.md) before adding or importing one. Run `pnpm check` before committing.
 
+## Editing the Resume
+
+Before the Owner edits the Resume, run `pnpm --silent resume save "<label>"` to save a Resume Snapshot (Markdown + PDF) to `resume/snapshots/`. It does nothing if the Resume hasn't changed. After the edit, `pnpm --silent resume drift` lists the Roles and Projects whose stored `resumeBullets` no longer match the live Resume, along with entries found on only one side. Re-run `/detail-page` for each stale entry, then commit the Snapshot and the regenerated entries together. Snapshots are history only. Generation always reads the live Resume.
+
 ## Verifying in a browser
 
 agent-browser lets you drive a real browser through the site from the

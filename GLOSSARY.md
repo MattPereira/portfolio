@@ -28,6 +28,10 @@ _Avoid_: Project README, README (unqualified)
 The Owner's resume document, hand-edited outside the portfolio; read (never written) when Roles and Projects are generated. The lowest rung of the Fidelity Ladder.
 _Avoid_: CV
 
+**Resume Snapshot**:
+A read-only copy of the Resume saved at a moment the Owner chose. History only: never read when Roles and Projects are generated.
+_Avoid_: Version, backup, revision
+
 **Resume Bullet**:
 One line of the Resume listed under a Role, Project, or Credential. Under a Role or Project it seeds at most one Highlight; under a Credential it is shown verbatim.
 _Avoid_: Bullet (unqualified), point

@@ -1,5 +1,8 @@
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { diffBullets, loadResume, parseResume, runResume } from "./resume.ts";
 
 const contentDir = fileURLToPath(new URL("./fixtures/content", import.meta.url));
@@ -85,11 +88,12 @@ describe("Resume download", () => {
   });
 });
 
+const acmeMarkdown = markdown.replace("Another Org", "Acme").replace("* Shipped fixes", "* Shipped fixes\n* Fixed critical bugs");
+
 describe("Resume selection", () => {
-  const acmeMarkdown = markdown.replace("Another Org", "Acme").replace("* Shipped fixes", "* Shipped fixes\n* Fixed critical bugs");
   const run = (args: string[]) => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(acmeMarkdown)));
-    return runResume(args, { contentDir });
+    return runResume(args, { contentDir, snapshotDir: "unused" });
   };
 
   it("selects by employer name or by an entry's slug", async () => {
@@ -121,9 +125,84 @@ describe("Resume selection", () => {
   });
 });
 
+describe("Resume drift", () => {
+  it("reports entries whose stored Resume Bullets differ, and entries on only one side", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(acmeMarkdown)));
+    expect(await runResume(["drift"], { contentDir, snapshotDir: "unused" })).toEqual({
+      stale: [{ kind: "role", slug: "acme-rerun", added: ["Fixed critical bugs"], removed: ["Fixed bugs"] }],
+      notInPortfolio: [
+        { kind: "role", name: "Example Labs" },
+        { kind: "project", name: "Example App" },
+      ],
+      notInResume: [{ kind: "project", slug: "widget" }],
+    });
+  });
+});
+
 describe("Bullet diff", () => {
   it("is empty when nothing changed and keeps Markdown text exact", () => {
     expect(diffBullets(["A [b](https://x)"], ["A [b](https://x)"])).toEqual({ added: [], removed: [] });
     expect(diffBullets(["A [b](https://x)"], ["A [b](https://y)"])).toEqual({ added: ["A [b](https://y)"], removed: ["A [b](https://x)"] });
+  });
+});
+
+describe("Resume Snapshots", () => {
+  const pdf = new Uint8Array([37, 80, 68, 70]);
+  let snapshotDir: string;
+
+  beforeEach(async () => {
+    snapshotDir = await mkdtemp(join(tmpdir(), "snapshots-"));
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 6, 12));
+  });
+  afterEach(async () => {
+    vi.useRealTimers();
+    await rm(snapshotDir, { recursive: true, force: true });
+  });
+
+  const save = (args: string[], md = markdown) => {
+    vi.stubGlobal("fetch", vi.fn(async (url: URL) => new Response(url.search === "?format=pdf" ? pdf : md)));
+    return runResume(["save", ...args], { contentDir, snapshotDir });
+  };
+
+  it("saves the Resume as Markdown and PDF, named by date and label", async () => {
+    expect(await save(["Before removing HoldSight"])).toEqual({
+      saved: ["2026-12-06-before-removing-holdsight.md", "2026-12-06-before-removing-holdsight.pdf"],
+    });
+    expect(await readFile(join(snapshotDir, "2026-12-06-before-removing-holdsight.md"), "utf8")).toBe(markdown);
+    expect(new Uint8Array(await readFile(join(snapshotDir, "2026-12-06-before-removing-holdsight.pdf")))).toEqual(pdf);
+  });
+
+  it("skips saving when the Resume matches the newest Snapshot", async () => {
+    await save(["first"]);
+    vi.setSystemTime(new Date(2026, 11, 7, 12));
+    expect(await save([])).toEqual({ saved: [], unchanged: "2026-12-06-first.md" });
+    expect(await readdir(snapshotDir)).toHaveLength(2);
+  });
+
+  it("saves a changed Resume, numbering a second Snapshot with the same name", async () => {
+    await save([]);
+    expect(await save([], markdown.replace("Built an app", "Built a better app"))).toEqual({
+      saved: ["2026-12-06-2.md", "2026-12-06-2.pdf"],
+    });
+  });
+
+  it("compares against the newest date, not an older Snapshot with the same text", async () => {
+    await save([]);
+    vi.setSystemTime(new Date(2026, 11, 7, 12));
+    await save([], markdown.replace("Built an app", "Built a better app"));
+    vi.setSystemTime(new Date(2026, 11, 8, 12));
+    expect(await save([])).toEqual({ saved: ["2026-12-08.md", "2026-12-08.pdf"] });
+  });
+
+  it("compares against the newest Snapshot of the day, not an older one with the same text", async () => {
+    await save([]);
+    await save([], markdown.replace("Built an app", "Built a better app"));
+    expect(await save([])).toEqual({ saved: ["2026-12-06-3.md", "2026-12-06-3.pdf"] });
+  });
+
+  it("refuses to save a page that is not the Resume", async () => {
+    await expect(save([], "<html>Sign in</html>")).rejects.toThrow("missing EXPERIENCE");
+    expect(await readdir(snapshotDir)).toEqual([]);
   });
 });
