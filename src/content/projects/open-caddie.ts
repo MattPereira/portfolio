@@ -10,8 +10,8 @@ export const openCaddie = {
   repo,
   url: "https://github.com/MattPereira/open-caddie",
   thumbnail: {
-    light: "/content/projects/open-caddie/thumbnail.png",
-    dark: "/content/projects/open-caddie/thumbnail.png",
+    light: "/content/projects/open-caddie/hero.png",
+    dark: "/content/projects/open-caddie/hero.png",
   },
   detail: {
     subtitle: "Track match play, skins games, tournament rounds, and season standings for golf clubs",
