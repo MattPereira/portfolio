@@ -23,7 +23,7 @@ export const owner = {
   name: "Matt Pereira",
   headline: "Software Engineer",
   tagline:
-    "Full stack web3 developer specializing in decentralized finance integrations, developer tooling, and user interfaces.",
+    "Full stack developer focused on code quality, tight feedback loops, and automating the path from idea to production.",
   photo: "/pfp.png",
 } as const;
 
