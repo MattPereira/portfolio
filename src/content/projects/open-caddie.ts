@@ -19,7 +19,7 @@ export const openCaddie = {
       { label: "opencaddie.app", url: "https://opencaddie.app" },
       { label: "GitHub", url: "https://github.com/MattPereira/open-caddie" },
     ],
-    lede: "Golf scorekeeping platform covering match play, skins and tournaments, where clubs run seasons on their own points rules. Scorecard photos become course data and round scores through AI, with an eval harness measuring each model.",
+    lede: "Golf scorekeeping platform covering match play, skins and tournaments, where clubs run seasons on their own points rules. Scorecard photos become course data and round scores through AI, with an eval harness measuring each model. Agent workflows triage issues, implement them and review the PRs.",
     stack: [
       "TypeScript",
       "Next.js",
@@ -152,11 +152,37 @@ export const openCaddie = {
           },
         ],
       },
+      {
+        heading: "Agent software factory on GitHub Actions",
+        body: "Adapted a software factory of GitHub Actions agent workflows to the app. Labels route issues through three agents: explore triages and closes duplicates, implement opens a draft PR, and review commits fixes and posts a verdict.",
+        artifacts: [
+          {
+            kind: "pr",
+            title: "Add the explore agent workflow",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/213",
+          },
+          {
+            kind: "pr",
+            title: "Factory slice 1: Sandcastle foundation + implement workflow",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/185",
+          },
+          {
+            kind: "pr",
+            title: "Factory slice 2: review workflow",
+            repo,
+            url: "https://github.com/MattPereira/open-caddie/pull/190",
+          },
+        ],
+      },
     ],
     resumeBullets: [
+      "Automated development with software factory using agents to triage, implement issues and review PRs",
       "Built a golf scorekeeping platform with multiplayer formats including match play, skins games, and tournaments",
       "Created club organization tools to manage memberships, track season standings, and customize point scoring",
-      "Integrated AI workflows to automate capturing course data and round scores using image uploads",
+      "Integrated AI workflows to automate capturing course scorecards and player scores using image uploads",
+      "Structured codebase architecture into deep modules with entry-point boundaries enforced by dependency-cruiser",
     ],
   },
 } satisfies Project;
