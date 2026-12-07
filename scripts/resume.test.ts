@@ -173,6 +173,12 @@ describe("Resume Snapshots", () => {
     expect(new Uint8Array(await readFile(join(snapshotDir, "2026-12-06-before-removing-holdsight.pdf")))).toEqual(pdf);
   });
 
+  it("drops a date from the label, since the name already starts with one", async () => {
+    expect(await save(["Resume update 2026-12-06"])).toEqual({
+      saved: ["2026-12-06-resume-update.md", "2026-12-06-resume-update.pdf"],
+    });
+  });
+
   it("skips saving when the Resume matches the newest Snapshot", async () => {
     await save(["first"]);
     vi.setSystemTime(new Date(2026, 11, 7, 12));

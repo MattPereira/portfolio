@@ -80,7 +80,11 @@ async function saveSnapshot(snapshotDir: string, label: string | undefined) {
   }
   // en-CA formats as YYYY-MM-DD in the local timezone.
   const date = new Date().toLocaleDateString("en-CA");
-  const slug = label?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const slug = label
+    ?.replace(/\d{4}-\d{2}-\d{2}/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
   const stem = slug ? `${date}-${slug}` : date;
   let base = stem;
   for (let n = 2; files.includes(`${base}.md`) || files.includes(`${base}.pdf`); n++) base = `${stem}-${n}`;
