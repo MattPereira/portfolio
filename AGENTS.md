@@ -12,6 +12,10 @@ Snapshots are history only. Generation always reads the live Resume.
 
 Run `pnpm --silent resume save "<label>"`. It saves a Resume Snapshot (Markdown + PDF) to `resume/snapshots/`, and does nothing if the Resume hasn't changed since the last Snapshot.
 
+### Drafting new Resume Bullets
+
+Run `/resume-bullet <role-or-project>`. It proposes Candidate Bullets from the entry's Highlights and Code Artifacts; the Owner pastes the chosen one into the Resume.
+
 ### After a Resume edit, or when asked to sync the site with the Resume
 
 1. Run `pnpm --silent resume drift`. It lists the stale Roles and Projects (stored `resumeBullets` no longer match the live Resume), Resume entries with no portfolio file, and portfolio entries missing from the Resume.

@@ -36,6 +36,10 @@ _Avoid_: Version, backup, revision
 One line of the Resume listed under a Role, Project, or Credential. Under a Role or Project it seeds at most one Highlight; under a Credential it is shown verbatim.
 _Avoid_: Bullet (unqualified), point
 
+**Candidate Bullet**:
+A proposed Resume Bullet for a Role or Project, backed by a Highlight or Code Artifact, that the Owner hasn't added to the Resume yet.
+_Avoid_: Suggestion, draft bullet
+
 **Code Artifact**:
 A public repo, PR, or commit by the Owner that backs a claim in the portfolio. The highest rung of the Fidelity Ladder.
 _Avoid_: Contribution, link
