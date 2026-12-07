@@ -6,7 +6,7 @@ export const openCaddie = {
   slug: "open-caddie",
   title: "Open Caddie",
   summary:
-    "Golf scorekeeping platform for match play, skins and tournaments, with club season standings and AI scorecard import.",
+    "Golf scoring for match play, skins, and tournaments, with club season standings. A software factory built on GitHub Actions uses agents to triage issues, implement changes, and review pull requests.",
   repo,
   url: "https://github.com/MattPereira/open-caddie",
   thumbnail: {
