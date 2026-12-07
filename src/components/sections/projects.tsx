@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star, Users } from "lucide-react";
 import { monoLabelClass, secondaryButtonClass } from "@/components/class-names";
 import { cn } from "@/lib/utils";
 import { RepoThumbnail } from "@/components/repo-thumbnail";
@@ -8,6 +8,7 @@ import { projects } from "@/content/projects";
 import type { Project } from "@/content/types";
 import { hasDetailPage } from "@/lib/detail-page";
 import { fetchStarCount } from "@/lib/github-stars";
+import { fetchOpenCaddiePlayerCount } from "@/lib/open-caddie-player-count";
 
 export function Projects() {
   return (
@@ -23,7 +24,10 @@ export function Projects() {
 
 async function ProjectRow({ project }: { project: Project }) {
   const detailHref = hasDetailPage(project) ? `/projects/${project.slug}` : null;
-  const stars = project.showStars ? await fetchStarCount(project.repo) : null;
+  const [stars, players] = await Promise.all([
+    project.showStars ? fetchStarCount(project.repo) : null,
+    project.slug === "open-caddie" ? fetchOpenCaddiePlayerCount() : null,
+  ]);
 
   return (
     <li className="grid items-center gap-8 p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:gap-12">
@@ -33,8 +37,13 @@ async function ProjectRow({ project }: { project: Project }) {
           {stars !== null && (
             <p className={`${monoLabelClass} flex items-center gap-1.5`}>
               <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden />
-              <span className="sr-only">GitHub stars:</span>
-              {stars.toLocaleString("en-US")}
+              {stars.toLocaleString("en-US")} {stars === 1 ? "star" : "stars"}
+            </p>
+          )}
+          {players !== null && (
+            <p className={`${monoLabelClass} flex items-center gap-1.5`}>
+              <Users className="size-3.5" aria-hidden />
+              {players.toLocaleString("en-US")} {players === 1 ? "user" : "users"}
             </p>
           )}
         </div>
