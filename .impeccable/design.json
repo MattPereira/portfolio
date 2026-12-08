@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T20:03:33.114Z",
+  "title": "Design System: Matt Pereira Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Warm Gold",
+        "tonalRamp": [
+          "oklch(15% 0.0494 85.5)",
+          "oklch(26% 0.0777 85.5)",
+          "oklch(37% 0.1059 85.5)",
+          "oklch(48% 0.1271 85.5)",
+          "oklch(59% 0.1412 85.5)",
+          "oklch(71% 0.1243 85.5)",
+          "oklch(83% 0.0819 85.5)",
+          "oklch(95% 0.0297 85.5)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Deep Gold",
+        "tonalRamp": [
+          "oklch(15% 0.0522 84.7)",
+          "oklch(26% 0.0820 84.7)",
+          "oklch(37% 0.1118 84.7)",
+          "oklch(48% 0.1342 84.7)",
+          "oklch(59% 0.1491 84.7)",
+          "oklch(71% 0.1312 84.7)",
+          "oklch(83% 0.0865 84.7)",
+          "oklch(95% 0.0313 84.7)"
+        ]
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "Warm Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0041 73.2)",
+          "oklch(26% 0.0064 73.2)",
+          "oklch(37% 0.0087 73.2)",
+          "oklch(48% 0.0104 73.2)",
+          "oklch(59% 0.0116 73.2)",
+          "oklch(71% 0.0102 73.2)",
+          "oklch(83% 0.0067 73.2)",
+          "oklch(95% 0.0024 73.2)"
+        ]
+      },
+      "light-page": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0005 286.4)",
+          "oklch(26% 0.0007 286.4)",
+          "oklch(37% 0.0010 286.4)",
+          "oklch(48% 0.0012 286.4)",
+          "oklch(59% 0.0013 286.4)",
+          "oklch(71% 0.0012 286.4)",
+          "oklch(83% 0.0008 286.4)",
+          "oklch(95% 0.0003 286.4)"
+        ]
+      },
+      "light-band": {
+        "role": "neutral",
+        "displayName": "Cool Gray Band",
+        "tonalRamp": [
+          "oklch(15% 0.0015 271.4)",
+          "oklch(26% 0.0023 271.4)",
+          "oklch(37% 0.0031 271.4)",
+          "oklch(48% 0.0037 271.4)",
+          "oklch(59% 0.0041 271.4)",
+          "oklch(71% 0.0036 271.4)",
+          "oklch(83% 0.0024 271.4)",
+          "oklch(95% 0.0009 271.4)"
+        ]
+      },
+      "light-card": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(48% 0.0000 0.0)",
+          "oklch(59% 0.0000 0.0)",
+          "oklch(71% 0.0000 0.0)",
+          "oklch(83% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "light-ink": {
+        "role": "neutral",
+        "displayName": "Cool Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0030 264.4)",
+          "oklch(26% 0.0047 264.4)",
+          "oklch(37% 0.0065 264.4)",
+          "oklch(48% 0.0077 264.4)",
+          "oklch(59% 0.0086 264.4)",
+          "oklch(71% 0.0076 264.4)",
+          "oklch(83% 0.0050 264.4)",
+          "oklch(95% 0.0018 264.4)"
+        ]
+      },
+      "light-muted-surface": {
+        "role": "neutral",
+        "displayName": "Pale Gray",
+        "tonalRamp": [
+          "oklch(15% 0.0010 264.5)",
+          "oklch(26% 0.0016 264.5)",
+          "oklch(37% 0.0022 264.5)",
+          "oklch(48% 0.0026 264.5)",
+          "oklch(59% 0.0029 264.5)",
+          "oklch(71% 0.0025 264.5)",
+          "oklch(83% 0.0017 264.5)",
+          "oklch(95% 0.0006 264.5)"
+        ]
+      },
+      "light-muted-text": {
+        "role": "neutral",
+        "displayName": "Muted Cool Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0030 264.4)",
+          "oklch(26% 0.0047 264.4)",
+          "oklch(37% 0.0065 264.4)",
+          "oklch(48% 0.0077 264.4)",
+          "oklch(59% 0.0086 264.4)",
+          "oklch(71% 0.0076 264.4)",
+          "oklch(83% 0.0050 264.4)",
+          "oklch(95% 0.0018 264.4)"
+        ]
+      },
+      "light-border": {
+        "role": "neutral",
+        "displayName": "Light Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0030 264.4)",
+          "oklch(26% 0.0047 264.4)",
+          "oklch(37% 0.0065 264.4)",
+          "oklch(48% 0.0077 264.4)",
+          "oklch(59% 0.0086 264.4)",
+          "oklch(71% 0.0076 264.4)",
+          "oklch(83% 0.0050 264.4)",
+          "oklch(95% 0.0018 264.4)"
+        ]
+      },
+      "light-hover": {
+        "role": "neutral",
+        "displayName": "Light Hover Tint",
+        "tonalRamp": [
+          "oklch(15% 0.0030 264.4)",
+          "oklch(26% 0.0047 264.4)",
+          "oklch(37% 0.0065 264.4)",
+          "oklch(48% 0.0077 264.4)",
+          "oklch(59% 0.0086 264.4)",
+          "oklch(71% 0.0076 264.4)",
+          "oklch(83% 0.0050 264.4)",
+          "oklch(95% 0.0018 264.4)"
+        ]
+      },
+      "dark-page": {
+        "role": "neutral",
+        "displayName": "Near Black",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(48% 0.0000 0.0)",
+          "oklch(59% 0.0000 0.0)",
+          "oklch(71% 0.0000 0.0)",
+          "oklch(83% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "dark-band": {
+        "role": "neutral",
+        "displayName": "Dark Band",
+        "tonalRamp": [
+          "oklch(15% 0.0007 106.6)",
+          "oklch(26% 0.0011 106.6)",
+          "oklch(37% 0.0015 106.6)",
+          "oklch(48% 0.0019 106.6)",
+          "oklch(59% 0.0021 106.6)",
+          "oklch(71% 0.0018 106.6)",
+          "oklch(83% 0.0012 106.6)",
+          "oklch(95% 0.0004 106.6)"
+        ]
+      },
+      "dark-gutter": {
+        "role": "neutral",
+        "displayName": "Dark Gutter",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(48% 0.0000 0.0)",
+          "oklch(59% 0.0000 0.0)",
+          "oklch(71% 0.0000 0.0)",
+          "oklch(83% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "dark-card": {
+        "role": "neutral",
+        "displayName": "Warm Black",
+        "tonalRamp": [
+          "oklch(15% 0.0009 67.6)",
+          "oklch(26% 0.0015 67.6)",
+          "oklch(37% 0.0020 67.6)",
+          "oklch(48% 0.0024 67.6)",
+          "oklch(59% 0.0026 67.6)",
+          "oklch(71% 0.0023 67.6)",
+          "oklch(83% 0.0015 67.6)",
+          "oklch(95% 0.0006 67.6)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Soft White",
+        "tonalRamp": [
+          "oklch(15% 0.0010 84.6)",
+          "oklch(26% 0.0016 84.6)",
+          "oklch(37% 0.0022 84.6)",
+          "oklch(48% 0.0026 84.6)",
+          "oklch(59% 0.0029 84.6)",
+          "oklch(71% 0.0025 84.6)",
+          "oklch(83% 0.0017 84.6)",
+          "oklch(95% 0.0006 84.6)"
+        ]
+      },
+      "dark-muted-surface": {
+        "role": "neutral",
+        "displayName": "Dark Thumbnail Tint",
+        "tonalRamp": [
+          "oklch(15% 0.0007 106.6)",
+          "oklch(26% 0.0011 106.6)",
+          "oklch(37% 0.0016 106.6)",
+          "oklch(48% 0.0019 106.6)",
+          "oklch(59% 0.0021 106.6)",
+          "oklch(71% 0.0018 106.6)",
+          "oklch(83% 0.0012 106.6)",
+          "oklch(95% 0.0004 106.6)"
+        ]
+      },
+      "dark-muted-text": {
+        "role": "neutral",
+        "displayName": "Muted Soft White",
+        "tonalRamp": [
+          "oklch(15% 0.0010 84.6)",
+          "oklch(26% 0.0016 84.6)",
+          "oklch(37% 0.0022 84.6)",
+          "oklch(48% 0.0026 84.6)",
+          "oklch(59% 0.0029 84.6)",
+          "oklch(71% 0.0025 84.6)",
+          "oklch(83% 0.0017 84.6)",
+          "oklch(95% 0.0006 84.6)"
+        ]
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Dark Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(48% 0.0000 0.0)",
+          "oklch(59% 0.0000 0.0)",
+          "oklch(71% 0.0000 0.0)",
+          "oklch(83% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "dark-hover": {
+        "role": "neutral",
+        "displayName": "Dark Hover Tint",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(48% 0.0000 0.0)",
+          "oklch(59% 0.0000 0.0)",
+          "oklch(71% 0.0000 0.0)",
+          "oklch(83% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Owner name on the homepage."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings and Detail Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "List row titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default page copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dates, categories, and other metadata."
+      }
+    },
+    "motion": [
+      {
+        "name": "control-colors",
+        "value": "150ms cubic-bezier(0.4,0,0.2,1)",
+        "purpose": "Site actions, social links, and linked rows."
+      },
+      {
+        "name": "drawer-panel",
+        "value": "450ms cubic-bezier(0.22,1,0.36,1)",
+        "purpose": "Mobile drawer entry and resting transition."
+      },
+      {
+        "name": "drawer-backdrop",
+        "value": "450ms cubic-bezier(0.32,0.72,0,1)",
+        "purpose": "Mobile backdrop opacity."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled Resume or primary Detail Page action.",
+      "html": "<a class=\"ds-primary\" href=\"#\">Resume</a>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding-inline:20px;border-radius:var(--radius,9px);font:500 15px/1.5 var(--font-dm-sans,sans-serif);text-decoration:none;transition:color 150ms,background-color 150ms,border-color 150ms;font-weight:700;background:var(--primary,#f5c451);color:var(--primary-foreground,#191510);}.ds-primary:hover{background:var(--accent,#eab534);}.ds-primary:focus-visible{outline:2px solid var(--primary,#f5c451);outline-offset:2px;}"
+    },
+    {
+      "name": "Outlined action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary destination on a Detail Page.",
+      "html": "<a class=\"ds-outline\" href=\"#\">GitHub <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding-inline:20px;border-radius:var(--radius,9px);font:500 15px/1.5 var(--font-dm-sans,sans-serif);text-decoration:none;transition:color 150ms,background-color 150ms,border-color 150ms;box-sizing:border-box;border:1px solid color-mix(in oklab,var(--foreground,#14161a) 20%,transparent);color:var(--foreground,#14161a);}.ds-outline:hover{background:var(--secondary,#14161a0d);border-color:color-mix(in oklab,var(--foreground,#14161a) 40%,transparent);}.ds-outline:focus-visible{outline:2px solid var(--primary,#f5c451);outline-offset:2px;}"
+    },
+    {
+      "name": "Social icon link",
+      "kind": "button",
+      "refersTo": "social-link",
+      "description": "Square outlined link to a social profile.",
+      "html": "<a class=\"ds-social\" href=\"#\" aria-label=\"GitHub\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z\"/></svg></a>",
+      "css": ".ds-social{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:46px;height:46px;border:1px solid color-mix(in oklab,var(--foreground,#14161a) 20%,transparent);border-radius:var(--radius,9px);color:var(--muted-foreground,#14161a9e);transition:color 150ms,background-color 150ms,border-color 150ms;}.ds-social:hover{background:var(--secondary,#14161a0d);border-color:color-mix(in oklab,var(--foreground,#14161a) 40%,transparent);color:var(--foreground,#14161a);}.ds-social:focus-visible{outline:2px solid var(--primary,#f5c451);outline-offset:2px;}"
+    },
+    {
+      "name": "Header control",
+      "kind": "button",
+      "refersTo": "header-control",
+      "description": "Icon-only ghost button for the menu or theme.",
+      "html": "<button class=\"ds-ghost\" type=\"button\" aria-label=\"Open menu\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg></button>",
+      "css": ".ds-ghost{display:inline-grid;place-items:center;box-sizing:border-box;width:32px;height:32px;padding:0;border:1px solid transparent;border-radius:var(--radius,9px);background:transparent;color:var(--foreground,#14161a);transition:all 150ms;}.ds-ghost:hover{background:var(--muted,#f5f6f8);}.ds-ghost:focus-visible{border-color:var(--primary,#f5c451);outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--primary,#f5c451) 50%,transparent);}.ds-ghost:active{translate:0 1px;}"
+    },
+    {
+      "name": "Desktop navigation",
+      "kind": "nav",
+      "refersTo": "site-nav",
+      "description": "Bold Section links in the sticky desktop header.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Sections\"><a class=\"ds-nav-link\" href=\"#\">Experience</a><a class=\"ds-nav-link\" href=\"#\">Projects</a><a class=\"ds-nav-link\" href=\"#\">Videos</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;flex-wrap:wrap;column-gap:24px;min-height:64px;border-bottom:1px solid var(--border,#14161a1a);}.ds-nav-link{color:var(--foreground,#14161a);font:700 24px/32px var(--font-dm-sans,sans-serif);letter-spacing:-0.03em;text-decoration:none;}.ds-nav-link:hover{color:var(--muted-foreground,#14161a9e);}:host-context(.dark) .ds-nav-link:hover{color:var(--primary,#f5c451);}.ds-nav-link:focus-visible{outline:2px solid var(--primary,#f5c451);outline-offset:2px;}"
+    },
+    {
+      "name": "List panel",
+      "kind": "card",
+      "refersTo": "list-panel",
+      "description": "Shared surface with divided rows and full-row links.",
+      "html": "<ul class=\"ds-panel\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-logo\"><svg aria-hidden=\"true\" viewBox=\"5.896 7.580 20.210 16.841\"><path fill=\"#2D3239\" d=\"M20.762 17.867c3.18.587 5.344 1.742 5.344 3.072 0 1.924-4.525 3.482-10.105 3.482S5.896 22.862 5.896 20.939c0-1.33 2.164-2.485 5.343-3.072 1.382.359 3.014.565 4.762.565 1.747 0 3.38-.206 4.761-.564v-.001Zm-1.218-5.64c2.702.45 4.563 1.396 4.563 2.491 0 1.529-3.63 2.768-8.106 2.768-4.477 0-8.106-1.24-8.106-2.768 0-1.095 1.86-2.041 4.562-2.49 1.038.263 2.25.414 3.544.414s2.505-.152 3.543-.415ZM16.038 7.58c3.352 0 6.07.938 6.07 2.096 0 1.157-2.718 2.095-6.07 2.095-3.353 0-6.07-.938-6.07-2.095 0-1.158 2.717-2.096 6.07-2.096Z\"/></svg></span><span class=\"ds-row-copy\"><span class=\"ds-meta\">Balancer Labs · Jun 2024 – Apr 2026</span><strong class=\"ds-row-title\">Software Engineer</strong><span class=\"ds-summary\">Shipped Balancer v3 pool creation and a starter kit for building on v3.</span></span><svg class=\"ds-row-arrow\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg><span class=\"ds-details\">Details <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></span></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-logo\"><svg aria-hidden=\"true\" viewBox=\"0.000 0.835 63.122 75.373\" fill=\"none\"><path d=\"M63.1218 27.7353V76.2086H42.8441V61.9337C42.8441 55.6618 37.7624 50.5771 31.5185 50.5771C25.2747 50.5771 20.193 55.6618 20.193 61.9337V76.2086H0V27.7353H11.818V34.7392C11.818 37.7366 14.2505 40.1603 17.2345 40.1603C20.2186 40.1603 22.6511 37.7366 22.6511 34.7392V27.7353H40.3781V34.7095C40.3781 37.7069 42.8106 40.1306 45.7947 40.1306C48.7787 40.1306 51.2112 37.7069 51.2112 34.7095V27.7353H63.1218Z\" fill=\"#182232\"/><path d=\"M28.7643 2.18495V32.263H34.0339V18.7778C34.0339 18.7778 35.3804 16.0081 40.2893 17.2299C46.7851 18.8468 54.7881 17.7511 59.9257 8.45259C44.3573 13.5802 43.9403 -4.04034 28.7643 2.18495Z\" fill=\"#182232\"/></svg></span><span class=\"ds-row-copy\"><span class=\"ds-meta\">Buidl Guidl · Sep 2023 – Jul 2024</span><strong class=\"ds-row-title\">Full Stack Developer</strong><span class=\"ds-summary\">Built Ethereum learning tools and a funding indexer.</span></span><svg class=\"ds-row-arrow\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg><span class=\"ds-details\">Details <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></span></a></li></ul>",
+      "css": ".ds-panel{margin:0;padding:0;list-style:none;border:1px solid var(--border,#14161a1a);border-radius:13px;overflow:hidden;background:var(--card,#fff);}.ds-panel li+li{border-top:1px solid var(--border,#14161a1a);}.ds-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:16px;row-gap:12px;padding:16px;color:var(--foreground,#14161a);font-family:var(--font-dm-sans,sans-serif);text-decoration:none;transition:background-color 150ms;}.ds-row:hover{background:var(--secondary,#14161a0d);}.ds-row:hover .ds-row-title{text-decoration:underline;}.ds-row-copy{display:contents;}.ds-meta{grid-column:2;grid-row:1;}.ds-row-title,.ds-summary{grid-column:1/-1;}.ds-row-arrow{grid-column:3;grid-row:1;}.ds-logo{display:grid;place-items:center;box-sizing:border-box;width:48px;height:48px;padding:6px;border-radius:var(--radius,9px);background:#fff;}.ds-logo svg{width:100%;height:100%;}.ds-details{display:none;}.ds-row-title{font-size:18px;line-height:1.375;}.ds-meta{font:500 11px/1.5 var(--font-jetbrains-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground,#14161a9e);}.ds-summary{font-size:15px;color:color-mix(in oklab,var(--foreground,#14161a) 70%,transparent);}.ds-row svg{color:var(--muted-foreground,#14161a9e);flex:none;}@media(min-width:640px){.ds-row{gap:20px;padding:20px;}.ds-row-copy{display:grid;gap:4px;min-width:0;}.ds-meta,.ds-row-title,.ds-summary{grid-area:auto;}.ds-logo{width:64px;height:64px;padding:8px;}.ds-row>.ds-row-arrow{display:none;}.ds-details{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:46px;padding-inline:20px;border:1px solid color-mix(in oklab,var(--foreground,#14161a) 20%,transparent);border-radius:var(--radius,9px);font-size:15px;font-weight:500;}.ds-details svg{color:inherit;}.ds-row:hover .ds-details{border-color:color-mix(in oklab,var(--foreground,#14161a) 40%,transparent);}}.ds-row:focus-visible{outline:2px solid var(--primary,#f5c451);outline-offset:-2px;}"
+    },
+    {
+      "name": "Proof Link",
+      "kind": "chip",
+      "refersTo": "proof-link",
+      "description": "Compact links that support a Hackathon Win.",
+      "html": "<a class=\"ds-proof\" href=\"#\">Source <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-proof{display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;height:32px;padding-inline:10px;border:1px solid color-mix(in oklab,var(--foreground,#14161a) 20%,transparent);border-radius:var(--radius,9px);color:var(--foreground,#14161a);font:500 12px/1.5 var(--font-dm-sans,sans-serif);text-decoration:none;transition:color 150ms,background-color 150ms,border-color 150ms;}.ds-proof:hover{background:var(--secondary,#14161a0d);border-color:color-mix(in oklab,var(--foreground,#14161a) 40%,transparent);}.ds-proof:focus-visible{outline:2px solid var(--primary,#f5c451);outline-offset:2px;}"
+    },
+    {
+      "name": "Code Artifact row",
+      "kind": "custom",
+      "refersTo": "artifact-link",
+      "description": "Detail Page row with a kind badge and repository metadata.",
+      "html": "<a class=\"ds-artifact\" href=\"#\"><span class=\"ds-kind\">PR</span><span class=\"ds-artifact-title\">Choose pool tokens</span><span class=\"ds-repo\">balancer/frontend-monorepo</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-artifact{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--border,#14161a1a);border-radius:var(--radius,9px);background:var(--card,#fff);color:var(--foreground,#14161a);font:400 15px/1.5 var(--font-dm-sans,sans-serif);text-decoration:none;}.ds-artifact:hover{border-color:color-mix(in oklab,var(--foreground,#14161a) 30%,transparent);}.ds-artifact:hover .ds-artifact-title{text-decoration:underline;}.ds-kind{border-radius:4px;background:var(--secondary,#14161a0d);padding-inline:6px;font:400 11px/1.5 var(--font-jetbrains-mono,monospace);}.ds-artifact-title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.ds-repo{display:none;color:var(--muted-foreground,#14161a9e);font:400 12px/1.5 var(--font-jetbrains-mono,monospace);}.ds-artifact svg{flex:none;color:var(--muted-foreground,#14161a9e);}@media(min-width:640px){.ds-repo{display:inline;}}.ds-artifact:focus-visible{outline:2px solid var(--primary,#f5c451);outline-offset:2px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Portfolio",
+    "overview": "The visual tone is direct and technical. A slim vertical frame and recurring horizontal dividers organize the page. Bold DM Sans names and headings set the hierarchy, while monospaced metadata keeps dates, categories, and counts easy to scan.\n\nThe illustrated portrait and project media supply most of the color. A warm gold marks primary actions across both themes. Rows sit together inside shared panels, and Detail Pages give prose and Code Artifacts their own widths.",
+    "keyCharacteristics": [
+      "Framed page column with alternating Section surfaces.",
+      "Bold, tightly tracked headings and compact monospaced metadata.",
+      "Rounded media and controls with a single warm accent."
+    ],
+    "dos": [
+      "Do align Section headings, panels, and Detail Page content to the shared inner container.",
+      "Do group related rows in a single panel with dividers.",
+      "Do keep dark artwork legible on white logo tiles in both themes."
+    ],
+    "donts": [
+      "Don't use gold for light-theme navigation text.",
+      "Don't crop SVG wordmarks in list Thumbnail frames."
+    ]
+  }
+}
