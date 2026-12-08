@@ -1,8 +1,11 @@
 import Image from "next/image";
+import { scaffoldBalancerV3 } from "@/content/projects/scaffold-balancer-v3";
 import { roles } from "@/content/roles";
-import { owner, resumeUrl } from "@/content/site";
+import { owner, resumeUrl, socials } from "@/content/site";
 import { primaryButtonClass, socialIconButtonClass } from "@/components/class-names";
 import { SocialLinks } from "@/components/social-links";
+import { fetchMergedPullRequestCount } from "@/lib/github-pull-requests";
+import { fetchStarCount } from "@/lib/github-stars";
 import { cn } from "@/lib/utils";
 
 function yearsSinceFirstRole(): number {
@@ -11,14 +14,18 @@ function yearsSinceFirstRole(): number {
   return Math.floor((now.getFullYear() * 12 + now.getMonth() + 1 - (year * 12 + month)) / 12);
 }
 
-// PRs and stars are rounded down by hand, so they stay true without a refresh script.
-const stats = [
-  { value: `${yearsSinceFirstRole()}+`, label: "Years experience" },
-  { value: "500+", label: "Pull requests" },
-  { value: "120+", label: "Stars on GitHub" },
-];
+const githubLogin = new URL(socials.find(({ id }) => id === "github")!.href).pathname.slice(1);
 
-export function Landing() {
+export async function Landing() {
+  const [pullRequests, stars] = await Promise.all([
+    fetchMergedPullRequestCount(githubLogin),
+    fetchStarCount(scaffoldBalancerV3.repo),
+  ]);
+  const stats = [
+    { value: `${yearsSinceFirstRole()}+`, label: "Years experience" },
+    { value: pullRequests?.toLocaleString("en-US"), label: "Merged PRs" },
+    { value: stars?.toLocaleString("en-US"), label: "Stars on GitHub" },
+  ];
   return (
     <section id="landing" className="scroll-mt-16 border-b py-12 lg:pt-28 lg:pb-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
@@ -48,7 +55,14 @@ export function Landing() {
                 <dt className="order-last font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground sm:text-xs">
                   {label}
                 </dt>
-                <dd className="font-mono text-[28px] leading-none font-medium sm:text-[34px]">{value}</dd>
+                <dd className="font-mono text-[28px] leading-none font-medium sm:text-[34px]">
+                  {value ?? (
+                    <>
+                      <span aria-hidden="true">—</span>
+                      <span className="sr-only">Unavailable</span>
+                    </>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

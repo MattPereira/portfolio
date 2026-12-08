@@ -1,7 +1,7 @@
 import type { RepoName } from "@/content/types";
 
 /**
- * Cached for a day, so the page stays static and is regenerated in the
+ * Cached for an hour, so the page stays static and is regenerated in the
  * background (ISR) rather than hitting GitHub's unauthenticated 60/hour limit.
  * Null on any failure: a missing count shouldn't break the build or the page.
  */
@@ -9,7 +9,7 @@ export async function fetchStarCount(repo: RepoName): Promise<number | null> {
   try {
     const response = await fetch(`https://api.github.com/repos/${repo}`, {
       headers: { Accept: "application/vnd.github+json" },
-      next: { revalidate: 86400 },
+      next: { revalidate: 3600 },
     });
     if (!response.ok) return null;
     const { stargazers_count } = (await response.json()) as { stargazers_count?: unknown };
