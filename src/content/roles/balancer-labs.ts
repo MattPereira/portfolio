@@ -19,7 +19,6 @@ export const balancerLabs = {
   detail: {
     subtitle: "Balancer Labs",
     links: [
-      { label: "balancer.fi", url: "https://balancer.fi" },
       { label: "GitHub", url: "https://github.com/balancer" },
     ],
     lede: "Built pool creation on balancer.fi and in the Balancer SDK, created a Scaffold-ETH starter kit for custom v3 pools and hooks, restored the frontend monorepo's skipped tests, wrote v3 developer docs, and reviewed ERC-4626 vaults and rate providers.",
