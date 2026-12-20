@@ -1,6 +1,6 @@
 # Ada Owner
 
-> Engineer focused on tight feedback loops.
+> Staff Engineer. Engineer focused on tight feedback loops.
 
 - [Site](https://owner.example)
 - [Resume](https://docs.example/resume)
@@ -14,7 +14,7 @@
 
 ## Projects
 
-- [Gizmo](https://owner.example/projects/gizmo.md): A gizmo for golf clubs.
+- [Gizmo | owner/gizmo](https://owner.example/projects/gizmo.md): A gizmo for golf clubs.
 
 ## Videos
 

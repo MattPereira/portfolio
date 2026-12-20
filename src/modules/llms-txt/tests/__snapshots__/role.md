@@ -10,8 +10,6 @@ Lede.
 
 - **Stack:** TypeScript · Solidity
 
-## Highlights
-
 #### Faster builds
 
 Cut build time in half.

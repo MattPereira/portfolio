@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { renderEntry, renderFull, renderIndex } from "../index";
-import { content, entries, sentinels, siteUrl } from "./fixture";
+import { content, detailPages, sentinels, siteUrl } from "./fixture";
 
-const [role, project] = entries;
+const [role, project] = detailPages;
 
 describe("renderEntry", () => {
   it("renders a Role's Detail Page as Markdown", async () => {
@@ -15,11 +15,11 @@ describe("renderEntry", () => {
 });
 
 describe("renderEntry invariants", () => {
-  for (const entry of entries) {
-    const output = renderEntry(entry, siteUrl);
+  for (const page of detailPages) {
+    const output = renderEntry(page, siteUrl);
     const linkUrls = [...output.matchAll(/\]\(([^)]*)\)|<(https?:[^>]*)>/g)].map(([, a, b]) => a ?? b);
 
-    describe(entry.kind, () => {
+    describe(page.kind, () => {
       it("leaves out Resume Bullets, counts, logos and Thumbnails", () => {
         for (const sentinel of Object.values(sentinels)) expect(output).not.toContain(String(sentinel));
       });
@@ -27,7 +27,7 @@ describe("renderEntry invariants", () => {
       it("links absolutely, with site pages under siteUrl", () => {
         expect(linkUrls.length).toBeGreaterThan(0);
         expect(linkUrls.every(url => /^https?:\/\//.test(url))).toBe(true);
-        expect(output).toContain(`${siteUrl}/${entry.kind}s/`);
+        expect(output).toContain(`${siteUrl}/${page.kind}s/`);
         expect(output).not.toMatch(/\]\(\//);
       });
 

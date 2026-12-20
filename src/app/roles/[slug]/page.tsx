@@ -3,9 +3,8 @@ import { DetailPage } from "@/components/detail-page";
 import { LogoMedia } from "@/components/list-row";
 import { roles } from "@/content/roles";
 import { owner } from "@/content/site";
-import { detailPageParams, findDetailPageEntry, type DetailPageRouteProps } from "@/lib/detail-page";
+import { detailPageDiscovery, detailPageParams, findDetailPageEntry, type DetailPageRouteProps } from "@/lib/detail-page";
 import { formatDates } from "@/lib/dates";
-import { detailPageDiscovery } from "@/lib/llms-txt";
 
 export const dynamicParams = false;
 
@@ -18,7 +17,7 @@ export async function generateMetadata({ params }: DetailPageRouteProps): Promis
   return {
     title: `${role.title}, ${role.employer} | ${owner.name}`,
     description: role.summary,
-    ...detailPageDiscovery(`/roles/${role.slug}.md`),
+    ...detailPageDiscovery("role", role.slug),
   };
 }
 

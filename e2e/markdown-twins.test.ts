@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, inject, it } from "vitest";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
+import { owner } from "@/content/site";
 import { hasDetailPage } from "@/lib/detail-page";
 
 const baseUrl = inject("baseUrl");
@@ -33,7 +34,7 @@ describe("/llms-full.txt", () => {
     const res = await fetch(`${baseUrl}/llms-full.txt`);
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("text/plain; charset=utf-8");
-    expect(await res.text()).toMatch(/^# Matt Pereira\n/);
+    expect((await res.text()).startsWith(`# ${owner.name}\n`)).toBe(true);
   });
 });
 

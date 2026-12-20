@@ -42,7 +42,7 @@ export interface RoleInput extends DateRangeInput {
   title: string;
   employer: string;
   summary: string;
-  /** Present exactly when the entry has a Detail Page. */
+  /** Present exactly when the Role has a Detail Page. */
   detail?: DetailInput;
 }
 
@@ -50,11 +50,11 @@ export interface ProjectInput {
   slug: string;
   title: string;
   summary: string;
+  repo: string;
   detail?: DetailInput;
 }
 
-/** A Role or Project with a Detail Page, tagged by which. */
-export type EntryInput =
+export type DetailPageInput =
   | { kind: "role"; role: RoleInput & { detail: DetailInput } }
   | { kind: "project"; project: ProjectInput & { detail: DetailInput } };
 
@@ -80,7 +80,7 @@ export interface CredentialInput extends DateRangeInput {
 }
 
 export interface IndexContent {
-  owner: { name: string; tagline: string };
+  owner: { name: string; headline: string; tagline: string };
   socials: { label: string; href: string }[];
   resumeUrl: string;
   roles: RoleInput[];
