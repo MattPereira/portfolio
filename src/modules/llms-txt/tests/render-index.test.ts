@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { renderIndex } from "../index";
+import { content, sentinels, siteUrl } from "./fixture";
+
+describe("renderIndex", () => {
+  it("renders the landing page as an llms.txt index", async () => {
+    await expect(renderIndex(content, siteUrl)).toMatchFileSnapshot("./__snapshots__/index.md");
+  });
+});
+
+describe("renderIndex invariants", () => {
+  const output = renderIndex(content, siteUrl);
+  const linkUrls = [...output.matchAll(/\]\(([^)]*)\)/g)].map(([, url]) => url);
+
+  it("leaves out Resume Bullets, counts, logos and Thumbnails", () => {
+    for (const sentinel of Object.values(sentinels)) {
+      expect(output).not.toContain(String(sentinel));
+    }
+  });
+
+  it("has no image paths", () => {
+    expect(output).not.toMatch(/\.(png|jpe?g|svg|gif|webp)\b/i);
+    expect(output).not.toContain("/content/");
+  });
+
+  it("links every site page absolutely, under siteUrl", () => {
+    expect(linkUrls.every(url => /^https?:\/\//.test(url))).toBe(true);
+    const siteLinks = linkUrls.filter(url => url.endsWith(".md") || url.endsWith(".txt"));
+    expect(siteLinks.length).toBeGreaterThan(0);
+    for (const url of siteLinks) expect(url.startsWith(`${siteUrl}/`)).toBe(true);
+  });
+
+  it("gives an entry without a Detail Page no .md link", () => {
+    expect(linkUrls.filter(url => url.endsWith(".md"))).toEqual([
+      `${siteUrl}/roles/acme.md`,
+      `${siteUrl}/projects/gizmo.md`,
+    ]);
+    expect(output).toContain("- Developer | Initech: Maintained TPS reports.");
+  });
+
+  it("starts with the H1, so there is no front matter", () => {
+    expect(output.startsWith("# Ada Owner\n")).toBe(true);
+  });
+});
