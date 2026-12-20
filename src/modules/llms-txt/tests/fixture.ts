@@ -1,0 +1,101 @@
+import type { IndexContent } from "../index";
+
+export const siteUrl = "https://owner.example";
+
+/** Planted where the site has private or volatile data; none may reach the output. */
+export const sentinels = {
+  resumeBullet: "SENTINEL_RESUME_BULLET",
+  logo: "/content/SENTINEL_LOGO.png",
+  thumbnail: "/content/SENTINEL_THUMBNAIL.png",
+  stars: 987654321,
+};
+
+const detail = {
+  subtitle: "Subtitle",
+  links: [{ label: "acme.example", url: "https://acme.example" }],
+  lede: "Lede.",
+  stack: ["TypeScript"],
+  highlights: [],
+  resumeBullets: [sentinels.resumeBullet],
+};
+
+const roleWithDetailPage = {
+  slug: "acme",
+  title: "Software Engineer",
+  employer: "Acme",
+  logo: { src: sentinels.logo, alt: "Acme logo" },
+  summary: "Built the widget pipeline.",
+  start: "2024-06",
+  end: null,
+  repos: ["acme/widgets"],
+  detail,
+};
+
+const roleWithoutDetailPage = {
+  slug: "initech",
+  title: "Developer",
+  employer: "Initech",
+  logo: { src: sentinels.logo, alt: "Initech logo" },
+  summary: "Maintained TPS reports.",
+  start: "2022-01",
+  end: "2023-11",
+  repos: [],
+};
+
+const project = {
+  slug: "gizmo",
+  title: "Gizmo",
+  summary: "A gizmo for golf clubs.",
+  repo: "owner/gizmo",
+  url: "https://github.com/owner/gizmo",
+  thumbnail: { light: sentinels.thumbnail, dark: sentinels.thumbnail },
+  showStars: true,
+  stars: sentinels.stars,
+  detail,
+};
+
+const video = {
+  slug: "intro",
+  title: "Intro to Gizmo",
+  description: "A tour of the gizmo",
+  url: "https://video.example/intro",
+  thumbnail: sentinels.thumbnail,
+};
+
+const hackathonWin = {
+  slug: "hackfest",
+  title: "Hackfest Bounty Winner",
+  date: "Feb 2024",
+  links: [
+    { label: "Github", url: "https://github.com/owner/hackfest" },
+    { label: "Devfolio", url: "https://devfolio.example/hackfest" },
+  ],
+  repoName: "hackfest",
+  thumbnail: { light: sentinels.thumbnail, dark: sentinels.thumbnail },
+};
+
+const credential = {
+  slug: "bootcamp",
+  title: "Software Engineering Certification",
+  institution: "Bootcamp",
+  logo: { src: sentinels.logo, alt: "Bootcamp logo" },
+  bullets: ["Completed a 700 hour course.", "Shipped a capstone."],
+  start: "2022-01",
+  end: "2022-01",
+  url: "https://bootcamp.example",
+};
+
+export const content: IndexContent = {
+  owner: { name: "Ada Owner", tagline: "Engineer focused on tight feedback loops." },
+  socials: [
+    { label: "GitHub", href: "https://github.com/owner" },
+    { label: "LinkedIn", href: "https://linkedin.example/owner" },
+  ],
+  resumeUrl: "https://docs.example/resume",
+  roles: [roleWithDetailPage, roleWithoutDetailPage],
+  projects: [project],
+  videos: [video],
+  videosPlaylistUrl: "https://video.example/playlist",
+  hackathonWins: [hackathonWin],
+  credentials: [credential],
+};
