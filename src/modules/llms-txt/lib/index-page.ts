@@ -1,24 +1,26 @@
-import { formatDates } from "./dates";
+import { formatDates } from "@/lib/dates";
+import { markdownTwinPath } from "./detail-pages";
 import type { CredentialInput, HackathonWinInput, IndexContent, ProjectInput, RoleInput, VideoInput } from "./types";
 
 function link(text: string, url: string): string {
   return `[${text}](${url})`;
 }
 
-/** An entry line: linked to its `.md` when it has a Detail Page, plain text otherwise. */
-function entryLine(name: string, mdUrl: string, hasDetailPage: boolean, rest: string): string {
+/** A Role or Project line: linked to its Markdown Twin when it has a Detail Page, plain text otherwise. */
+function rowLine(name: string, mdUrl: string, hasDetailPage: boolean, rest: string): string {
   return `- ${hasDetailPage ? link(name, mdUrl) : name}: ${rest}`;
 }
 
 function roleLine(role: RoleInput, siteUrl: string): string {
   const name = `${role.title} | ${role.employer}`;
-  const mdUrl = `${siteUrl}/roles/${role.slug}.md`;
-  return entryLine(name, mdUrl, role.detail !== undefined, `${role.summary} (${formatDates(role)})`);
+  const mdUrl = `${siteUrl}${markdownTwinPath("role", role.slug)}`;
+  return rowLine(name, mdUrl, role.detail !== undefined, `${role.summary} (${formatDates(role)})`);
 }
 
 function projectLine(project: ProjectInput, siteUrl: string): string {
-  const mdUrl = `${siteUrl}/projects/${project.slug}.md`;
-  return entryLine(project.title, mdUrl, project.detail !== undefined, project.summary);
+  const name = `${project.title} | ${project.repo}`;
+  const mdUrl = `${siteUrl}${markdownTwinPath("project", project.slug)}`;
+  return rowLine(name, mdUrl, project.detail !== undefined, project.summary);
 }
 
 function videoLine({ title, url, description }: VideoInput): string {
@@ -44,7 +46,7 @@ export function renderIndexMarkdown(content: IndexContent, siteUrl: string): str
   const header = [
     `# ${content.owner.name}`,
     "",
-    `> ${content.owner.tagline}`,
+    `> ${content.owner.headline}. ${content.owner.tagline}`,
     "",
     `- ${link("Site", siteUrl)}`,
     `- ${link("Resume", content.resumeUrl)}`,

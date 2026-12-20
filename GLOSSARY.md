@@ -65,6 +65,10 @@ _Avoid_: Description, tagline, blurb
 A page of its own for one Role or Project, made of Highlights.
 _Avoid_: Case study, project page
 
+**Markdown Twin**:
+A Detail Page rendered as Markdown for LLMs, served at the page's path plus `.md` and listed in `/llms.txt`.
+_Avoid_: Markdown version, .md page
+
 **Highlight**:
 One claim on a Detail Page, backed by the Code Artifacts listed under it.
 _Avoid_: Bullet, achievement

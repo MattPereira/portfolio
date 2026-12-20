@@ -1,5 +1,6 @@
-import { formatDates } from "./dates";
-import type { CodeArtifactInput, DetailInput, EntryInput, HighlightInput } from "./types";
+import { formatDates } from "@/lib/dates";
+import { detailPagePath } from "./detail-pages";
+import type { CodeArtifactInput, DetailInput, DetailPageInput, HighlightInput } from "./types";
 
 const kindLabels: Record<CodeArtifactInput["kind"], string> = { pr: "PR", repo: "Repo", commit: "Commit" };
 
@@ -19,21 +20,21 @@ function render(title: string, facts: string[], detail: DetailInput): string {
     [...facts, ...(links === "" ? [] : [`- **Links:** ${links}`])].join("\n"),
     detail.lede,
     `- **Stack:** ${detail.stack.join(" · ")}`,
-    ...(detail.highlights.length > 0 ? ["## Highlights", ...detail.highlights.map(highlightBlock)] : []),
+    ...detail.highlights.map(highlightBlock),
   ];
   return `${blocks.join("\n\n")}\n`;
 }
 
 /** A Detail Page as Markdown, in the page's own field order. */
-export function renderEntryMarkdown(entry: EntryInput, siteUrl: string): string {
-  if (entry.kind === "role") {
-    const { role } = entry;
+export function renderDetailPageMarkdown(detailPage: DetailPageInput, siteUrl: string): string {
+  if (detailPage.kind === "role") {
+    const { role } = detailPage;
     return render(
       role.title,
-      [`- **Dates:** ${formatDates(role)}`, `- **Page:** <${siteUrl}/roles/${role.slug}>`],
+      [`- **Dates:** ${formatDates(role)}`, `- **Page:** <${siteUrl}${detailPagePath("role", role.slug)}>`],
       role.detail,
     );
   }
-  const { project } = entry;
-  return render(project.title, [`- **Page:** <${siteUrl}/projects/${project.slug}>`], project.detail);
+  const { project } = detailPage;
+  return render(project.title, [`- **Page:** <${siteUrl}${detailPagePath("project", project.slug)}>`], project.detail);
 }

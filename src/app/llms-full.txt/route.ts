@@ -1,7 +1,8 @@
 import { llmsFull } from "@/lib/llms-txt";
+import { textResponse } from "@/lib/text-response";
 
 export const dynamic = "force-static";
 
 export function GET(): Response {
-  return new Response(llmsFull(), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return textResponse(llmsFull(), "text/plain");
 }

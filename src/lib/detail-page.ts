@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { siteMetadata } from "@/content/site";
 import type { Detail } from "@/content/types";
+import { markdownTwinPath } from "@/modules/llms-txt";
 
 type Entry = { slug: string; detail?: Detail };
 
@@ -22,4 +25,16 @@ export function findDetailPageEntry<T extends Entry>(entries: T[], slug: string)
 
 export interface DetailPageRouteProps {
   params: Promise<{ slug: string }>;
+}
+
+/** A Detail Page's discovery links: its Markdown Twin, and `/llms.txt` via `rel="describedby"`. */
+export function detailPageDiscovery(kind: "role" | "project", slug: string): Pick<Metadata, "alternates" | "icons"> {
+  return {
+    alternates: { types: { "text/markdown": markdownTwinPath(kind, slug) } },
+    // Metadata has no `<link>` field besides icons; `rel` overrides icons' default `rel="icon"`.
+    icons: {
+      icon: [...siteMetadata.favicons],
+      other: [{ rel: "describedby", url: "/llms.txt", type: "text/plain" }],
+    },
+  };
 }

@@ -1,4 +1,4 @@
-import type { EntryInput, IndexContent } from "../index";
+import type { DetailPageInput, IndexContent } from "../index";
 
 export const siteUrl = "https://owner.example";
 
@@ -103,7 +103,7 @@ const credential = {
 };
 
 export const content: IndexContent = {
-  owner: { name: "Ada Owner", tagline: "Engineer focused on tight feedback loops." },
+  owner: { name: "Ada Owner", headline: "Staff Engineer", tagline: "Engineer focused on tight feedback loops." },
   socials: [
     { label: "GitHub", href: "https://github.com/owner" },
     { label: "LinkedIn", href: "https://linkedin.example/owner" },
@@ -117,7 +117,7 @@ export const content: IndexContent = {
   credentials: [credential],
 };
 
-export const entries: EntryInput[] = [
+export const detailPages: DetailPageInput[] = [
   { kind: "role", role: roleWithDetailPage },
   { kind: "project", project },
 ];

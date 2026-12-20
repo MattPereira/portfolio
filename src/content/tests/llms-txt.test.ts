@@ -38,6 +38,19 @@ describe("llms.txt from live content", () => {
   // llms-full.txt holds the index and every entry, so it covers both.
   const full = llmsFull();
 
+  it("links every site page absolutely, under siteUrl", () => {
+    const urls = [...full.matchAll(/\]\(([^)]*)\)|<([^>\s]*)>/g)].map(([, inline, angle]) => inline ?? angle);
+    expect(urls.every(url => /^https?:\/\//.test(url))).toBe(true);
+    const siteLinks = [
+      `${siteUrl}/llms-full.txt`,
+      ...roles.filter(hasDetailPage).flatMap(({ slug }) => [`${siteUrl}/roles/${slug}`, `${siteUrl}/roles/${slug}.md`]),
+      ...projects
+        .filter(hasDetailPage)
+        .flatMap(({ slug }) => [`${siteUrl}/projects/${slug}`, `${siteUrl}/projects/${slug}.md`]),
+    ];
+    for (const url of siteLinks) expect(urls).toContain(url);
+  });
+
   it("has no image paths", () => {
     const paths = [
       ...[...roles, ...credentials].map(entry => entry.logo.src),
