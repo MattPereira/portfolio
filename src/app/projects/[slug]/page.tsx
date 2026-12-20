@@ -4,6 +4,7 @@ import { RepoThumbnail } from "@/components/repo-thumbnail";
 import { projects } from "@/content/projects";
 import { owner } from "@/content/site";
 import { detailPageParams, findDetailPageEntry, type DetailPageRouteProps } from "@/lib/detail-page";
+import { detailPageDiscovery } from "@/lib/llms-txt";
 
 export const dynamicParams = false;
 
@@ -13,7 +14,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: DetailPageRouteProps): Promise<Metadata> {
   const project = findDetailPageEntry(projects, (await params).slug);
-  return { title: `${project.title} | ${owner.name}`, description: project.summary };
+  return {
+    title: `${project.title} | ${owner.name}`,
+    description: project.summary,
+    ...detailPageDiscovery(`/projects/${project.slug}.md`),
+  };
 }
 
 export default async function ProjectDetailPage({ params }: DetailPageRouteProps) {

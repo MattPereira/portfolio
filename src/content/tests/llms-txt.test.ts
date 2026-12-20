@@ -8,7 +8,7 @@ import { roles } from "@/content/roles";
 import { siteUrl } from "@/content/site";
 import { videos } from "@/content/videos";
 import { hasDetailPage } from "@/lib/detail-page";
-import { llmsIndex } from "@/lib/llms-txt";
+import { llmsFull, llmsIndex } from "@/lib/llms-txt";
 
 const snapshotsDir = fileURLToPath(new URL("../../../resume/snapshots", import.meta.url));
 
@@ -35,6 +35,9 @@ describe("llms.txt from live content", () => {
     );
   });
 
+  // llms-full.txt holds the index and every entry, so it covers both.
+  const full = llmsFull();
+
   it("has no image paths", () => {
     const paths = [
       ...[...roles, ...credentials].map(entry => entry.logo.src),
@@ -43,15 +46,15 @@ describe("llms.txt from live content", () => {
       ),
       ...videos.map(video => video.thumbnail),
     ];
-    for (const path of paths) expect(output).not.toContain(path);
-    expect(output).not.toMatch(/\.(png|jpe?g|svg|gif|webp)\b/i);
+    for (const path of paths) expect(full).not.toContain(path);
+    expect(full).not.toMatch(/\.(png|jpe?g|svg|gif|webp)\b/i);
   });
 
   it("never shows the Resume's email or location", () => {
     const [email, location] = resumeContactDetails();
     expect(email).toContain("@");
     expect(location.length).toBeGreaterThan(0);
-    expect(output).not.toContain(email);
-    expect(output).not.toContain(location);
+    expect(full).not.toContain(email);
+    expect(full).not.toContain(location);
   });
 });

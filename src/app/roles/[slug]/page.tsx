@@ -5,6 +5,7 @@ import { roles } from "@/content/roles";
 import { owner } from "@/content/site";
 import { detailPageParams, findDetailPageEntry, type DetailPageRouteProps } from "@/lib/detail-page";
 import { formatDates } from "@/lib/dates";
+import { detailPageDiscovery } from "@/lib/llms-txt";
 
 export const dynamicParams = false;
 
@@ -14,7 +15,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: DetailPageRouteProps): Promise<Metadata> {
   const role = findDetailPageEntry(roles, (await params).slug);
-  return { title: `${role.title}, ${role.employer} | ${owner.name}`, description: role.summary };
+  return {
+    title: `${role.title}, ${role.employer} | ${owner.name}`,
+    description: role.summary,
+    ...detailPageDiscovery(`/roles/${role.slug}.md`),
+  };
 }
 
 export default async function RoleDetailPage({ params }: DetailPageRouteProps) {
