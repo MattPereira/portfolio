@@ -55,4 +55,9 @@ export const siteMetadata = {
   socialTitle: `${owner.name} | ${owner.headline}`,
   description: owner.tagline,
   socialImage: { url: "/thumbnail.png", width: 1200, height: 630, alt: owner.name },
+  /** Favicons. A page that sets its own `icons` replaces the layout's, so it must spread these back in. */
+  favicons: [
+    { url: "/favicon.svg", type: "image/svg+xml" },
+    { url: "/favicon.png", sizes: "256x256", type: "image/png" },
+  ],
 } as const;

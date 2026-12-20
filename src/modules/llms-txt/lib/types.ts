@@ -15,21 +15,48 @@ export interface LinkInput {
   url: string;
 }
 
+export interface CodeArtifactInput {
+  kind: "pr" | "repo" | "commit";
+  title: string;
+  repo: string;
+  url: string;
+}
+
+export interface HighlightInput {
+  heading: string;
+  body: string;
+  artifacts: CodeArtifactInput[];
+}
+
+/** What a Detail Page shows. Resume Bullets are deliberately absent. */
+export interface DetailInput {
+  subtitle: string;
+  links: LinkInput[];
+  lede: string;
+  stack: string[];
+  highlights: HighlightInput[];
+}
+
 export interface RoleInput extends DateRangeInput {
   slug: string;
   title: string;
   employer: string;
   summary: string;
   /** Present exactly when the entry has a Detail Page. */
-  detail?: object;
+  detail?: DetailInput;
 }
 
 export interface ProjectInput {
   slug: string;
   title: string;
   summary: string;
-  detail?: object;
+  detail?: DetailInput;
 }
+
+/** A Role or Project with a Detail Page, tagged by which. */
+export type EntryInput =
+  | { kind: "role"; role: RoleInput & { detail: DetailInput } }
+  | { kind: "project"; project: ProjectInput & { detail: DetailInput } };
 
 export interface VideoInput {
   title: string;

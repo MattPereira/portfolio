@@ -24,12 +24,7 @@ export const metadata: Metadata = {
     description: siteMetadata.description,
     images: [siteMetadata.socialImage],
   },
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.png", sizes: "256x256", type: "image/png" },
-    ],
-  },
+  icons: { icon: [...siteMetadata.favicons] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

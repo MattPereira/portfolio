@@ -1,4 +1,4 @@
-import type { IndexContent } from "../index";
+import type { EntryInput, IndexContent } from "../index";
 
 export const siteUrl = "https://owner.example";
 
@@ -12,10 +12,27 @@ export const sentinels = {
 
 const detail = {
   subtitle: "Subtitle",
-  links: [{ label: "acme.example", url: "https://acme.example" }],
+  links: [
+    { label: "acme.example", url: "https://acme.example" },
+    { label: "GitHub", url: "https://github.com/acme" },
+  ],
   lede: "Lede.",
-  stack: ["TypeScript"],
-  highlights: [],
+  stack: ["TypeScript", "Solidity"],
+  highlights: [
+    {
+      heading: "Faster builds",
+      body: "Cut build time in half.",
+      artifacts: [
+        { kind: "pr" as const, title: "Cache the build", repo: "acme/widgets", url: "https://github.com/acme/widgets/pull/1" },
+        { kind: "commit" as const, title: "Drop a slow step", repo: "acme/widgets", url: "https://github.com/acme/widgets/commit/abc" },
+      ],
+    },
+    {
+      heading: "A new repo",
+      body: "Started the gadget service.",
+      artifacts: [{ kind: "repo" as const, title: "acme/gadgets", repo: "acme/gadgets", url: "https://github.com/acme/gadgets" }],
+    },
+  ],
   resumeBullets: [sentinels.resumeBullet],
 };
 
@@ -99,3 +116,8 @@ export const content: IndexContent = {
   hackathonWins: [hackathonWin],
   credentials: [credential],
 };
+
+export const entries: EntryInput[] = [
+  { kind: "role", role: roleWithDetailPage },
+  { kind: "project", project },
+];
