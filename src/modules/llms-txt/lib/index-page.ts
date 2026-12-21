@@ -54,10 +54,11 @@ export function renderIndexMarkdown(content: IndexContent, siteUrl: string): str
   const header = [
     `# ${content.owner.name}`,
     "",
-    `> ${content.owner.headline}. ${content.owner.tagline}`,
+    `> ${content.owner.headline} in ${content.owner.location}. ${content.owner.tagline}`,
     "",
     `- ${link("Site", siteUrl)}`,
     `- ${link("Resume", `${siteUrl}${resumeMarkdownPath}`)}`,
+    `- ${link("Resume PDF", `${siteUrl}${content.resumePdfUrl}`)}`,
     ...content.socials.map(({ label, href }) => `- ${link(label, href)}`),
   ].join("\n");
 

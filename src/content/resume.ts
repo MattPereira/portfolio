@@ -13,7 +13,7 @@ export const resume: Resume = {
     {
       role: walletbeat,
       bullets: [
-        "Strengthened CI and decentralized deployment reliability while reducing Typescript type checking time by 87%",
+        "Strengthened CI and decentralized deployment reliability while reducing TypeScript type checking time by 87%",
         "Improved wallet rating accuracy by refining evaluation logic and expanding test coverage across wallet variants",
         "Made IPFS deploys resilient to provider outages by verifying builds against redundant providers and gateways",
       ],
@@ -22,7 +22,7 @@ export const resume: Resume = {
       role: balancerLabs,
       bullets: [
         "Built [liquidity pool creation UI](https://github.com/balancer/frontend-monorepo/tree/main/packages/lib/modules/pool/actions/create) abstracting complex pool configuration parameters into simple multi-step form",
-        "Created a Scaffold-ETH starter kit for prototyping custom pools and hooks on Balancer V3 (100+ github stars)",
+        "Created a Scaffold-ETH starter kit for prototyping custom pools and hooks on Balancer V3 (100+ GitHub stars)",
         "Implemented pool creation and liquidity operation features with unit and integration tests for the [Balancer SDK](https://github.com/balancer/b-sdk)",
         "Strengthened reliability of [frontend monorepo](https://github.com/balancer/frontend-monorepo) CI pipeline by improving unit, integration and E2E test coverage",
         "Produced developer documentation and [educational video series](https://www.youtube.com/playlist?list=PLFKRKS7Isj-LPvafy-qMuRSlnIFYxHNJw) covering how to build on Balancer's stack",
@@ -32,15 +32,15 @@ export const resume: Resume = {
     {
       role: buidlGuidl,
       bullets: [
-        "Built an interactive Scaffold-ETH tutorial dapp teaching Chainlink price feed, VRF, and automation integrations",
+        "Built an interactive Scaffold-ETH tutorial dApp teaching Chainlink price feed, VRF, and automation integrations",
         "Used Ponder framework to query on-chain data to aggregate member funding stream totals with frontend display",
-        "Mentored community members through technical blockers in smart contracts and dAPP architecture",
+        "Mentored community members through technical blockers in smart contracts and dApp architecture",
       ],
     },
     {
       role: hackForLa,
       bullets: [
-        "Implemented Figma designs using React, Typescript, and Sass for volunteer matching platform",
+        "Implemented Figma designs using React, TypeScript, and Sass for volunteer matching platform",
         "Built front-end forms and fixed Express server bugs for a volunteer relationship management system",
         "Streamlined developer onboarding with a contributor guide, PR template, and GitHub Actions review workflow",
       ],
@@ -60,12 +60,7 @@ export const resume: Resume = {
     },
     {
       project: scaffoldBalancerV3,
-      links: [
-        {
-          label: "Youtube",
-          url: "https://www.youtube.com/watch?v=m6q5M34ZdXw&list=PLFKRKS7Isj-LPvafy-qMuRSlnIFYxHNJw&index=1&t=1s",
-        },
-      ],
+      links: [{ label: "YouTube", url: "https://youtu.be/m6q5M34ZdXw" }],
       bullets: [
         "Wrote Foundry scripts to deploy tokens, custom liquidity pools, and hooks contracts on Balancer V3",
         "Built Next.js playground to inspect pool configurations and execute swaps, add liquidity, and remove liquidity",
@@ -75,7 +70,7 @@ export const resume: Resume = {
   ],
   skills: [
     "Blockchain, Ethereum, Viem, Wagmi, Solidity, Foundry, Hardhat, Tenderly, ERC-20, ERC-4626, Permit2",
-    "Next.js, React, Tanstack, Shadcn, Tailwind, Vitest, Playwright, Node.js, PostgreSQL, SQL, Drizzle, Neon",
-    "Claude Code, Codex, Orca, Cursor, Zed, MCP, Vercel, Typescript, Python, Github Actions",
+    "Next.js, React, TanStack, shadcn/ui, Tailwind, Vitest, Playwright, Node.js, Express, GraphQL, PostgreSQL, Drizzle, Neon",
+    "Claude Code, Codex, Orca, MCP, Vercel AI SDK, Langfuse, LLM evals, Vercel, TypeScript, Python, GitHub Actions",
   ],
 };

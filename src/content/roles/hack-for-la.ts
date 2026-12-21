@@ -121,7 +121,7 @@ export const hackForLa = {
       },
     ],
     resumeBullets: [
-      "Implemented Figma designs using React, Typescript, and Sass for volunteer matching platform",
+      "Implemented Figma designs using React, TypeScript, and Sass for volunteer matching platform",
       "Built front-end forms and fixed Express server bugs for a volunteer relationship management system",
       "Streamlined developer onboarding with a contributor guide, PR template, and GitHub Actions review workflow",
     ],

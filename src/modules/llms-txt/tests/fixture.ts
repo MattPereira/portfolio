@@ -109,10 +109,12 @@ export const content: IndexContent = {
     { id: "hackathons", label: "Hackathons" },
     { id: "education", label: "Education" },
   ],
-  owner: { name: "Ada Owner", headline: "Staff Engineer", tagline: "Engineer focused on tight feedback loops." },
+  owner: { name: "Ada Owner", headline: "Staff Engineer", tagline: "Engineer focused on tight feedback loops.", location: "Springfield, IL" },
+  resumePdfUrl: "/resume.pdf",
   socials: [
     { label: "GitHub", href: "https://github.com/owner" },
     { label: "LinkedIn", href: "https://linkedin.example/owner" },
+    { label: "Email", href: "mailto:ada@owner.example" },
   ],
   roles: [roleWithDetailPage, roleWithoutDetailPage],
   projects: [project],

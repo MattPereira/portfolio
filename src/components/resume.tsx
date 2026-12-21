@@ -28,7 +28,16 @@ function ResumeText({ text }: { text: string }) {
 function ExternalLink({ link }: { link: ResumeLink }) {
   return (
     <a href={link.url} target="_blank" rel="noreferrer" className={linkClassName}>
-      <ResumeText text={link.label} />
+      {link.screenLabel === undefined ? (
+        <ResumeText text={link.label} />
+      ) : (
+        <>
+          <span className="print:text-[9.5pt] screen:hidden">
+            <ResumeText text={link.label} />
+          </span>
+          <span className="hidden screen:inline">{link.screenLabel}</span>
+        </>
+      )}
     </a>
   );
 }
@@ -114,11 +123,11 @@ function ResumeRail() {
 
 function ResumeSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section id={title.toLowerCase()} className="mt-3 screen:mt-10 screen:scroll-mt-24">
-      <h2 className="border-b border-foreground/40 pb-0.5 print:border-accent text-[15px] font-bold uppercase screen:font-heading screen:border-border screen:pb-2 screen:text-2xl screen:normal-case">
+    <section id={title.toLowerCase()} className="mt-3 print:mt-4 screen:mt-10 screen:scroll-mt-24">
+      <h2 className="border-b border-foreground/40 pb-0.5 print:border-foreground/25 print:leading-[20px] text-[15px] font-bold uppercase screen:font-heading screen:border-border screen:pb-2 screen:text-2xl screen:normal-case">
         {title}
       </h2>
-      <div className="mt-1.5 space-y-2 screen:mt-4 screen:space-y-5">{children}</div>
+      <div className="mt-1.5 space-y-2 print:space-y-2.5 screen:mt-4 screen:space-y-5">{children}</div>
     </section>
   );
 }
@@ -126,15 +135,15 @@ function ResumeSection({ title, children }: { title: string; children: ReactNode
 function Entry({ heading, dated = false, bullets }: { heading: ResumeLinePart[]; dated?: boolean; bullets: string[] }) {
   const [title, ...meta] = heading;
   const dates = dated ? meta.pop() : undefined;
-  const metaClassName = "screen:text-[15px] screen:font-normal screen:text-muted-foreground";
+  const metaClassName = "print:font-normal screen:text-[15px] screen:font-normal screen:text-muted-foreground";
   return (
     <div>
-      <h3 className="font-semibold print:flex print:text-[10.5pt] print:items-baseline print:justify-between print:gap-4 screen:flex screen:flex-wrap screen:items-baseline">
+      <h3 className="font-semibold print:flex print:text-[10.5pt] print:leading-[18px] print:items-baseline print:justify-between print:gap-4 screen:flex screen:flex-wrap screen:items-baseline">
         <span className="screen:flex screen:flex-wrap screen:items-baseline screen:gap-x-2 screen:max-sm:contents">
           <span className="screen:text-lg screen:leading-snug screen:max-sm:basis-full">
             <Separated parts={[title]} />
           </span>
-          <span className="screen:hidden"> | </span>
+          <span className="print:font-normal screen:hidden"> | </span>
           <span aria-hidden className={`hidden screen:sm:inline ${metaClassName}`}>
             ·
           </span>
@@ -143,7 +152,7 @@ function Entry({ heading, dated = false, bullets }: { heading: ResumeLinePart[];
           </span>
         </span>
         {dates !== undefined && (
-          <span className={`${metaClassName} print:shrink-0 print:text-[9.5pt] print:font-normal screen:max-sm:ml-1 screen:sm:ml-auto`}>
+          <span className={`${metaClassName} print:shrink-0 print:text-[9.5pt] print:leading-[16px] print:text-foreground/70 screen:max-sm:ml-1 screen:sm:ml-auto`}>
             <span aria-hidden className="hidden screen:max-sm:inline">
               {"· "}
             </span>
@@ -158,16 +167,16 @@ function Entry({ heading, dated = false, bullets }: { heading: ResumeLinePart[];
 
 export function Resume() {
   return (
-    <article data-resume className="mx-auto max-w-4xl px-4 py-12 text-[14px] leading-snug lg:py-16 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-[1.3] print:[text-rendering:geometricPrecision] screen:max-w-6xl screen:text-[16px] screen:leading-[1.5] screen:xl:flex screen:xl:gap-12">
+    <article data-resume className="mx-auto max-w-4xl px-4 py-12 text-[14px] leading-snug lg:py-16 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-[16px] print:[text-rendering:geometricPrecision] screen:max-w-6xl screen:text-[16px] screen:leading-[1.5] screen:xl:flex screen:xl:gap-12">
       <div className="screen:xl:min-w-0 screen:xl:flex-1">
-        <div className="border-b border-foreground/40 pb-1 print:border-accent screen:flex screen:flex-col screen:gap-8 screen:border-border screen:pb-8 screen:sm:flex-row screen:sm:items-end screen:sm:justify-between">
+        <div className="border-b border-foreground/40 pb-1 print:border-foreground/25 screen:flex screen:flex-col screen:gap-8 screen:border-border screen:pb-8 screen:sm:flex-row screen:sm:items-end screen:sm:justify-between">
           <div>
-            <h1 className="text-[22px] font-bold screen:font-heading screen:text-4xl screen:leading-tight screen:sm:text-5xl">
+            <h1 className="text-[22px] font-bold print:leading-[28px] screen:font-heading screen:text-4xl screen:leading-tight screen:sm:text-5xl">
               {owner.name}
             </h1>
             <div className="screen:mt-5 screen:space-y-1 screen:text-[15px] screen:sm:text-[14px] screen:text-foreground/70">
               {resumeContactLines(owner.location, socials, siteUrl).map((line, i) => (
-                <p key={i} className="print:whitespace-nowrap print:text-[8.75pt] screen:max-sm:flex screen:max-sm:flex-col screen:max-sm:gap-1">
+                <p key={i} className="print:whitespace-nowrap print:text-[8.75pt] print:leading-[15px] screen:max-sm:flex screen:max-sm:flex-col screen:max-sm:gap-1">
                   <Separated
                     parts={line}
                     screenSeparator=" | "
