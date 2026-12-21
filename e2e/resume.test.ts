@@ -11,7 +11,7 @@ describe("/resume", () => {
     expect(res.headers.get("content-type")).toBe("text/html; charset=utf-8");
 
     const html = await res.text();
-    expect(html).toContain(owner.location);
+    expect(html.replace(/<[^>]+>/g, "")).toContain(owner.location);
     const headings = ["Experience", "Projects", "Skills", "Education"].map(heading => html.indexOf(`>${heading}</h2>`));
     expect(headings.every(index => index !== -1)).toBe(true);
     expect([...headings].sort((a, b) => a - b)).toEqual(headings);
