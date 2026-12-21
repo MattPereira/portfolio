@@ -9,13 +9,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "oxlint -c .oxlintrc.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project unit",
     "test:watch": "vitest --project unit",
     "lint:boundaries": "depcruise src",
     "check": "pnpm typecheck && pnpm lint && pnpm lint:boundaries && pnpm test",
-    "test:e2e": "vitest run --project e2e"
+    "test:e2e": "vitest run --project e2e",
+    "prepare": "husky"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -36,8 +37,9 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "dependency-cruiser": "^18.9.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.3.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "oxlint": "^1.97.0",
     "shadcn": "^4.23.0",
     "tailwindcss": "^4",
     "typescript": "^5",

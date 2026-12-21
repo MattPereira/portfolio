@@ -4,6 +4,10 @@
 
 Modules are deep modules: see [src/modules/README.md](./src/modules/README.md) before adding or importing one. Run `pnpm check` before committing.
 
+## Coding standards
+
+See [CODING_STANDARDS.md](./CODING_STANDARDS.md). No code comments: `pnpm lint` (oxlint) fails on them. A husky pre-commit hook runs `oxlint --fix` on staged files via lint-staged.
+
 ## End-to-end tests
 
 Run `pnpm test:e2e` locally when touching routes, rewrites or llms content. It builds with `next build`, starts `next start` on a free port, fetches real URLs and shuts the server down. It is kept out of `pnpm check` because building into `.next/` collides with a running `pnpm dev`. CI runs both on every PR.

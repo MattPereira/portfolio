@@ -2,12 +2,14 @@ import { owner } from "@/content/site";
 import { monoLabelClass, socialIconButtonClass } from "@/components/class-names";
 import { SocialLinks } from "@/components/social-links";
 
+const year = new Date().getFullYear();
+
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t py-6">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between">
         <p className={monoLabelClass}>
-          © {new Date().getFullYear()} {owner.name}
+          © {year} {owner.name}
         </p>
         <SocialLinks iconClassName="size-6" linkClassName={socialIconButtonClass} />
       </div>
