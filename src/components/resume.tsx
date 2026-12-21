@@ -60,7 +60,7 @@ function InlineLinks({ markdown }: { markdown: string }) {
 
 function Bullets({ bullets }: { bullets: string[] }) {
   return (
-    <ul className="screen:mt-2 screen:space-y-1.5">
+    <ul className="screen:mt-2 screen:max-w-4xl screen:space-y-1.5">
       {bullets.map(bullet => (
         <li key={bullet} className="pl-3 -indent-3 screen:pl-[1.1em] screen:-indent-[1.1em] screen:text-foreground/85">
           <span className="screen:inline-block screen:w-[1.1em] screen:indent-0 screen:text-muted-foreground">{"• "}</span>
@@ -101,7 +101,7 @@ function Entry({ heading: [title, ...meta], bullets }: { heading: ResumeLinePart
 
 export function Resume() {
   return (
-    <article data-resume className="mx-auto max-w-4xl px-4 py-12 text-[14px] leading-snug lg:py-16 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-[1.3] print:[text-rendering:geometricPrecision] screen:text-[16px] screen:leading-[1.65] screen:sm:text-[17px]">
+    <article data-resume className="mx-auto max-w-4xl px-4 py-12 text-[14px] leading-snug lg:py-16 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-[1.3] print:[text-rendering:geometricPrecision] screen:max-w-6xl screen:text-[16px] screen:leading-[1.65] screen:sm:text-[17px]">
       <header className="border-b border-foreground/40 pb-1 print:border-accent screen:flex screen:flex-col screen:gap-8 screen:border-border screen:pb-10 screen:sm:flex-row screen:sm:items-end screen:sm:justify-between">
         <div>
           <h1 className="text-[22px] screen:text-4xl screen:leading-tight screen:sm:text-5xl">
@@ -125,7 +125,7 @@ export function Resume() {
         </a>
       </header>
 
-      <p className="mt-3 screen:mt-10 screen:text-[19px] screen:leading-[1.6] screen:text-foreground/70">
+      <p className="mt-3 screen:mt-10 screen:max-w-4xl screen:text-[19px] screen:leading-[1.6] screen:text-foreground/70">
         <ResumeText text={resume.summary} />
       </p>
 
