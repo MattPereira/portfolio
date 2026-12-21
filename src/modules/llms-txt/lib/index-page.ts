@@ -1,5 +1,6 @@
 import { formatDates } from "@/lib/dates";
 import { markdownTwinPath } from "./detail-pages";
+import { resumeMarkdownPath } from "./resume";
 import type {
   CredentialInput,
   HackathonWinInput,
@@ -56,7 +57,7 @@ export function renderIndexMarkdown(content: IndexContent, siteUrl: string): str
     `> ${content.owner.headline}. ${content.owner.tagline}`,
     "",
     `- ${link("Site", siteUrl)}`,
-    `- ${link("Resume", content.resumeUrl)}`,
+    `- ${link("Resume", `${siteUrl}${resumeMarkdownPath}`)}`,
     ...content.socials.map(({ label, href }) => `- ${link(label, href)}`),
   ].join("\n");
 

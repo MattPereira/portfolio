@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, inject, it } from "vitest";
-import { owner } from "@/content/site";
+import { owner, siteUrl } from "@/content/site";
 
 const baseUrl = inject("baseUrl");
 
@@ -15,5 +15,9 @@ describe("/llms.txt", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("text/plain; charset=utf-8");
     expect((await res.text()).startsWith(`# ${owner.name}\n`)).toBe(true);
+  });
+
+  it("lists the Resume's Markdown Twin", async () => {
+    expect(await (await fetch(`${baseUrl}/llms.txt`)).text()).toContain(`(${siteUrl}/resume.md)`);
   });
 });

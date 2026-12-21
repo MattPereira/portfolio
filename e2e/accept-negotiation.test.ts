@@ -15,6 +15,7 @@ const pages = [
   { path: "/", contentType: "text/plain; charset=utf-8", heading: `# ${owner.name}\n` },
   { path: `/roles/${role.slug}`, contentType: "text/markdown; charset=utf-8", heading: `# ${role.title}\n` },
   { path: `/projects/${project.slug}`, contentType: "text/markdown; charset=utf-8", heading: `# ${project.title}\n` },
+  { path: "/resume", contentType: "text/markdown; charset=utf-8", heading: `# ${owner.name} | ${owner.headline}\n` },
 ];
 
 for (const { path, contentType, heading } of pages) {

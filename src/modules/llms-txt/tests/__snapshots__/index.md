@@ -3,7 +3,7 @@
 > Staff Engineer. Engineer focused on tight feedback loops.
 
 - [Site](https://owner.example)
-- [Resume](https://docs.example/resume)
+- [Resume](https://owner.example/resume.md)
 - [GitHub](https://github.com/owner)
 - [LinkedIn](https://linkedin.example/owner)
 

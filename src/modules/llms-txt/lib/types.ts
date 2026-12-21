@@ -80,11 +80,31 @@ export interface IndexContent {
   sections: SectionInput[];
   owner: { name: string; headline: string; tagline: string };
   socials: { label: string; href: string }[];
-  resumeUrl: string;
   roles: RoleInput[];
   projects: ProjectInput[];
   videos: VideoInput[];
   videosPlaylistUrl: string;
   hackathonWins: HackathonWinInput[];
+  credentials: CredentialInput[];
+}
+
+export interface ResumeExperienceInput {
+  role: DateRangeInput & { slug: string; title: string; employer: string };
+  bullets: string[];
+}
+
+export interface ResumeProjectInput {
+  project: { slug: string; title: string; repo: string };
+  links: LinkInput[];
+  bullets: string[];
+}
+
+export interface ResumeInput {
+  owner: { name: string; headline: string; location: string };
+  socials: { label: string; href: string }[];
+  summary: string;
+  experience: ResumeExperienceInput[];
+  projects: ResumeProjectInput[];
+  skills: string[];
   credentials: CredentialInput[];
 }

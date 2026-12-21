@@ -16,10 +16,11 @@ function resumeContactDetails(): string[] {
 describe("llms.txt from live content: invariants only, since content changes", () => {
   const output = llmsIndex();
 
-  it("links a .md for exactly the Roles and Projects with a Detail Page", () => {
+  it("links a .md for the Resume and exactly the Roles and Projects with a Detail Page", () => {
     const mdLinks = [...output.matchAll(/\]\(([^)]*\.md)\)/g)].map(([, url]) => url);
     expect(new Set(mdLinks)).toEqual(
       new Set([
+        `${siteUrl}/resume.md`,
         ...roles.filter(hasDetailPage).map(({ slug }) => `${siteUrl}/roles/${slug}.md`),
         ...projects.filter(hasDetailPage).map(({ slug }) => `${siteUrl}/projects/${slug}.md`),
       ]),

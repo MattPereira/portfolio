@@ -30,8 +30,13 @@ describe("renderIndex invariants", () => {
     for (const url of siteLinks) expect(url.startsWith(`${siteUrl}/`)).toBe(true);
   });
 
+  it("links the Resume's Markdown Twin", () => {
+    expect(output).toContain(`- [Resume](${siteUrl}/resume.md)`);
+  });
+
   it("gives a Role without a Detail Page no Markdown Twin link", () => {
     expect(linkUrls.filter(url => url.endsWith(".md"))).toEqual([
+      `${siteUrl}/resume.md`,
       `${siteUrl}/roles/acme.md`,
       `${siteUrl}/projects/gizmo.md`,
     ]);
