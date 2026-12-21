@@ -51,14 +51,16 @@
 }
 
 :root {
+  --light-card: #fff;
+  --light-ink: #14161a;
   color-scheme: light;
   --background: #fbfbfc;
   /* Alternating Section tint and the area outside the framed page column. */
   --band: #f1f2f5;
   --gutter: #f1f2f5;
-  --foreground: #14161a;
-  --card: #fff;
-  --card-foreground: #14161a;
+  --foreground: var(--light-ink);
+  --card: var(--light-card);
+  --card-foreground: var(--light-ink);
   --popover: #fff;
   --popover-foreground: #14161a;
   --primary: #f5c451;
@@ -126,18 +128,21 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-@page {
+@page resume {
   size: letter;
   margin: 0.4in 0.5in;
 }
 
 @media print {
-  :root,
-  .dark {
+  :root:has([data-resume]) {
     color-scheme: light;
-    --background: #fff;
-    --gutter: #fff;
-    --foreground: #14161a;
+    --background: var(--light-card);
+    --gutter: var(--light-card);
+    --foreground: var(--light-ink);
+  }
+
+  [data-resume] {
+    page: resume;
   }
 }
 

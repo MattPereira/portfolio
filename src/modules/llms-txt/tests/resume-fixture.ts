@@ -15,8 +15,8 @@ const gizmo = { slug: "gizmo", title: "Gizmo", repo: "owner/gizmo", summary: sen
 export const resume: ResumeInput = {
   owner: { name: "Ada Owner", headline: "Staff Engineer", location: "Springfield (UTC-5)" },
   socials: [
-    { label: "GitHub", href: "https://github.com/owner" },
-    { label: "Email", href: "mailto:ada@owner.example" },
+    { href: "https://github.com/owner" },
+    { href: "mailto:ada@owner.example" },
   ],
   summary: "Engineer focused on tight feedback loops.",
   experience: [

@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -5,20 +6,17 @@ import type { Project, Resume, Role } from "../src/content/types.ts";
 import { defaultOptions, loadEntry, type Options } from "./entries.ts";
 import { checkResumePdf, renderResumePdf } from "./resume-pdf.ts";
 
-type Kind = "role" | "project";
-
-interface Side {
-  kind: Kind;
-  live: { entry: Role | Project; bullets: string[] }[];
-  files: (Role | Project)[];
+interface Listed {
+  slug: string;
+  name: string;
 }
 
-const nameOf = (entry: Role | Project) => ("employer" in entry ? entry.employer : entry.title);
+interface OnResume extends Listed {
+  bullets: string[];
+}
 
-async function loadResume(options: Options) {
-  const exports: { resume?: Resume } = await import(pathToFileURL(join(options.contentDir, "resume.ts")).href);
-  if (!exports.resume) throw new Error(`${options.contentDir}/resume.ts exports no resume.`);
-  return exports.resume;
+interface InPortfolio extends Listed {
+  resumeBullets?: string[];
 }
 
 async function loadCollection<T extends Role | Project>(options: Options, collection: "roles" | "projects") {
@@ -28,69 +26,105 @@ async function loadCollection<T extends Role | Project>(options: Options, collec
   return Promise.all(slugs.sort().map(slug => loadEntry<T>(options, collection, slug)));
 }
 
-async function loadSide(options: Options, kind: Kind): Promise<Side> {
-  const resume = await loadResume(options);
-  if (kind === "role") {
-    return { kind, live: resume.experience.map(e => ({ entry: e.role, bullets: e.bullets })), files: await loadCollection<Role>(options, "roles") };
-  }
-  return { kind, live: resume.projects.map(p => ({ entry: p.project, bullets: p.bullets })), files: await loadCollection<Project>(options, "projects") };
+const kinds = {
+  role: {
+    nameField: "employer",
+    onResume: (resume: Resume) => resume.experience.map(({ role, bullets }) => ({ slug: role.slug, name: role.employer, bullets })),
+    inPortfolio: async (options: Options) =>
+      (await loadCollection<Role>(options, "roles")).map(role => ({ slug: role.slug, name: role.employer, resumeBullets: role.detail?.resumeBullets })),
+  },
+  project: {
+    nameField: "name",
+    onResume: (resume: Resume) => resume.projects.map(({ project, bullets }) => ({ slug: project.slug, name: project.title, bullets })),
+    inPortfolio: async (options: Options) =>
+      (await loadCollection<Project>(options, "projects")).map(project => ({
+        slug: project.slug,
+        name: project.title,
+        resumeBullets: project.detail?.resumeBullets,
+      })),
+  },
+} as const;
+
+type Kind = keyof typeof kinds;
+
+interface KindEntries {
+  kind: Kind;
+  onResume: OnResume[];
+  inPortfolio: InPortfolio[];
 }
 
-function summarize(kind: Kind, entry: Role | Project, bullets: string[]) {
-  return kind === "role" ? { slug: entry.slug, employer: nameOf(entry), bullets } : { slug: entry.slug, name: nameOf(entry), bullets };
+async function loadResume(options: Options) {
+  const exports: { resume?: Resume } = await import(pathToFileURL(join(options.contentDir, "resume.ts")).href);
+  if (!exports.resume) throw new Error(`${options.contentDir}/resume.ts exports no resume.`);
+  return exports.resume;
 }
 
-export function diffBullets(stored: string[], live: string[]) {
+async function loadEntries(options: Options, kind: Kind): Promise<KindEntries> {
+  const [resume, inPortfolio] = await Promise.all([loadResume(options), kinds[kind].inPortfolio(options)]);
+  return { kind, onResume: kinds[kind].onResume(resume), inPortfolio };
+}
+
+function summarize(kind: Kind, { slug, name }: Listed, bullets: string[]) {
+  return { slug, [kinds[kind].nameField]: name, bullets };
+}
+
+export function diffBullets(stored: string[], onResume: string[]) {
   return {
-    added: live.filter(bullet => !stored.includes(bullet)),
-    removed: stored.filter(bullet => !live.includes(bullet)),
+    added: onResume.filter(bullet => !stored.includes(bullet)),
+    removed: stored.filter(bullet => !onResume.includes(bullet)),
   };
 }
 
 async function list(options: Options) {
-  const [roles, projects] = await Promise.all((["role", "project"] as const).map(kind => loadSide(options, kind)));
+  const [roles, projects] = await Promise.all((["role", "project"] as const).map(kind => loadEntries(options, kind)));
   return {
-    roles: roles.live.map(({ entry, bullets }) => summarize("role", entry, bullets)),
-    projects: projects.live.map(({ entry, bullets }) => summarize("project", entry, bullets)),
+    roles: roles.onResume.map(entry => summarize("role", entry, entry.bullets)),
+    projects: projects.onResume.map(entry => summarize("project", entry, entry.bullets)),
   };
 }
 
 async function select(options: Options, kind: Kind, target: string) {
-  const { live, files } = await loadSide(options, kind);
-  const candidates = [...files, ...live.map(l => l.entry).filter(entry => !files.some(file => file.slug === entry.slug))];
+  const { onResume, inPortfolio } = await loadEntries(options, kind);
+  const candidates: Listed[] = [...inPortfolio, ...onResume.filter(entry => !inPortfolio.some(file => file.slug === entry.slug))];
   const bySlug = candidates.filter(entry => entry.slug === target);
-  const matches = bySlug.length ? bySlug : candidates.filter(entry => nameOf(entry).toLowerCase() === target.toLowerCase());
+  const matches = bySlug.length ? bySlug : candidates.filter(entry => entry.name.toLowerCase() === target.toLowerCase());
   if (matches.length > 1) throw new Error(`${matches.length} ${kind}s named "${target}"; pass a slug instead.`);
   if (!matches.length) throw new Error(`No ${kind} "${target}". Run pnpm --silent resume to list entries.`);
   const [entry] = matches;
-  const bullets = live.find(l => l.entry.slug === entry.slug)?.bullets ?? [];
-  const file = files.find(f => f.slug === entry.slug);
+  const bullets = onResume.find(onResumeEntry => onResumeEntry.slug === entry.slug)?.bullets ?? [];
+  const stored = inPortfolio.find(file => file.slug === entry.slug)?.resumeBullets;
   const result = summarize(kind, entry, bullets);
-  if (!file?.detail) return result;
-  return { ...result, resumeDiff: diffBullets(file.detail.resumeBullets, bullets) };
+  if (!stored) return result;
+  return { ...result, resumeDiff: diffBullets(stored, bullets) };
 }
 
 async function drift(options: Options) {
-  const sides = await Promise.all((["role", "project"] as const).map(kind => loadSide(options, kind)));
+  const byKind = await Promise.all((["role", "project"] as const).map(kind => loadEntries(options, kind)));
   const report = {
     stale: [] as { kind: Kind; slug: string; added: string[]; removed: string[] }[],
     notInPortfolio: [] as { kind: Kind; name: string }[],
     notInResume: [] as { kind: Kind; slug: string }[],
   };
-  for (const { kind, live, files } of sides) {
-    for (const { entry } of live) {
-      if (!files.some(file => file.slug === entry.slug)) report.notInPortfolio.push({ kind, name: nameOf(entry) });
+  for (const { kind, onResume, inPortfolio } of byKind) {
+    for (const entry of onResume) {
+      if (!inPortfolio.some(file => file.slug === entry.slug)) report.notInPortfolio.push({ kind, name: entry.name });
     }
-    for (const file of files) {
-      const match = live.find(l => l.entry.slug === file.slug);
+    for (const file of inPortfolio) {
+      const match = onResume.find(entry => entry.slug === file.slug);
       if (!match) report.notInResume.push({ kind, slug: file.slug });
-      else if (file.detail) {
-        const diff = diffBullets(file.detail.resumeBullets, match.bullets);
+      else if (file.resumeBullets) {
+        const diff = diffBullets(file.resumeBullets, match.bullets);
         if (diff.added.length || diff.removed.length) report.stale.push({ kind, slug: file.slug, ...diff });
       }
     }
   }
   return report;
+}
+
+async function renderAndStageResumePdf() {
+  const result = await renderResumePdf();
+  execFileSync("git", ["add", result.rendered]);
+  return result;
 }
 
 const usage = 'Usage: pnpm --silent resume [role <slug|"Employer"> | project <slug|"Name"> | drift | pdf [--check]]';
@@ -99,7 +133,7 @@ export async function runResume(args: string[], options: Options = defaultOption
   const [command, target] = args;
   if (!command) return list(options);
   if (command === "drift" && args.length === 1) return drift(options);
-  if (command === "pdf" && args.length === 1) return renderResumePdf();
+  if (command === "pdf" && args.length === 1) return renderAndStageResumePdf();
   if (command === "pdf" && args.length === 2 && target === "--check") return checkResumePdf();
   if ((command === "role" || command === "project") && args.length === 2 && target.trim()) return select(options, command, target);
   throw new Error(usage);

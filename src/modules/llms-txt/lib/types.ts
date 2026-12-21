@@ -101,7 +101,7 @@ export interface ResumeProjectInput {
 
 export interface ResumeInput {
   owner: { name: string; headline: string; location: string };
-  socials: { label: string; href: string }[];
+  socials: { href: string }[];
   summary: string;
   experience: ResumeExperienceInput[];
   projects: ResumeProjectInput[];

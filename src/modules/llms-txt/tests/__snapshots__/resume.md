@@ -1,6 +1,6 @@
 # Ada Owner | Staff Engineer
 
-[GitHub](https://github.com/owner) | [Email](mailto:ada@owner.example) | [Portfolio](https://owner.example) | Springfield (UTC-5)
+[github.com/owner](https://github.com/owner) | [ada@owner.example](mailto:ada@owner.example) | [owner.example](https://owner.example) | Springfield (UTC-5)
 
 Engineer focused on tight feedback loops.
 

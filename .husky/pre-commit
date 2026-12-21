@@ -1,2 +1,5 @@
 pnpm exec lint-staged
-node scripts/resume.ts pdf --check > /dev/null
+if ! node scripts/resume.ts pdf --check > /dev/null; then
+  echo "pre-commit: public/resume.pdf is stale. Run \`pnpm resume pdf\`, then commit again." >&2
+  exit 1
+fi

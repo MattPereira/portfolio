@@ -1,4 +1,5 @@
 import { formatResumeDates } from "@/lib/dates";
+import { resumeContacts, resumeProjectLinks, resumeRoleLine } from "@/lib/resume-layout";
 import type { CredentialInput, LinkInput, ResumeExperienceInput, ResumeInput, ResumeProjectInput } from "./types";
 
 export const resumeMarkdownPath = "/resume.md";
@@ -16,12 +17,11 @@ function section(heading: string, blocks: string[]): string {
 }
 
 function experienceEntry({ role, bullets }: ResumeExperienceInput): string {
-  return entry([role.title, role.employer, formatResumeDates(role)], bullets);
+  return entry(resumeRoleLine(role), bullets);
 }
 
 function projectEntry({ project, links, bullets }: ResumeProjectInput): string {
-  const repoLink = { label: "GitHub", url: `https://github.com/${project.repo}` };
-  return entry([project.title, ...[repoLink, ...links].map(link)], bullets);
+  return entry([project.title, ...resumeProjectLinks(project.repo, links).map(link)], bullets);
 }
 
 function credentialEntry(credential: CredentialInput): string {
@@ -31,11 +31,7 @@ function credentialEntry(credential: CredentialInput): string {
 }
 
 export function renderResumeMarkdown(resume: ResumeInput, siteUrl: string): string {
-  const contacts = [
-    ...resume.socials.map(({ label, href }) => link({ label, url: href })),
-    link({ label: "Portfolio", url: siteUrl }),
-    resume.owner.location,
-  ];
+  const contacts = [...resumeContacts(resume.socials, siteUrl).map(link), resume.owner.location];
   const blocks = [
     `# ${resume.owner.name} | ${resume.owner.headline}`,
     contacts.join(" | "),
