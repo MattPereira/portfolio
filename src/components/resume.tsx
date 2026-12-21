@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import type { ReactNode } from "react";
 import { primaryButtonClass } from "@/components/class-names";
 import { credentials } from "@/content/credentials";
@@ -84,7 +83,6 @@ const sectionTitles = ["Experience", "Projects", "Skills", "Education"];
 function DownloadPdfButton({ className }: { className: string }) {
   return (
     <a href={resumePdfUrl} download className={`${primaryButtonClass} shrink-0 justify-center print:hidden ${className}`}>
-      <Download className="size-4" aria-hidden />
       Download PDF
     </a>
   );
