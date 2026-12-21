@@ -5,7 +5,7 @@ import { credentials } from "@/content/credentials";
 import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
-import { siteUrl } from "@/content/site";
+import { sections, siteUrl } from "@/content/site";
 import { videos } from "@/content/videos";
 import { hasDetailPage } from "@/lib/detail-page";
 import { llmsFull, llmsIndex } from "@/lib/llms-txt";
@@ -31,6 +31,11 @@ describe("llms.txt from live content: invariants only, since content changes", (
         ...projects.filter(hasDetailPage).map(({ slug }) => `${siteUrl}/projects/${slug}.md`),
       ]),
     );
+  });
+
+  it("has the nav's sections as its headings, in nav order", () => {
+    const headings = [...output.matchAll(/^## (.*)$/gm)].map(([, heading]) => heading);
+    expect(headings).toEqual([...sections.map(({ label }) => label), "Optional"]);
   });
 
   const full = llmsFull();

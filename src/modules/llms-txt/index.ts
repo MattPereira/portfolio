@@ -16,6 +16,8 @@ export type {
   LinkInput,
   ProjectInput,
   RoleInput,
+  SectionId,
+  SectionInput,
   VideoInput,
 } from "./lib/types";
 

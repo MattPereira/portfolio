@@ -1,6 +1,14 @@
 import { formatDates } from "@/lib/dates";
 import { markdownTwinPath } from "./detail-pages";
-import type { CredentialInput, HackathonWinInput, IndexContent, ProjectInput, RoleInput, VideoInput } from "./types";
+import type {
+  CredentialInput,
+  HackathonWinInput,
+  IndexContent,
+  ProjectInput,
+  RoleInput,
+  SectionId,
+  VideoInput,
+} from "./types";
 
 function link(text: string, url: string): string {
   return `[${text}](${url})`;
@@ -52,13 +60,17 @@ export function renderIndexMarkdown(content: IndexContent, siteUrl: string): str
     ...content.socials.map(({ label, href }) => `- ${link(label, href)}`),
   ].join("\n");
 
+  const sectionLines: Record<SectionId, () => string[]> = {
+    experience: () => content.roles.map(role => roleLine(role, siteUrl)),
+    projects: () => content.projects.map(project => projectLine(project, siteUrl)),
+    videos: () => [`- ${link("See the playlist", content.videosPlaylistUrl)}`, ...content.videos.map(videoLine)],
+    hackathons: () => content.hackathonWins.flatMap(hackathonWinLines),
+    education: () => content.credentials.flatMap(credentialLines),
+  };
+
   const blocks = [
     header,
-    section("Experience", content.roles.map(role => roleLine(role, siteUrl))),
-    section("Projects", content.projects.map(project => projectLine(project, siteUrl))),
-    section("Videos", [`- ${link("See the playlist", content.videosPlaylistUrl)}`, ...content.videos.map(videoLine)]),
-    section("Hackathons", content.hackathonWins.flatMap(hackathonWinLines)),
-    section("Education", content.credentials.flatMap(credentialLines)),
+    ...content.sections.map(({ id, label }) => section(label, sectionLines[id]())),
     section("Optional", [
       `- ${link("Full content", `${siteUrl}/llms-full.txt`)}: This index followed by every Role and Project Detail Page`,
     ]),

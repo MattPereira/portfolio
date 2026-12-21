@@ -2,12 +2,13 @@ import { credentials } from "@/content/credentials";
 import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
-import { owner, resumeUrl, siteUrl, socials } from "@/content/site";
+import { owner, resumeUrl, sections, siteUrl, socials } from "@/content/site";
 import { videos, videosPlaylistUrl } from "@/content/videos";
 import { findDetailPageEntry } from "@/lib/detail-page";
 import { renderEntry, renderFull, renderIndex, type IndexContent } from "@/modules/llms-txt";
 
 const content: IndexContent = {
+  sections,
   owner,
   socials,
   resumeUrl,

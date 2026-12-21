@@ -102,6 +102,13 @@ const credential = {
 };
 
 export const content: IndexContent = {
+  sections: [
+    { id: "experience", label: "Experience" },
+    { id: "projects", label: "Projects" },
+    { id: "videos", label: "Videos" },
+    { id: "hackathons", label: "Hackathons" },
+    { id: "education", label: "Education" },
+  ],
   owner: { name: "Ada Owner", headline: "Staff Engineer", tagline: "Engineer focused on tight feedback loops." },
   socials: [
     { label: "GitHub", href: "https://github.com/owner" },
