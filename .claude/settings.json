@@ -3,9 +3,6 @@
     "commit": "",
     "pr": ""
   },
-  "enabledPlugins": {
-    "mattpocock-skills@mattpocock": false
-  },
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "anthropic-skills:android-widget-builder": "off",
