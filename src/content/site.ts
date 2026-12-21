@@ -5,7 +5,7 @@ export interface SectionLink {
   label: string;
 }
 
-export type SocialId = "github" | "linkedin" | "twitter" | "telegram";
+export type SocialId = "github" | "linkedin" | "twitter" | "telegram" | "email";
 
 export interface SocialLink {
   id: SocialId;
@@ -39,6 +39,7 @@ export const socials: SocialLink[] = [
   { id: "twitter", label: "Twitter", href: "https://x.com/ghostinthemiata" },
   { id: "telegram", label: "Telegram", href: "https://t.me/mattpereira" },
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/-matt-pereira-/" },
+  { id: "email", label: "Email", href: "mailto:mattpereira.dev@gmail.com" },
 ];
 
 export const contactUrl = socials.find(({ id }) => id === "telegram")!.href;

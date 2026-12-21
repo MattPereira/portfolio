@@ -10,7 +10,7 @@ import { renderEntry, renderFull, renderIndex, type IndexContent } from "@/modul
 const content: IndexContent = {
   sections,
   owner,
-  socials,
+  socials: socials.filter(({ id }) => id !== "email"),
   resumeUrl,
   roles,
   projects,
