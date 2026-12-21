@@ -24,7 +24,7 @@ export async function Landing() {
   const stats = [
     { value: `${yearsSinceFirstRole()}+`, label: "Years experience", mobileLabel: "Years exp" },
     { value: pullRequests?.toLocaleString("en-US"), label: "Merged PRs" },
-    { value: stars?.toLocaleString("en-US"), label: "Stars on GitHub" },
+    { value: stars?.toLocaleString("en-US"), label: "Stars on GitHub", mobileLabel: "GitHub stars" },
   ];
   return (
     <section id="landing" className="scroll-mt-16 border-b py-12 lg:pt-28 lg:pb-24">
