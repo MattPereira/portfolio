@@ -9,8 +9,8 @@ describe("Resume listing", () => {
   it("lists every Resume entry with its Resume Bullets, Markdown links intact", async () => {
     expect(await run([])).toEqual({
       roles: [
-        { slug: "example-labs", employer: "Example Labs", bullets: ["Built [a tool](https://example.com)", "Improved reliability"] },
-        { slug: "acme-rerun", employer: "Acme", bullets: ["Shipped fixes", "Fixed critical bugs"] },
+        { slug: "example-labs", name: "Example Labs", bullets: ["Built [a tool](https://example.com)", "Improved reliability"] },
+        { slug: "acme-rerun", name: "Acme", bullets: ["Shipped fixes", "Fixed critical bugs"] },
       ],
       projects: [
         { slug: "example-app", name: "Example App", bullets: ["Built an app"] },
@@ -22,20 +22,20 @@ describe("Resume listing", () => {
 
 describe("Resume selection", () => {
   it("selects by slug or by employer name", async () => {
-    expect(await run(["role", "example-labs"])).toMatchObject({ employer: "Example Labs", bullets: ["Built [a tool](https://example.com)", "Improved reliability"] });
+    expect(await run(["role", "example-labs"])).toMatchObject({ name: "Example Labs", bullets: ["Built [a tool](https://example.com)", "Improved reliability"] });
     expect(await run(["role", "example labs"])).toMatchObject({ slug: "example-labs" });
     expect(await run(["project", "Example App"])).toMatchObject({ slug: "example-app", bullets: ["Built an app"] });
   });
 
   it("diffs an entry's Resume Bullets against its stored resumeBullets", async () => {
     expect(await run(["role", "acme-rerun"])).toMatchObject({
-      employer: "Acme",
+      name: "Acme",
       resumeDiff: { added: ["Fixed critical bugs"], removed: ["Fixed bugs"] },
     });
   });
 
   it("gives an existing Role absent from the Resume no bullets", async () => {
-    expect(await run(["role", "acme"])).toEqual({ slug: "acme", employer: "Acme", bullets: [] });
+    expect(await run(["role", "acme"])).toEqual({ slug: "acme", name: "Acme", bullets: [] });
   });
 
   it("rejects an unknown name and bad usage", async () => {

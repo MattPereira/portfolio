@@ -28,13 +28,11 @@ async function loadCollection<T extends Role | Project>(options: Options, collec
 
 const kinds = {
   role: {
-    nameField: "employer",
     onResume: (resume: Resume) => resume.experience.map(({ role, bullets }) => ({ slug: role.slug, name: role.employer, bullets })),
     inPortfolio: async (options: Options) =>
       (await loadCollection<Role>(options, "roles")).map(role => ({ slug: role.slug, name: role.employer, resumeBullets: role.detail?.resumeBullets })),
   },
   project: {
-    nameField: "name",
     onResume: (resume: Resume) => resume.projects.map(({ project, bullets }) => ({ slug: project.slug, name: project.title, bullets })),
     inPortfolio: async (options: Options) =>
       (await loadCollection<Project>(options, "projects")).map(project => ({
@@ -64,8 +62,8 @@ async function loadEntries(options: Options, kind: Kind): Promise<KindEntries> {
   return { kind, onResume: kinds[kind].onResume(resume), inPortfolio };
 }
 
-function summarize(kind: Kind, { slug, name }: Listed, bullets: string[]) {
-  return { slug, [kinds[kind].nameField]: name, bullets };
+function summarize({ slug, name }: Listed, bullets: string[]) {
+  return { slug, name, bullets };
 }
 
 export function diffBullets(stored: string[], onResume: string[]) {
@@ -78,8 +76,8 @@ export function diffBullets(stored: string[], onResume: string[]) {
 async function list(options: Options) {
   const [roles, projects] = await Promise.all((["role", "project"] as const).map(kind => loadEntries(options, kind)));
   return {
-    roles: roles.onResume.map(entry => summarize("role", entry, entry.bullets)),
-    projects: projects.onResume.map(entry => summarize("project", entry, entry.bullets)),
+    roles: roles.onResume.map(entry => summarize(entry, entry.bullets)),
+    projects: projects.onResume.map(entry => summarize(entry, entry.bullets)),
   };
 }
 
@@ -93,7 +91,7 @@ async function select(options: Options, kind: Kind, target: string) {
   const [entry] = matches;
   const bullets = onResume.find(onResumeEntry => onResumeEntry.slug === entry.slug)?.bullets ?? [];
   const stored = inPortfolio.find(file => file.slug === entry.slug)?.resumeBullets;
-  const result = summarize(kind, entry, bullets);
+  const result = summarize(entry, bullets);
   if (!stored) return result;
   return { ...result, resumeDiff: diffBullets(stored, bullets) };
 }

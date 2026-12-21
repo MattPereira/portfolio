@@ -3,21 +3,21 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
-import { markdownTwinHash } from "@/lib/resume-pdf-stamp";
-import { checkResumePdf, stampMarkdownTwinHash } from "./resume-pdf.ts";
+import { resumePdfHash } from "@/lib/resume-pdf-stamp";
+import { checkResumePdf, stampResumePdfHash } from "./resume-pdf.ts";
 
 async function pdfStampedWith(hash: string) {
   const pdf = await PDFDocument.create();
   pdf.addPage();
-  await stampMarkdownTwinHash(pdf, hash);
+  await stampResumePdfHash(pdf, hash);
   const path = join(await mkdtemp(join(tmpdir(), "resume-pdf-")), "resume.pdf");
   await writeFile(path, await pdf.save());
   return path;
 }
 
 describe("checkResumePdf", () => {
-  it("passes when the PDF's stamped hash matches the current Markdown Twin", async () => {
-    const path = await pdfStampedWith(markdownTwinHash());
+  it("passes when the PDF's stamped hash matches the current Resume and its layout", async () => {
+    const path = await pdfStampedWith(resumePdfHash());
     await expect(checkResumePdf(path)).resolves.toBeDefined();
   });
 

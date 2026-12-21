@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./resume-print.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -126,24 +127,6 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-}
-
-@page resume {
-  size: letter;
-  margin: 0.4in 0.5in;
-}
-
-@media print {
-  :root:has([data-resume]) {
-    color-scheme: light;
-    --background: var(--light-card);
-    --gutter: var(--light-card);
-    --foreground: var(--light-ink);
-  }
-
-  [data-resume] {
-    page: resume;
-  }
 }
 
 @layer base {

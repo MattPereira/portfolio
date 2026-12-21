@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resumeContactLines, resumeProjectLinks, resumeRoleLine } from "@/lib/resume-layout";
+import { resumeContactLines, resumeCredentialLine, resumeProjectLine, resumeRoleLine } from "@/lib/resume-layout";
 
 describe("resumeContactLines", () => {
   it("puts location and email on the first line, then GitHub, LinkedIn and the site, leaving out other socials", () => {
@@ -26,11 +26,28 @@ describe("resumeContactLines", () => {
   });
 });
 
-describe("resumeProjectLinks", () => {
-  it("leads with the project's GitHub repo", () => {
-    expect(resumeProjectLinks("owner/app", [{ label: "Website", url: "https://app.example" }])).toEqual([
+describe("resumeProjectLine", () => {
+  it("is the title, then the project's GitHub repo, then its other links", () => {
+    expect(resumeProjectLine({ title: "App", repo: "owner/app" }, [{ label: "Website", url: "https://app.example" }])).toEqual([
+      "App",
       { label: "GitHub", url: "https://github.com/owner/app" },
       { label: "Website", url: "https://app.example" },
+    ]);
+  });
+});
+
+describe("resumeCredentialLine", () => {
+  it("is title, institution linked to its site, and Resume dates", () => {
+    expect(
+      resumeCredentialLine({ title: "BS", institution: "Uni", url: "https://uni.example", start: "2015-09", end: "2019-05" }),
+    ).toEqual(["BS", { label: "Uni", url: "https://uni.example" }, "Sep 2015 - May 2019"]);
+  });
+
+  it("leaves the institution as text when it has no site", () => {
+    expect(resumeCredentialLine({ title: "Cert", institution: "School", url: null, start: "2022-03", end: "2022-03" })).toEqual([
+      "Cert",
+      "School",
+      "Mar 2022",
     ]);
   });
 });

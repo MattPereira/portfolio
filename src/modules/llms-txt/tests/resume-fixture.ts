@@ -26,7 +26,7 @@ export const resume: ResumeInput = {
       bullets: ["Built the [widget pipeline](https://acme.example/widgets) and cut build time in half"],
     },
     {
-      role: { slug: "initech", title: "Developer", employer: "Initech", start: "2022-01", end: "2023-11" },
+      role: { title: "Developer", employer: "Initech", start: "2022-01", end: "2023-11" },
       bullets: ["Maintained TPS reports"],
     },
   ],

@@ -5,7 +5,7 @@ import { owner } from "@/content/site";
 const baseUrl = inject("baseUrl");
 
 describe("/resume", () => {
-  it("serves the Resume as HTML, its sections in the Doc's order", async () => {
+  it("serves the Resume as HTML, its sections in Resume order", async () => {
     const res = await fetch(`${baseUrl}/resume`);
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("text/html; charset=utf-8");

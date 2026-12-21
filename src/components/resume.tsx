@@ -3,10 +3,16 @@ import type { ReactNode } from "react";
 import { primaryButtonClass } from "@/components/class-names";
 import { credentials } from "@/content/credentials";
 import { resume } from "@/content/resume";
-import { owner, siteUrl, socials } from "@/content/site";
-import { formatResumeDates } from "@/lib/dates";
+import { owner, resumePdfUrl, siteUrl, socials } from "@/content/site";
 import { parseInlineLinks } from "@/lib/inline-links";
-import { resumeContactLines, resumeProjectLinks, resumeRoleLine, type ResumeLink } from "@/lib/resume-layout";
+import {
+  resumeContactLines,
+  resumeCredentialLine,
+  resumeProjectLine,
+  resumeRoleLine,
+  type ResumeLink,
+  type ResumeLinePart,
+} from "@/lib/resume-layout";
 
 const linkClassName = "underline decoration-foreground/30 underline-offset-2 hover:decoration-primary";
 
@@ -28,11 +34,11 @@ function ExternalLink({ link }: { link: ResumeLink }) {
   );
 }
 
-function Separated({ items }: { items: ReactNode[] }) {
-  return items.map((item, i) => (
+function Separated({ parts }: { parts: ResumeLinePart[] }) {
+  return parts.map((part, i) => (
     <span key={i}>
       {i > 0 && " | "}
-      {typeof item === "string" ? <ResumeText text={item} /> : item}
+      {typeof part === "string" ? <ResumeText text={part} /> : <ExternalLink link={part} />}
     </span>
   ));
 }
@@ -65,11 +71,11 @@ function ResumeSection({ title, children }: { title: string; children: ReactNode
   );
 }
 
-function Entry({ heading, bullets }: { heading: ReactNode[]; bullets: string[] }) {
+function Entry({ heading, bullets }: { heading: ResumeLinePart[]; bullets: string[] }) {
   return (
     <div>
       <h3 className="font-semibold">
-        <Separated items={heading} />
+        <Separated parts={heading} />
       </h3>
       <Bullets bullets={bullets} />
     </div>
@@ -79,7 +85,7 @@ function Entry({ heading, bullets }: { heading: ReactNode[]; bullets: string[] }
 export function Resume() {
   return (
     <article data-resume className="mx-auto max-w-4xl px-4 py-12 text-[14px] leading-snug lg:py-16 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-[1.3] print:[text-rendering:geometricPrecision]">
-      <a href="/resume.pdf" download className={`${primaryButtonClass} mb-8 print:hidden`}>
+      <a href={resumePdfUrl} download className={`${primaryButtonClass} mb-8 print:hidden`}>
         <Download className="size-4" aria-hidden />
         Download PDF
       </a>
@@ -90,11 +96,7 @@ export function Resume() {
         </h1>
         {resumeContactLines(owner.location, socials, siteUrl).map((line, i) => (
           <p key={i} className="print:whitespace-nowrap">
-            <Separated
-              items={line.map(contact =>
-                typeof contact === "string" ? contact : <ExternalLink key={contact.url} link={contact} />,
-              )}
-            />
+            <Separated parts={line} />
           </p>
         ))}
       </header>
@@ -111,14 +113,7 @@ export function Resume() {
 
       <ResumeSection title="Projects">
         {resume.projects.map(({ project, links, bullets }) => (
-          <Entry
-            key={project.slug}
-            heading={[
-              project.title,
-              ...resumeProjectLinks(project.repo, links).map(link => <ExternalLink key={link.url} link={link} />),
-            ]}
-            bullets={bullets}
-          />
+          <Entry key={project.slug} heading={resumeProjectLine(project, links)} bullets={bullets} />
         ))}
       </ResumeSection>
 
@@ -128,19 +123,7 @@ export function Resume() {
 
       <ResumeSection title="Education">
         {credentials.map(credential => (
-          <Entry
-            key={credential.slug}
-            heading={[
-              credential.title,
-              credential.url === null ? (
-                credential.institution
-              ) : (
-                <ExternalLink link={{ label: credential.institution, url: credential.url }} />
-              ),
-              formatResumeDates(credential),
-            ]}
-            bullets={credential.bullets}
-          />
+          <Entry key={credential.slug} heading={resumeCredentialLine(credential)} bullets={credential.bullets} />
         ))}
       </ResumeSection>
     </article>

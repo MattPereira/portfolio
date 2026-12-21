@@ -1,10 +1,11 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { PDFDict, PDFDocument, PDFName, PDFString } from "pdf-lib";
+import { resumePdfUrl } from "../src/content/site.ts";
 import { buildAndServeSite } from "./serve-site.ts";
 
 const root = new URL("../", import.meta.url);
-export const resumePdfPath = new URL("public/resume.pdf", root).pathname;
+export const resumePdfPath = new URL(`public${resumePdfUrl}`, root).pathname;
 
 const isBareSpecifier = (specifier: string) => !/^(\.{0,2}\/|[a-z][a-z\d+.-]*:)/i.test(specifier);
 const notFoundCodes = new Set(["ERR_MODULE_NOT_FOUND", "ERR_UNSUPPORTED_DIR_IMPORT"]);
@@ -31,7 +32,7 @@ function resolveSrcLikeNext() {
   });
 }
 
-async function markdownTwinStamp(): Promise<typeof import("../src/lib/resume-pdf-stamp.ts")> {
+async function resumePdfStamp(): Promise<typeof import("../src/lib/resume-pdf-stamp.ts")> {
   resolveSrcLikeNext();
   return import(new URL("src/lib/resume-pdf-stamp.ts", root).href);
 }
@@ -40,9 +41,9 @@ export function pdfInfo(pdf: PDFDocument) {
   return pdf.context.lookup(pdf.context.trailerInfo.Info, PDFDict);
 }
 
-export async function stampMarkdownTwinHash(pdf: PDFDocument, hash: string) {
-  const { markdownTwinHashKey } = await markdownTwinStamp();
-  pdfInfo(pdf).set(PDFName.of(markdownTwinHashKey), PDFString.of(hash));
+export async function stampResumePdfHash(pdf: PDFDocument, hash: string) {
+  const { resumePdfHashKey } = await resumePdfStamp();
+  pdfInfo(pdf).set(PDFName.of(resumePdfHashKey), PDFString.of(hash));
 }
 
 async function stampedHash(pdfPath: string) {
@@ -50,22 +51,22 @@ async function stampedHash(pdfPath: string) {
   if (!bytes) return undefined;
   const pdf = await PDFDocument.load(bytes, { updateMetadata: false }).catch(() => undefined);
   if (!pdf) return undefined;
-  const { markdownTwinHashKey } = await markdownTwinStamp();
-  const stamp = pdfInfo(pdf).lookup(PDFName.of(markdownTwinHashKey));
+  const { resumePdfHashKey } = await resumePdfStamp();
+  const stamp = pdfInfo(pdf).lookup(PDFName.of(resumePdfHashKey));
   return stamp instanceof PDFString ? stamp.decodeText() : undefined;
 }
 
 export async function checkResumePdf(pdfPath = resumePdfPath) {
-  const { markdownTwinHash } = await markdownTwinStamp();
-  if ((await stampedHash(pdfPath)) !== markdownTwinHash()) {
-    throw new Error(`${pdfPath} doesn't match the Resume: run \`pnpm resume pdf\``);
+  const { resumePdfHash } = await resumePdfStamp();
+  if ((await stampedHash(pdfPath)) !== resumePdfHash()) {
+    throw new Error(`${pdfPath} doesn't match the Resume and its layout: run \`pnpm resume pdf\``);
   }
   return { fresh: pdfPath };
 }
 
 export async function renderResumePdf(pdfPath = resumePdfPath) {
   const { chromium } = await import("playwright");
-  const { markdownTwinHash } = await markdownTwinStamp();
+  const { resumePdfHash } = await resumePdfStamp();
   const site = await buildAndServeSite();
   try {
     const browser = await chromium.launch();
@@ -74,7 +75,7 @@ export async function renderResumePdf(pdfPath = resumePdfPath) {
       await page.goto(`${site.baseUrl}/resume`, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready);
       const printed = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
-      await stampMarkdownTwinHash(printed, markdownTwinHash());
+      await stampResumePdfHash(printed, resumePdfHash());
       await writeFile(pdfPath, await printed.save());
     } finally {
       await browser.close();

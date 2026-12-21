@@ -6,6 +6,7 @@ import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { resume } from "@/content/resume";
 import { roles } from "@/content/roles";
+import { owner } from "@/content/site";
 import { videos } from "@/content/videos";
 import type { DateRange } from "@/content/types";
 import { hasDetailPage } from "@/lib/detail-page";
@@ -146,11 +147,21 @@ describe("Detail Pages", () => {
   });
 });
 
-const nonAsciiPunctuation = /[\u2018\u2019\u201C\u201D\u2013\u2014]/;
+const nonAsciiTypography = /[\u2018\u2019\u201C\u201D\u2013\u2014\u00A0\u202F\u200B\u200C\u2060\uFEFF]|\u200D/;
 
 describe("Resume", () => {
-  const resumeBullets = [...resume.experience, ...resume.projects].flatMap(entry => entry.bullets);
+  const roleAndProjectBullets = [...resume.experience, ...resume.projects].flatMap(entry => entry.bullets);
   const credentialBullets = credentials.flatMap(credential => credential.bullets);
+  const printedText = [
+    owner.name,
+    owner.headline,
+    owner.location,
+    resume.summary,
+    ...resume.experience.flatMap(({ role, bullets }) => [role.title, role.employer, ...bullets]),
+    ...resume.projects.flatMap(({ project, links, bullets }) => [project.title, ...links.map(link => link.label), ...bullets]),
+    ...resume.skills,
+    ...credentials.flatMap(credential => [credential.title, credential.institution, ...credential.bullets]),
+  ];
 
   it("references only indexed Roles and Projects, each at most once", () => {
     for (const { role } of resume.experience) expect(roles).toContain(role);
@@ -159,12 +170,11 @@ describe("Resume", () => {
     expect(new Set(resume.projects.map(({ project }) => project)).size).toBe(resume.projects.length);
   });
 
-  it.each([...resumeBullets, ...credentialBullets])("%s: uses ASCII punctuation and no trailing period", bullet => {
-    expect(bullet).not.toMatch(nonAsciiPunctuation);
-    expect(bullet).not.toMatch(/\.$/);
+  it.each(printedText)("%s: uses ASCII punctuation and plain spaces", text => {
+    expect(text).not.toMatch(nonAsciiTypography);
   });
 
-  it("writes its Resume Summary and Skills in ASCII punctuation", () => {
-    for (const text of [resume.summary, ...resume.skills]) expect(text).not.toMatch(nonAsciiPunctuation);
+  it.each([...roleAndProjectBullets, ...credentialBullets])("%s: has no trailing period", bullet => {
+    expect(bullet).not.toMatch(/\.$/);
   });
 });

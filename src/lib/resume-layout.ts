@@ -1,16 +1,32 @@
-import { formatResumeDates } from "@/lib/dates";
+import { formatResumeDates, type DateRange } from "@/lib/dates";
 
 export interface ResumeLink {
   label: string;
   url: string;
 }
 
-interface ResumeRole {
+export interface ResumeSocial {
+  id: string;
+  href: string;
+}
+
+interface ResumeRole extends DateRange {
   title: string;
   employer: string;
-  start: string;
-  end: string | null;
 }
+
+interface ResumeProject {
+  title: string;
+  repo: string;
+}
+
+interface ResumeCredential extends DateRange {
+  title: string;
+  institution: string;
+  url: string | null;
+}
+
+export type ResumeLinePart = string | ResumeLink;
 
 function address(url: string): string {
   if (url.startsWith("mailto:")) return url.slice("mailto:".length);
@@ -18,27 +34,27 @@ function address(url: string): string {
   return `${host.replace(/^www\./, "")}${pathname.replace(/\/$/, "")}`;
 }
 
-export type ResumeContact = string | ResumeLink;
-
-function socialLinks(socials: { id: string; href: string }[], ids: string[]): ResumeLink[] {
+function socialLinks(socials: ResumeSocial[], ids: string[]): ResumeLink[] {
   return ids.flatMap(id => socials.filter(social => social.id === id).map(({ href }) => ({ label: address(href), url: href })));
 }
 
-export function resumeContactLines(
-  location: string,
-  socials: { id: string; href: string }[],
-  siteUrl: string,
-): ResumeContact[][] {
+export function resumeContactLines(location: string, socials: ResumeSocial[], siteUrl: string): ResumeLinePart[][] {
   return [
     [location, ...socialLinks(socials, ["email"])],
     [...socialLinks(socials, ["github", "linkedin"]), { label: address(siteUrl), url: siteUrl }],
   ];
 }
 
-export function resumeProjectLinks(repo: string, links: ResumeLink[]): ResumeLink[] {
-  return [{ label: "GitHub", url: `https://github.com/${repo}` }, ...links];
-}
-
 export function resumeRoleLine(role: ResumeRole): string[] {
   return [role.title, role.employer, formatResumeDates(role)];
+}
+
+export function resumeProjectLine(project: ResumeProject, links: ResumeLink[]): ResumeLinePart[] {
+  return [project.title, { label: "GitHub", url: `https://github.com/${project.repo}` }, ...links];
+}
+
+export function resumeCredentialLine(credential: ResumeCredential): ResumeLinePart[] {
+  const institution =
+    credential.url === null ? credential.institution : { label: credential.institution, url: credential.url };
+  return [credential.title, institution, formatResumeDates(credential)];
 }

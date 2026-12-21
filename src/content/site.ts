@@ -26,6 +26,8 @@ export const owner = {
 
 export const resumeUrl = "/resume";
 
+export const resumePdfUrl = "/resume.pdf";
+
 export const sections: SectionLink[] = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },

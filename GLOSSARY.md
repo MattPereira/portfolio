@@ -32,6 +32,10 @@ _Avoid_: CV
 The paragraph that opens the Resume, written for recruiters. Separate from the landing page's tagline.
 _Avoid_: Summary (unqualified), objective, bio
 
+**Skills**:
+The Resume's own lines of comma-separated tools and technologies, grouped by area and listed under Skills. Stored in the Resume, not derived from Roles or Projects.
+_Avoid_: Technologies, tools
+
 **Resume Bullet**:
 One line of the Resume listed under a Role, Project, or Credential. Under a Role or Project it seeds at most one Highlight; under a Credential it is shown verbatim. A Role or Project with a Detail Page stores its Resume Bullets as of its last generation, including ones dropped for lack of a public Code Artifact, so a re-run doesn't propose a Resume Bullet the Owner declined again.
 _Avoid_: Bullet (unqualified), point

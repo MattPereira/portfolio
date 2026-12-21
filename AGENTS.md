@@ -24,7 +24,7 @@ Run `/resume-bullet <role-or-project>`. It proposes Candidate Bullets from the e
 
 1. Run `pnpm --silent resume drift`. It lists the stale Roles and Projects (stored `resumeBullets` no longer match the Resume), Resume entries with no portfolio file, and portfolio entries missing from the Resume.
 2. Run `/detail-page` for each stale or missing entry. A portfolio entry missing from the Resume is the Owner's call: keep it or delete it.
-3. Run `pnpm resume pdf` to re-render `public/resume.pdf` from `/resume` and stage it. Pre-commit and CI fail on a stale PDF. The first run on a machine needs `pnpm exec playwright install chromium`.
+3. Run `pnpm resume pdf` to re-render `public/resume.pdf` from `/resume` and stage it. Pre-commit and CI fail on a stale PDF, including after a change to `src/components/resume.tsx`, `src/lib/resume-layout.ts` or `src/app/resume-print.css`. The first run on a machine needs `pnpm exec playwright install chromium`.
 4. Commit the Resume edit, the regenerated entries and the PDF together.
 
 ## Verifying in a browser

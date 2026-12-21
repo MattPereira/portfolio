@@ -3,8 +3,9 @@ import { extractText, getDocumentProxy, getMeta } from "unpdf";
 import { beforeAll, describe, expect, it } from "vitest";
 import { credentials } from "@/content/credentials";
 import { resume } from "@/content/resume";
+import { resumePdfUrl } from "@/content/site";
 import { parseInlineLinks } from "@/lib/inline-links";
-import { markdownTwinHash, markdownTwinHashKey } from "@/lib/resume-pdf-stamp";
+import { resumePdfHash, resumePdfHashKey } from "@/lib/resume-pdf-stamp";
 
 const singleSpaced = (text: string) => text.replace(/\s+/g, " ").trim();
 
@@ -15,7 +16,7 @@ const plainText = (markdown: string) =>
       .join(""),
   );
 
-const resumeBullets = [
+const bulletedLines = [
   ...resume.experience.flatMap(({ bullets }) => bullets),
   ...resume.projects.flatMap(({ bullets }) => bullets),
   ...resume.skills,
@@ -28,7 +29,7 @@ describe("the committed /resume.pdf", () => {
   let lines: string[];
 
   beforeAll(async () => {
-    pdf = await getDocumentProxy(new Uint8Array(await readFile("public/resume.pdf")));
+    pdf = await getDocumentProxy(new Uint8Array(await readFile(`public${resumePdfUrl}`)));
     const extracted = (await extractText(pdf, { mergePages: true })).text;
     text = singleSpaced(extracted);
     lines = extracted.split("\n").map(singleSpaced);
@@ -49,16 +50,16 @@ describe("the committed /resume.pdf", () => {
     ]);
   });
 
-  it("contains every Resume Bullet unbroken", () => {
-    expect(resumeBullets.filter(bullet => !text.includes(bullet))).toEqual([]);
+  it("contains every bulleted line unbroken", () => {
+    expect(bulletedLines.filter(bullet => !text.includes(bullet))).toEqual([]);
   });
 
-  it("extracts a text bullet marker before every Resume Bullet", () => {
-    expect(resumeBullets.filter(bullet => !text.includes(`• ${bullet}`))).toEqual([]);
+  it("extracts a text bullet marker before every bulleted line", () => {
+    expect(bulletedLines.filter(bullet => !text.includes(`• ${bullet}`))).toEqual([]);
   });
 
-  it("was rendered from the current Resume (else run `pnpm resume pdf`)", async () => {
+  it("was rendered from the current Resume and its layout (else run `pnpm resume pdf`)", async () => {
     const { info } = await getMeta(pdf);
-    expect(info.Custom?.get(markdownTwinHashKey)).toBe(markdownTwinHash());
+    expect(info.Custom?.get(resumePdfHashKey)).toBe(resumePdfHash());
   });
 });
