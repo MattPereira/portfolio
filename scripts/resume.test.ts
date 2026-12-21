@@ -1,9 +1,14 @@
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { diffBullets, loadResume, parseResume, runResume } from "./resume.ts";
+
+vi.mock("node:fs/promises", async importOriginal => {
+  const actual = await importOriginal<typeof import("node:fs/promises")>();
+  return { ...actual, writeFile: vi.fn(actual.writeFile) };
+});
 
 const contentDir = fileURLToPath(new URL("./fixtures/content", import.meta.url));
 
@@ -205,6 +210,14 @@ describe("Resume Snapshots", () => {
     await save([]);
     await save([], markdown.replace("Built an app", "Built a better app"));
     expect(await save([])).toEqual({ saved: ["2026-12-06-3.md", "2026-12-06-3.pdf"] });
+  });
+
+  it("writes the PDF before the Markdown, so an interrupted save leaves nothing to compare against", async () => {
+    const realWriteFile = vi.mocked(writeFile).getMockImplementation()!;
+    vi.mocked(writeFile).mockImplementationOnce(realWriteFile).mockRejectedValueOnce(new Error("disk full"));
+    await expect(save([])).rejects.toThrow("disk full");
+    expect(await readdir(snapshotDir)).toEqual(["2026-12-06.pdf"]);
+    expect(await save([])).toEqual({ saved: ["2026-12-06-2.md", "2026-12-06-2.pdf"] });
   });
 
   it("refuses to save a page that is not the Resume", async () => {
