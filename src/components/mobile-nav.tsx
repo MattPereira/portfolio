@@ -47,7 +47,9 @@ export function MobileNav() {
       open={open}
       onOpenChange={setOpen}
       onOpenChangeComplete={scrollToPendingSection}
-      swipeDirection="up" showSwipeHandle>
+      swipeDirection="up"
+      showSwipeHandle
+    >
       <DrawerTrigger
         render={<Button variant="ghost" size="icon" aria-label="Open menu" />}
         className="lg:hidden"
