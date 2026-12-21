@@ -6,7 +6,7 @@ import type { Project, Role } from "../src/content/types.ts";
 import { defaultOptions, loadEntry, type Options } from "./entries.ts";
 
 export function parseResume(markdown: string) {
-  const lines = markdown.replace(/\\([|\-])/g, "$1").split(/\r?\n/).map(line => line.trimEnd());
+  const lines = markdown.replace(/\\([|-])/g, "$1").split(/\r?\n/).map(line => line.trimEnd());
 
   function section(name: string) {
     const start = lines.findIndex(line => line.trim() === `**${name}**`);
