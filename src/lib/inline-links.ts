@@ -1,6 +1,6 @@
 export type InlineSegment = { text: string; url?: string };
 
-const linkPattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const linkPattern = /\[((?:[^[\]]|\[[^[\]]*\])+)\]\(([^)\s]+)\)/g;
 
 export function parseInlineLinks(markdown: string): InlineSegment[] {
   const segments: InlineSegment[] = [];
