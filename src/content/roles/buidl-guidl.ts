@@ -128,9 +128,9 @@ export const buidlGuidl = {
       },
     ],
     resumeBullets: [
-      "Built an interactive Scaffold-ETH tutorial dapp teaching Chainlink price feed, VRF, and automation integrations",
+      "Built an interactive Scaffold-ETH tutorial dApp teaching Chainlink price feed, VRF, and automation integrations",
       "Used Ponder framework to query on-chain data to aggregate member funding stream totals with frontend display",
-      "Mentored community members through technical blockers in smart contracts and dAPP architecture",
+      "Mentored community members through technical blockers in smart contracts and dApp architecture",
     ],
   },
 } satisfies Role;

@@ -3,15 +3,10 @@ import { credentials } from "@/content/credentials";
 import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
-import { owner, sections, siteUrl, socials } from "@/content/site";
+import { owner, resumePdfUrl, sections, siteUrl, socials } from "@/content/site";
 import { videos } from "@/content/videos";
 import { hasDetailPage } from "@/lib/detail-page";
 import { llmsFull, llmsIndex } from "@/lib/llms-txt";
-
-function resumeContactDetails(): string[] {
-  const email = socials.find(({ id }) => id === "email")!.href.replace(/^mailto:/, "");
-  return [email, owner.location];
-}
 
 describe("llms.txt from live content: invariants only, since content changes", () => {
   const output = llmsIndex();
@@ -36,7 +31,7 @@ describe("llms.txt from live content: invariants only, since content changes", (
 
   it("links every site page absolutely, under siteUrl", () => {
     const urls = [...full.matchAll(/\]\(([^)]*)\)|<([^>\s]*)>/g)].map(([, inline, angle]) => inline ?? angle);
-    expect(urls.every(url => /^https?:\/\//.test(url))).toBe(true);
+    expect(urls.every(url => /^(https?:\/\/|mailto:)/.test(url))).toBe(true);
     const siteLinks = [
       `${siteUrl}/llms-full.txt`,
       ...roles.filter(hasDetailPage).flatMap(({ slug }) => [`${siteUrl}/roles/${slug}`, `${siteUrl}/roles/${slug}.md`]),
@@ -59,11 +54,11 @@ describe("llms.txt from live content: invariants only, since content changes", (
     expect(full).not.toMatch(/\.(png|jpe?g|svg|gif|webp)\b/i);
   });
 
-  it("never shows the Resume's email or location", () => {
-    const [email, location] = resumeContactDetails();
-    expect(email).toContain("@");
-    expect(location.length).toBeGreaterThan(0);
-    expect(full).not.toContain(email);
-    expect(full).not.toContain(location);
+  it("opens with the Resume's email, location and PDF", () => {
+    const header = output.slice(0, output.indexOf("\n## "));
+    const email = socials.find(({ id }) => id === "email")!.href;
+    expect(header).toContain(`(${email})`);
+    expect(header).toContain(owner.location);
+    expect(header).toContain(`(${siteUrl}${resumePdfUrl})`);
   });
 });

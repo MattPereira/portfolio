@@ -80,7 +80,8 @@ export interface SectionInput {
 
 export interface IndexContent {
   sections: SectionInput[];
-  owner: { name: string; headline: string; tagline: string };
+  owner: { name: string; headline: string; tagline: string; location: string };
+  resumePdfUrl: string;
   socials: { label: string; href: string }[];
   roles: RoleInput[];
   projects: ProjectInput[];
@@ -97,7 +98,7 @@ export interface ResumeExperienceInput {
 
 export interface ResumeProjectInput {
   project: { title: string; repo: string };
-  links: LinkInput[];
+  links: string[];
   bullets: string[];
 }
 

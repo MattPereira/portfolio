@@ -6,7 +6,7 @@ export const hackathonWins = [
     title: "ETH Denver Bounty Winner",
     date: "Feb 2024",
     links: [
-      { label: "Github", url: "https://github.com/MattPereira/FundGuys" },
+      { label: "GitHub", url: "https://github.com/MattPereira/FundGuys" },
       {
         label: "NFT",
         url: "https://opensea.io/item/arbitrum/0x93fd88df3e2a377c0f23bf22c1cfd87047818d20/126",
@@ -24,7 +24,7 @@ export const hackathonWins = [
     title: "Lukso Bounty Winner",
     date: "Dec 2023",
     links: [
-      { label: "Github", url: "https://github.com/bshevchenko/updev" },
+      { label: "GitHub", url: "https://github.com/bshevchenko/updev" },
       { label: "Website", url: "https://updev.vercel.app/" },
       { label: "Medium", url: "https://medium.com/lukso/buildup-2-hackathon-winners-0f784793bc43" },
     ],

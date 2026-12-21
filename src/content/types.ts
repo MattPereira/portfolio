@@ -105,7 +105,7 @@ export interface ResumeExperience {
 
 export interface ResumeProject {
   project: Project;
-  links: DetailLink[];
+  links: string[];
   bullets: string[];
 }
 

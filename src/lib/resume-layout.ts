@@ -34,20 +34,24 @@ function address(url: string): string {
   return `${host.replace(/^www\./, "")}${pathname.replace(/\/$/, "")}`;
 }
 
+function addressLink(url: string): ResumeLink {
+  return { label: address(url), url };
+}
+
 function socialLinks(socials: ResumeSocial[], ids: string[]): ResumeLink[] {
-  return ids.flatMap(id => socials.filter(social => social.id === id).map(({ href }) => ({ label: address(href), url: href })));
+  return ids.flatMap(id => socials.filter(social => social.id === id).map(({ href }) => addressLink(href)));
 }
 
 export function resumeContactLines(location: string, socials: ResumeSocial[], siteUrl: string): ResumeLinePart[][] {
-  return [[location, ...socialLinks(socials, ["email", "linkedin", "github"]), { label: address(siteUrl), url: siteUrl }]];
+  return [[location, ...socialLinks(socials, ["email", "linkedin", "github"]), addressLink(siteUrl)]];
 }
 
 export function resumeRoleLine(role: ResumeRole): string[] {
   return [role.title, role.employer, formatResumeDates(role)];
 }
 
-export function resumeProjectLine(project: ResumeProject, links: ResumeLink[]): ResumeLinePart[] {
-  return [project.title, { label: "GitHub", url: `https://github.com/${project.repo}` }, ...links];
+export function resumeProjectLine(project: ResumeProject, urls: string[]): ResumeLinePart[] {
+  return [project.title, ...[`https://github.com/${project.repo}`, ...urls].map(addressLink)];
 }
 
 export function resumeCredentialLine(credential: ResumeCredential): ResumeLinePart[] {

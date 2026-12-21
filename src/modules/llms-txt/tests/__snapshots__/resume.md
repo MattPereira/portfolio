@@ -16,7 +16,7 @@ Engineer focused on tight feedback loops.
 
 ## Projects
 
-### Gizmo | [GitHub](https://github.com/owner/gizmo) | [Website](https://gizmo.example)
+### Gizmo | [github.com/owner/gizmo](https://github.com/owner/gizmo) | [gizmo.example](https://gizmo.example)
 
 - Shipped a gizmo for golf clubs
 

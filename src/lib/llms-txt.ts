@@ -3,7 +3,7 @@ import { resume } from "@/content/resume";
 import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
-import { owner, sections, siteUrl, socials } from "@/content/site";
+import { owner, resumePdfUrl, sections, siteUrl, socials } from "@/content/site";
 import { videos, videosPlaylistUrl } from "@/content/videos";
 import { findDetailPageEntry } from "@/lib/detail-page";
 import { renderEntry, renderFull, renderIndex, renderResume, type IndexContent } from "@/modules/llms-txt";
@@ -11,7 +11,8 @@ import { renderEntry, renderFull, renderIndex, renderResume, type IndexContent }
 const content: IndexContent = {
   sections,
   owner,
-  socials: socials.filter(({ id }) => id !== "email"),
+  resumePdfUrl,
+  socials,
   roles,
   projects,
   videos,

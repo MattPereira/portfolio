@@ -28,11 +28,11 @@ describe("resumeContactLines", () => {
 });
 
 describe("resumeProjectLine", () => {
-  it("is the title, then the project's GitHub repo, then its other links", () => {
-    expect(resumeProjectLine({ title: "App", repo: "owner/app" }, [{ label: "Website", url: "https://app.example" }])).toEqual([
+  it("is the title, then the project's GitHub repo, then its other links, each shown as its address", () => {
+    expect(resumeProjectLine({ title: "App", repo: "owner/app" }, ["https://www.app.example/"])).toEqual([
       "App",
-      { label: "GitHub", url: "https://github.com/owner/app" },
-      { label: "Website", url: "https://app.example" },
+      { label: "github.com/owner/app", url: "https://github.com/owner/app" },
+      { label: "app.example", url: "https://www.app.example/" },
     ]);
   });
 });

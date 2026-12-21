@@ -24,7 +24,7 @@ describe("renderIndex invariants", () => {
   });
 
   it("links every site page absolutely, under siteUrl", () => {
-    expect(linkUrls.every(url => /^https?:\/\//.test(url))).toBe(true);
+    expect(linkUrls.every(url => /^(https?:\/\/|mailto:)/.test(url))).toBe(true);
     const siteLinks = linkUrls.filter(url => url.endsWith(".md") || url.endsWith(".txt"));
     expect(siteLinks.length).toBeGreaterThan(0);
     for (const url of siteLinks) expect(url.startsWith(`${siteUrl}/`)).toBe(true);
@@ -32,6 +32,10 @@ describe("renderIndex invariants", () => {
 
   it("links the Resume's Markdown Twin", () => {
     expect(output).toContain(`- [Resume](${siteUrl}/resume.md)`);
+  });
+
+  it("links the Resume's PDF", () => {
+    expect(output).toContain(`- [Resume PDF](${siteUrl}/resume.pdf)`);
   });
 
   it("gives a Role without a Detail Page no Markdown Twin link", () => {

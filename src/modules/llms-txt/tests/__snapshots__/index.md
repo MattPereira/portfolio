@@ -1,11 +1,13 @@
 # Ada Owner
 
-> Staff Engineer. Engineer focused on tight feedback loops.
+> Staff Engineer in Springfield, IL. Engineer focused on tight feedback loops.
 
 - [Site](https://owner.example)
 - [Resume](https://owner.example/resume.md)
+- [Resume PDF](https://owner.example/resume.pdf)
 - [GitHub](https://github.com/owner)
 - [LinkedIn](https://linkedin.example/owner)
+- [Email](mailto:ada@owner.example)
 
 ## Experience
 

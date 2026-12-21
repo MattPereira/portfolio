@@ -110,7 +110,7 @@ export const walletbeat = {
       },
     ],
     resumeBullets: [
-      "Strengthened CI and decentralized deployment reliability while reducing Typescript type checking time by 87%",
+      "Strengthened CI and decentralized deployment reliability while reducing TypeScript type checking time by 87%",
       "Improved wallet rating accuracy by refining evaluation logic and expanding test coverage across wallet variants",
       "Made IPFS deploys resilient to provider outages by verifying builds against redundant providers and gateways",
     ],
