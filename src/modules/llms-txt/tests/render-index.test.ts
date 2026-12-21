@@ -52,7 +52,12 @@ describe("renderIndex invariants", () => {
       { ...content, sections: [{ id: "education", label: "School" }, { id: "experience", label: "Work" }] },
       siteUrl,
     );
-    expect([...reordered.matchAll(/^## (.*)$/gm)].map(([, heading]) => heading)).toEqual(["School", "Work", "Optional"]);
+    expect([...reordered.matchAll(/^## (.*)$/gm)].map(([, heading]) => heading)).toEqual([
+      "Job Search",
+      "School",
+      "Work",
+      "Optional",
+    ]);
   });
 
   it("starts with the H1, so there is no front matter", () => {

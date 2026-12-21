@@ -14,9 +14,10 @@ export interface ResumeSocial {
 interface ResumeRole extends DateRange {
   title: string;
   employer: string;
+  location: string;
 }
 
-interface ResumeProject {
+interface ResumeProject extends DateRange {
   title: string;
   repo: string;
 }
@@ -48,12 +49,16 @@ export function resumeContactLines(location: string, socials: ResumeSocial[], si
 }
 
 export function resumeRoleLine(role: ResumeRole): string[] {
-  return [role.title, role.employer, formatResumeDates(role)];
+  return [role.title, role.employer, role.location, formatResumeDates(role)];
 }
 
 export function resumeProjectLine(project: ResumeProject, links: ResumeLink[]): ResumeLinePart[] {
   const repoLink = { label: "GitHub", url: `https://github.com/${project.repo}` };
-  return [project.title, ...[repoLink, ...links].map(({ label, url }) => ({ ...addressLink(url), screenLabel: label }))];
+  return [
+    project.title,
+    ...[repoLink, ...links].map(({ label, url }) => ({ ...addressLink(url), screenLabel: label })),
+    formatResumeDates(project),
+  ];
 }
 
 export function resumeCredentialLine(credential: ResumeCredential): ResumeLinePart[] {

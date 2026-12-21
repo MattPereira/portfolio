@@ -18,6 +18,10 @@ _Avoid_: Role, title
 A position the Owner has held at an employer, shown under Experience.
 _Avoid_: Job, position
 
+**Target Role**:
+A kind of position the Owner is looking for next, ranked by preference. Unlike a Role, the Owner hasn't held it.
+_Avoid_: Role (unqualified), desired job, Headline
+
 ### Sources
 
 **Repo README**:

@@ -4,6 +4,7 @@ export const acme = {
   slug: "acme",
   title: "Engineer",
   employer: "Acme",
+  location: "Remote",
   logo: { src: "/content/roles/acme/logo.svg", alt: "Acme logo" },
   summary: "Fixture Role without a Detail Page.",
   start: "2024-06",

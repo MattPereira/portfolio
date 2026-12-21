@@ -4,6 +4,7 @@ export const walletbeat = {
   slug: "walletbeat",
   title: "Open Source Contributor",
   employer: "Walletbeat",
+  location: "Remote",
   logo: { src: "/content/roles/walletbeat/logo.png", alt: "Walletbeat logo" },
   summary: "Hardened Walletbeat's build pipeline and the logic behind its open wallet ratings.",
   start: "2026-08",

@@ -48,7 +48,13 @@ describe.each([
       expect(isNewestFirst(newer, older)).toBe(true);
     }
   });
+});
 
+describe.each([
+  ["roles", roles],
+  ["projects", projects],
+  ["credentials", credentials],
+] as const)("%s", (_, entries: readonly DateRange[]) => {
   it("date with zero-padded YYYY-MM, so they sort as strings", () => {
     for (const { start, end } of entries) {
       expect(start).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
@@ -157,7 +163,7 @@ describe("Resume", () => {
     owner.headline,
     owner.location,
     resume.summary,
-    ...resume.experience.flatMap(({ role, bullets }) => [role.title, role.employer, ...bullets]),
+    ...resume.experience.flatMap(({ role, bullets }) => [role.title, role.employer, role.location, ...bullets]),
     ...resume.projects.flatMap(({ project, links, bullets }) => [project.title, ...links.map(link => link.label), ...bullets]),
     ...resume.skills,
     ...credentials.flatMap(credential => [credential.title, credential.institution, ...credential.bullets]),

@@ -1,6 +1,6 @@
 # Ada Owner
 
-> Staff Engineer in Springfield, IL. Engineer focused on tight feedback loops.
+> Staff Engineer, Springfield, IL. Engineer focused on tight feedback loops.
 
 - [Site](https://owner.example)
 - [Resume](https://owner.example/resume.md)
@@ -9,14 +9,31 @@
 - [LinkedIn](https://linkedin.example/owner)
 - [Email](mailto:ada@owner.example)
 
+## Job Search
+
+- Level: Staff
+
+### Target Roles
+
+1. Widget Engineer
+2. Gadget Engineer
+
+### Superpowers
+
+- Ships widgets
+
+### Exciting Work
+
+- Building gadgets
+
 ## Experience
 
-- [Software Engineer | Acme](https://owner.example/roles/acme.md): Built the widget pipeline. (Jun 2024 – Present)
-- Developer | Initech: Maintained TPS reports. (Jan 2022 – Nov 2023)
+- [Software Engineer | Acme](https://owner.example/roles/acme.md): Built the widget pipeline. (Remote, Jun 2024 – Present)
+- Developer | Initech: Maintained TPS reports. (Austin, TX, Jan 2022 – Nov 2023)
 
 ## Projects
 
-- [Gizmo | owner/gizmo](https://owner.example/projects/gizmo.md): A gizmo for golf clubs.
+- [Gizmo | owner/gizmo](https://owner.example/projects/gizmo.md): A gizmo for golf clubs. (May 2023 – Present)
 
 ## Videos
 

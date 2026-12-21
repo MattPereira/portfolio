@@ -1,5 +1,6 @@
 import { credentials } from "@/content/credentials";
 import { resume } from "@/content/resume";
+import { jobSearch } from "@/content/job-search";
 import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
@@ -13,6 +14,7 @@ const content: IndexContent = {
   owner,
   resumePdfUrl,
   socials,
+  jobSearch,
   roles,
   projects,
   videos,

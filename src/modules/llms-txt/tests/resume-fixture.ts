@@ -5,12 +5,13 @@ const acme = {
   slug: "acme",
   title: "Software Engineer",
   employer: "Acme",
+  location: "Remote",
   start: "2024-06",
   end: null,
   summary: sentinels.resumeBullet,
 };
 
-const gizmo = { slug: "gizmo", title: "Gizmo", repo: "owner/gizmo", summary: sentinels.resumeBullet };
+const gizmo = { slug: "gizmo", title: "Gizmo", start: "2023-05", end: null, repo: "owner/gizmo", summary: sentinels.resumeBullet };
 
 export const resume: ResumeInput = {
   owner: { name: "Ada Owner", location: "Springfield, IL" },
@@ -26,7 +27,7 @@ export const resume: ResumeInput = {
       bullets: ["Built the [widget pipeline](https://acme.example/widgets) and cut build time in half"],
     },
     {
-      role: { title: "Developer", employer: "Initech", start: "2022-01", end: "2023-11" },
+      role: { title: "Developer", employer: "Initech", location: "Austin, TX", start: "2022-01", end: "2023-11" },
       bullets: ["Maintained TPS reports"],
     },
   ],

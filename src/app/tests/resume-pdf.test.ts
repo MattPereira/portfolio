@@ -52,7 +52,7 @@ describe("the committed /resume.pdf", () => {
 
   it("extracts the contact block as one line: location, email, LinkedIn, GitHub and the site", () => {
     expect(lines[1]).toBe(
-      "San Francisco, CA | mattpereira.dev@gmail.com | linkedin.com/in/-matt-pereira- | github.com/MattPereira | mattpereira.vercel.app",
+      "San Francisco Bay Area | mattpereira.dev@gmail.com | linkedin.com/in/-matt-pereira- | github.com/MattPereira | mattpereira.vercel.app",
     );
   });
 

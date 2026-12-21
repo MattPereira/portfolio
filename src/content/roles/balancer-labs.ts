@@ -4,6 +4,7 @@ export const balancerLabs = {
   slug: "balancer-labs",
   title: "Software Engineer",
   employer: "Balancer Labs",
+  location: "Remote",
   logo: { src: "/content/roles/balancer-labs/logo.svg", alt: "Balancer Labs logo" },
   summary: "Shipped Balancer v3 pool creation on balancer.fi and a starter kit for building on v3.",
   start: "2024-06",
