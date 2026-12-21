@@ -5,8 +5,7 @@ import { roles } from "@/content/roles";
 import { owner, resumeUrl, socials } from "@/content/site";
 import { primaryButtonClass, socialIconButtonClass } from "@/components/class-names";
 import { SocialLinks } from "@/components/social-links";
-import { fetchMergedPullRequestCount } from "@/lib/github-pull-requests";
-import { fetchStarCount } from "@/lib/github-stars";
+import { fetchMergedPullRequestCount, fetchStarCount } from "@/lib/github-counts";
 import { cn } from "@/lib/utils";
 
 function yearsSinceFirstRole(): number {
@@ -23,7 +22,7 @@ export async function Landing() {
     fetchStarCount(scaffoldBalancerV3.repo),
   ]);
   const stats = [
-    { value: `${yearsSinceFirstRole()}+`, label: "Years experience" },
+    { value: `${yearsSinceFirstRole()}+`, label: "Years experience", mobileLabel: "Years exp" },
     { value: pullRequests?.toLocaleString("en-US"), label: "Merged PRs" },
     { value: stars?.toLocaleString("en-US"), label: "Stars on GitHub" },
   ];
@@ -46,10 +45,17 @@ export async function Landing() {
             />
           </div>
           <dl className="mt-4 grid w-full grid-cols-3 gap-4 border-t border-border pt-8 sm:max-w-xl">
-            {stats.map(({ value, label }) => (
+            {stats.map(({ value, label, mobileLabel }) => (
               <div key={label} className="flex flex-col gap-2">
                 <dt className="order-last font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground sm:text-xs">
-                  {label}
+                  {mobileLabel ? (
+                    <>
+                      <span className="sm:hidden">{mobileLabel}</span>
+                      <span className="hidden sm:inline">{label}</span>
+                    </>
+                  ) : (
+                    label
+                  )}
                 </dt>
                 <dd className="font-mono text-[28px] leading-none font-medium sm:text-[34px]">
                   {value ?? (

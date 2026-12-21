@@ -7,7 +7,7 @@ import { Section } from "@/components/section";
 import { projects } from "@/content/projects";
 import type { Project } from "@/content/types";
 import { hasDetailPage } from "@/lib/detail-page";
-import { fetchStarCount } from "@/lib/github-stars";
+import { fetchStarCount } from "@/lib/github-counts";
 import { fetchOpenCaddiePlayerCount } from "@/lib/open-caddie-player-count";
 
 export function Projects() {
