@@ -126,6 +126,21 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@page {
+  size: letter;
+  margin: 0.4in 0.5in;
+}
+
+@media print {
+  :root,
+  .dark {
+    color-scheme: light;
+    --background: #fff;
+    --gutter: #fff;
+    --foreground: #14161a;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

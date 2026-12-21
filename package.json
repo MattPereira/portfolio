@@ -32,7 +32,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
@@ -40,9 +40,12 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "oxlint": "^1.97.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.66.0",
     "shadcn": "^4.23.0",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "unpdf": "^3.1.0",
     "vitest": "^4.1.11"
   },
   "packageManager": "pnpm@10.33.0"

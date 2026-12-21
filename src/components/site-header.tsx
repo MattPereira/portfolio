@@ -7,7 +7,7 @@ export function SiteHeader() {
   const linkClassName = "font-heading text-2xl hover:text-muted-foreground dark:hover:text-primary";
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
+    <header className="print:hidden sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <MobileNav />
 

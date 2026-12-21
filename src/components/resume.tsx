@@ -1,4 +1,6 @@
+import { Download } from "lucide-react";
 import type { ReactNode } from "react";
+import { primaryButtonClass } from "@/components/class-names";
 import { credentials } from "@/content/credentials";
 import { resume } from "@/content/resume";
 import { owner, siteUrl, socials } from "@/content/site";
@@ -30,9 +32,23 @@ function Separated({ items }: { items: ReactNode[] }) {
   ));
 }
 
+function KeepHyphenatedWhole({ text }: { text: string }) {
+  return text.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 === 0 ? part : (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ),
+  );
+}
+
 function InlineLinks({ markdown }: { markdown: string }) {
   return parseInlineLinks(markdown).map(({ text, url }, i) =>
-    url === undefined ? text : <ExternalLink key={i} link={{ label: text, url }} />,
+    url === undefined ? (
+      <KeepHyphenatedWhole key={i} text={text} />
+    ) : (
+      <ExternalLink key={i} link={{ label: text, url }} />
+    ),
   );
 }
 
@@ -51,7 +67,7 @@ function Bullets({ bullets }: { bullets: string[] }) {
 function ResumeSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-4">
-      <h2 className="border-b border-foreground/40 pb-0.5 text-[15px] font-bold uppercase">{title}</h2>
+      <h2 className="border-b border-foreground/40 pb-0.5 print:border-accent text-[15px] font-bold uppercase">{title}</h2>
       <div className="mt-1.5 space-y-2">{children}</div>
     </section>
   );
@@ -70,8 +86,13 @@ function Entry({ heading, bullets }: { heading: ReactNode[]; bullets: string[] }
 
 export function Resume() {
   return (
-    <article className="mx-auto max-w-4xl px-4 py-12 text-[14px] leading-snug lg:py-16">
-      <header className="border-b border-foreground/40 pb-1">
+    <article className="mx-auto max-w-4xl px-4 py-12 text-[14px] leading-snug lg:py-16 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-[1.3] print:[text-rendering:geometricPrecision]">
+      <a href="/resume.pdf" download className={`${primaryButtonClass} mb-8 print:hidden`}>
+        <Download className="size-4" aria-hidden />
+        Download PDF
+      </a>
+
+      <header className="border-b border-foreground/40 pb-1 print:border-accent">
         <h1 className="text-[22px]">
           <strong>{owner.name}</strong> | {owner.headline}
         </h1>

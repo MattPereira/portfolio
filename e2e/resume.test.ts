@@ -23,6 +23,19 @@ describe("/resume", () => {
   });
 });
 
+describe("/resume.pdf", () => {
+  it("is linked from /resume as a download", async () => {
+    const html = await (await fetch(`${baseUrl}/resume`)).text();
+    expect(html).toMatch(/<a [^>]*href="\/resume.pdf"[^>]*download/);
+  });
+
+  it("serves the committed PDF", async () => {
+    const res = await fetch(`${baseUrl}/resume.pdf`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/pdf");
+  });
+});
+
 describe("/resume.md", () => {
   it("is prerendered static at build", () => {
     const manifest = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));

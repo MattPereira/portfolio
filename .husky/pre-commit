@@ -1,1 +1,2 @@
 pnpm exec lint-staged
+node scripts/resume.ts pdf --check > /dev/null

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Project, Role } from "../src/content/types.ts";
 import { defaultOptions, loadEntry, type Options } from "./entries.ts";
+import { checkResumePdf, renderResumePdf } from "./resume-pdf.ts";
 
 const resumeDocUrl =
   "https://docs.google.com/document/d/1GAvP7iTx6E8Cr7cIe9kg5amQnEYF6r8WjV8-FUUTBrk/edit?usp=sharing";
@@ -133,7 +134,7 @@ async function drift(options: Options) {
   return report;
 }
 
-const usage = 'Usage: pnpm --silent resume [role <slug|"Employer"> | project <slug|"Name"> | save ["label"] | drift]';
+const usage = 'Usage: pnpm --silent resume [role <slug|"Employer"> | project <slug|"Name"> | save ["label"] | drift | pdf [--check]]';
 
 export interface ResumeOptions extends Options {
   snapshotDir: string;
@@ -148,6 +149,8 @@ export async function runResume(args: string[], options: ResumeOptions = default
   const [kind, target] = args;
   if (kind === "save" && args.length <= 2) return saveSnapshot(options.snapshotDir, target);
   if (kind === "drift" && args.length === 1) return drift(options);
+  if (kind === "pdf" && args.length === 1) return renderResumePdf();
+  if (kind === "pdf" && args.length === 2 && target === "--check") return checkResumePdf();
   if (args.length !== 0 && (args.length !== 2 || !["role", "project"].includes(kind) || !target.trim())) {
     throw new Error(usage);
   }
