@@ -17,12 +17,13 @@ export function SocialLinks({
     <ul className={cn("flex items-center gap-3", className)}>
       {socials.filter(({ id }) => !exclude.includes(id)).map(({ id, label, href }) => {
         const Icon = socialIcons[id];
+        const opensNewTab = !href.startsWith("mailto:");
         return (
           <li key={id}>
             <a
               href={href}
-              target="_blank"
-              rel="noreferrer"
+              target={opensNewTab ? "_blank" : undefined}
+              rel={opensNewTab ? "noreferrer" : undefined}
               aria-label={label}
               className={cn(
                 "inline-flex items-center justify-center rounded-full transition-colors hover:text-muted-foreground dark:hover:text-primary",
