@@ -131,27 +131,26 @@ function Entry({ heading, dated = false, bullets }: { heading: ResumeLinePart[];
   const metaClassName = "screen:text-[15px] screen:font-normal screen:text-muted-foreground";
   return (
     <div>
-      <h3 className="font-semibold screen:flex screen:flex-wrap screen:items-baseline screen:sm:gap-x-2">
-        <span className="screen:text-lg screen:leading-snug screen:max-sm:basis-full">
-          <Separated parts={[title]} />
-        </span>
-        <span className="screen:hidden"> | </span>
-        <span aria-hidden className={`hidden screen:sm:inline ${metaClassName}`}>
-          ·
-        </span>
-        <span className={metaClassName}>
-          <Separated parts={meta} screenSeparator=" · " />
+      <h3 className="font-semibold print:flex print:items-baseline print:justify-between print:gap-4 screen:flex screen:flex-wrap screen:items-baseline">
+        <span className="screen:flex screen:flex-wrap screen:items-baseline screen:gap-x-2 screen:max-sm:contents">
+          <span className="screen:text-lg screen:leading-snug screen:max-sm:basis-full">
+            <Separated parts={[title]} />
+          </span>
+          <span className="screen:hidden"> | </span>
+          <span aria-hidden className={`hidden screen:sm:inline ${metaClassName}`}>
+            ·
+          </span>
+          <span className={metaClassName}>
+            <Separated parts={meta} screenSeparator=" · " />
+          </span>
         </span>
         {dates !== undefined && (
-          <>
-            <span className="screen:hidden"> | </span>
-            <span className={`${metaClassName} screen:max-sm:ml-1 screen:sm:ml-auto`}>
-              <span aria-hidden className="hidden screen:max-sm:inline">
-                {"· "}
-              </span>
-              <Separated parts={[dates]} />
+          <span className={`${metaClassName} print:shrink-0 screen:max-sm:ml-1 screen:sm:ml-auto`}>
+            <span aria-hidden className="hidden screen:max-sm:inline">
+              {"· "}
             </span>
-          </>
+            <Separated parts={[dates]} />
+          </span>
         )}
       </h3>
       <Bullets bullets={bullets} />
