@@ -25,12 +25,12 @@ The README of a repo linked from a Project or Proof Link; read to find that entr
 _Avoid_: Project README, README (unqualified)
 
 **Resume**:
-The Owner's resume document, hand-edited outside the portfolio; read (never written) when Roles and Projects are generated. The lowest rung of the Fidelity Ladder.
+The Owner's resume, kept in the portfolio and edited by the Owner; served from the site as a page and a PDF. Read (never written) when Roles and Projects are generated. The lowest rung of the Fidelity Ladder.
 _Avoid_: CV
 
-**Resume Snapshot**:
-A read-only copy of the Resume saved at a moment the Owner chose. History only: never read when Roles and Projects are generated.
-_Avoid_: Version, backup, revision
+**Resume Summary**:
+The paragraph that opens the Resume, written for recruiters. Separate from the landing page's tagline.
+_Avoid_: Summary (unqualified), objective, bio
 
 **Resume Bullet**:
 One line of the Resume listed under a Role, Project, or Credential. Under a Role or Project it seeds at most one Highlight; under a Credential it is shown verbatim. A Role or Project with a Detail Page stores its Resume Bullets as of its last generation, including ones dropped for lack of a public Code Artifact, so a re-run doesn't propose a Resume Bullet the Owner declined again.
@@ -66,7 +66,7 @@ A page of its own for one Role or Project, made of Highlights.
 _Avoid_: Case study, project page
 
 **Markdown Twin**:
-A Detail Page rendered as Markdown for LLMs, served at the page's path plus `.md` and listed in `/llms.txt`.
+A Detail Page or the Resume rendered as Markdown for LLMs, served at the page's path plus `.md` and listed in `/llms.txt`.
 _Avoid_: Markdown version, .md page
 
 **Highlight**:
