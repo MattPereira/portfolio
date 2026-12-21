@@ -169,7 +169,7 @@ export function Resume() {
             </h1>
             <div className="screen:mt-5 screen:space-y-1 screen:text-[15px] screen:text-foreground/70">
               {resumeContactLines(owner.location, socials, siteUrl).map((line, i) => (
-                <p key={i} className="print:whitespace-nowrap screen:max-sm:flex screen:max-sm:flex-col screen:max-sm:gap-1">
+                <p key={i} className="print:whitespace-nowrap print:text-[8.75pt] screen:max-sm:flex screen:max-sm:flex-col screen:max-sm:gap-1">
                   <Separated
                     parts={line}
                     screenSeparator=" | "
