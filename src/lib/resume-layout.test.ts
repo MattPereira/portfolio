@@ -28,11 +28,12 @@ describe("resumeContactLines", () => {
 });
 
 describe("resumeProjectLine", () => {
-  it("is the title, then the project's GitHub repo, then its other links, each labelled with its address and, on screen, its name", () => {
-    expect(resumeProjectLine({ title: "App", repo: "owner/app" }, [{ label: "Website", url: "https://www.app.example/" }])).toEqual([
+  it("is the title, then the project's GitHub repo, then its other links, each labelled with its address and, on screen, its name, then Resume dates", () => {
+    expect(resumeProjectLine({ title: "App", repo: "owner/app", start: "2023-05", end: null }, [{ label: "Website", url: "https://www.app.example/" }])).toEqual([
       "App",
       { label: "github.com/owner/app", screenLabel: "GitHub", url: "https://github.com/owner/app" },
       { label: "app.example", screenLabel: "Website", url: "https://www.app.example/" },
+      "May 2023 - Present",
     ]);
   });
 });
@@ -54,10 +55,11 @@ describe("resumeCredentialLine", () => {
 });
 
 describe("resumeRoleLine", () => {
-  it("is title, employer and Resume dates", () => {
-    expect(resumeRoleLine({ title: "Engineer", employer: "Acme", start: "2024-06", end: null })).toEqual([
+  it("is title, employer, location and Resume dates", () => {
+    expect(resumeRoleLine({ title: "Engineer", employer: "Acme", location: "Remote", start: "2024-06", end: null })).toEqual([
       "Engineer",
       "Acme",
+      "Remote",
       "Jun 2024 - Present",
     ]);
   });

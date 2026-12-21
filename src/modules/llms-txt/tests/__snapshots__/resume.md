@@ -6,17 +6,17 @@ Engineer focused on tight feedback loops.
 
 ## Experience
 
-### Software Engineer | Acme | Jun 2024 - Present
+### Software Engineer | Acme | Remote | Jun 2024 - Present
 
 - Built the [widget pipeline](https://acme.example/widgets) and cut build time in half
 
-### Developer | Initech | Jan 2022 - Nov 2023
+### Developer | Initech | Austin, TX | Jan 2022 - Nov 2023
 
 - Maintained TPS reports
 
 ## Projects
 
-### Gizmo | [github.com/owner/gizmo](https://github.com/owner/gizmo) | [gizmo.example](https://gizmo.example)
+### Gizmo | [github.com/owner/gizmo](https://github.com/owner/gizmo) | [gizmo.example](https://gizmo.example) | May 2023 - Present
 
 - Shipped a gizmo for golf clubs
 

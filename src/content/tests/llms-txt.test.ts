@@ -22,9 +22,9 @@ describe("llms.txt from live content: invariants only, since content changes", (
     );
   });
 
-  it("has the nav's sections as its headings, in nav order", () => {
+  it("has Job Search, then the nav's sections, as its headings, in nav order", () => {
     const headings = [...output.matchAll(/^## (.*)$/gm)].map(([, heading]) => heading);
-    expect(headings).toEqual([...sections.map(({ label }) => label), "Optional"]);
+    expect(headings).toEqual(["Job Search", ...sections.map(({ label }) => label), "Optional"]);
   });
 
   const full = llmsFull();

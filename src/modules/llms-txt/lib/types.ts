@@ -35,11 +35,12 @@ export interface RoleInput extends DateRangeInput {
   slug: string;
   title: string;
   employer: string;
+  location: string;
   summary: string;
   detail?: DetailInput;
 }
 
-export interface ProjectInput {
+export interface ProjectInput extends DateRangeInput {
   slug: string;
   title: string;
   summary: string;
@@ -78,11 +79,19 @@ export interface SectionInput {
   label: string;
 }
 
+export interface JobSearchInput {
+  facts: { label: string; value: string }[];
+  targetRoles: string[];
+  superpowers: string[];
+  excitingWork: string[];
+}
+
 export interface IndexContent {
   sections: SectionInput[];
   owner: { name: string; headline: string; tagline: string; location: string };
   resumePdfUrl: string;
   socials: { label: string; href: string }[];
+  jobSearch: JobSearchInput;
   roles: RoleInput[];
   projects: ProjectInput[];
   videos: VideoInput[];
@@ -92,12 +101,12 @@ export interface IndexContent {
 }
 
 export interface ResumeExperienceInput {
-  role: DateRangeInput & { title: string; employer: string };
+  role: DateRangeInput & { title: string; employer: string; location: string };
   bullets: string[];
 }
 
 export interface ResumeProjectInput {
-  project: { title: string; repo: string };
+  project: DateRangeInput & { title: string; repo: string };
   links: LinkInput[];
   bullets: string[];
 }

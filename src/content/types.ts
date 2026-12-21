@@ -44,6 +44,7 @@ export interface Role extends DateRange {
   slug: string;
   title: string;
   employer: string;
+  location: string;
   logo: Logo;
   summary: string;
   repos: RepoName[];
@@ -65,7 +66,7 @@ export interface Thumbnail {
   dark: string;
 }
 
-export interface Project {
+export interface Project extends DateRange {
   slug: string;
   title: string;
   summary: string;
@@ -96,6 +97,13 @@ export interface HackathonWin {
   links: ProofLink[];
   repoName: string | null;
   thumbnail: Thumbnail | null;
+}
+
+export interface JobSearch {
+  facts: { label: string; value: string }[];
+  targetRoles: string[];
+  superpowers: string[];
+  excitingWork: string[];
 }
 
 export interface ResumeExperience {

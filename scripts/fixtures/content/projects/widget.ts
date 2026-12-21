@@ -4,6 +4,8 @@ export const widget = {
   slug: "widget",
   title: "Widget",
   summary: "Fixture Project with a Detail Page.",
+  start: "2024-01",
+  end: null,
   repo: "o/widget",
   url: "https://github.com/o/widget",
   thumbnail: null,

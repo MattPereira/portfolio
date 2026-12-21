@@ -7,6 +7,8 @@ export const scaffoldBalancerV3 = {
   title: "Scaffold Balancer",
   summary:
     "Starter kit for prototyping custom liquidity pools and hooks contracts on Balancer v3, with Foundry deploy scripts and a Next.js pool operations playground.",
+  start: "2024-03",
+  end: "2025-01",
   repo,
   url: "https://github.com/balancer/scaffold-balancer-v3",
   thumbnail: {

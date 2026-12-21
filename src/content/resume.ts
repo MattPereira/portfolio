@@ -8,7 +8,7 @@ import type { Resume } from "./types.ts";
 
 export const resume: Resume = {
   summary:
-    "Full stack software engineer focused on strategic programming, code quality, and fast feedback loops. Experienced building production applications, improving software reliability, and automating complex development processes.",
+    "Full stack software engineer with 4+ years building web applications, focused on code quality and fast feedback loops. Experienced shipping production apps, improving software reliability, and automating complex development processes.",
   experience: [
     {
       role: walletbeat,
@@ -51,11 +51,11 @@ export const resume: Resume = {
       project: openCaddie,
       links: [{ label: "Website", url: "https://opencaddie.app/" }],
       bullets: [
+        "Built and maintained a golf scoring app used by a club of about 40 since late 2022, rebuilt as Open Caddie in 2026",
         "Automated development with software factory using agents to triage, implement issues and review PRs",
-        "Built a golf scorekeeping platform with multiplayer formats including match play, skins games, and tournaments",
+        "Developed multiplayer formats including match play, skins games, and tournaments with handicap-based scoring",
         "Created club organization tools to manage memberships, track season standings, and customize point scoring",
         "Integrated AI workflows to automate capturing course scorecards and player scores using image uploads",
-        "Structured codebase architecture into deep modules with entry-point boundaries enforced by dependency-cruiser",
       ],
     },
     {

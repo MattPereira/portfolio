@@ -4,6 +4,7 @@ export const buidlGuidl = {
   slug: "buidl-guidl",
   title: "Full Stack Developer",
   employer: "Buidl Guidl",
+  location: "Remote",
   logo: { src: "/content/roles/buidl-guidl/logo.svg", alt: "Buidl Guidl logo" },
   summary: "Built Ethereum learning tools and a funding indexer for Buidl Guidl's developer community.",
   start: "2023-11",

@@ -7,6 +7,8 @@ export const openCaddie = {
   title: "Open Caddie",
   summary:
     "Golf scoring for match play, skins, and tournaments, with club season standings. A software factory built on GitHub Actions uses agents to triage issues, implement changes, and review pull requests.",
+  start: "2022-06",
+  end: null,
   repo,
   url: "https://github.com/MattPereira/open-caddie",
   thumbnail: {
@@ -178,11 +180,11 @@ export const openCaddie = {
       },
     ],
     resumeBullets: [
+      "Built and maintained a golf scoring app used by a club of about 40 since late 2022, rebuilt as Open Caddie in 2026",
       "Automated development with software factory using agents to triage, implement issues and review PRs",
-      "Built a golf scorekeeping platform with multiplayer formats including match play, skins games, and tournaments",
+      "Developed multiplayer formats including match play, skins games, and tournaments with handicap-based scoring",
       "Created club organization tools to manage memberships, track season standings, and customize point scoring",
       "Integrated AI workflows to automate capturing course scorecards and player scores using image uploads",
-      "Structured codebase architecture into deep modules with entry-point boundaries enforced by dependency-cruiser",
     ],
   },
 } satisfies Project;

@@ -201,7 +201,7 @@ export function Resume() {
 
         <ResumeSection title="Projects">
           {resume.projects.map(({ project, links, bullets }) => (
-            <Entry key={project.slug} heading={resumeProjectLine(project, links)} bullets={bullets} />
+            <Entry key={project.slug} heading={resumeProjectLine(project, links)} dated bullets={bullets} />
           ))}
         </ResumeSection>
 

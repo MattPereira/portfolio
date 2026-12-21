@@ -15,6 +15,7 @@ export type {
   HackathonWinInput,
   HighlightInput,
   IndexContent,
+  JobSearchInput,
   LinkInput,
   ProjectInput,
   ResumeExperienceInput,
