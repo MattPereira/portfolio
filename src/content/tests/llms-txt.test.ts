@@ -1,32 +1,26 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { credentials } from "@/content/credentials";
 import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
-import { sections, siteUrl } from "@/content/site";
+import { owner, sections, siteUrl, socials } from "@/content/site";
 import { videos } from "@/content/videos";
 import { hasDetailPage } from "@/lib/detail-page";
 import { llmsFull, llmsIndex } from "@/lib/llms-txt";
 
-const snapshotsDir = fileURLToPath(new URL("../../../resume/snapshots", import.meta.url));
-
 function resumeContactDetails(): string[] {
-  const newest = readdirSync(snapshotsDir).filter(file => file.endsWith(".md")).sort().at(-1)!;
-  const header = readFileSync(`${snapshotsDir}/${newest}`, "utf8").split("\n")[1];
-  const email = header.match(/mailto:([^)\s]+)/)![1];
-  const location = header.split("■").at(-1)!.trim();
-  return [email, location];
+  const email = socials.find(({ id }) => id === "email")!.href.replace(/^mailto:/, "");
+  return [email, owner.location];
 }
 
 describe("llms.txt from live content: invariants only, since content changes", () => {
   const output = llmsIndex();
 
-  it("links a .md for exactly the Roles and Projects with a Detail Page", () => {
+  it("links a .md for the Resume and exactly the Roles and Projects with a Detail Page", () => {
     const mdLinks = [...output.matchAll(/\]\(([^)]*\.md)\)/g)].map(([, url]) => url);
     expect(new Set(mdLinks)).toEqual(
       new Set([
+        `${siteUrl}/resume.md`,
         ...roles.filter(hasDetailPage).map(({ slug }) => `${siteUrl}/roles/${slug}.md`),
         ...projects.filter(hasDetailPage).map(({ slug }) => `${siteUrl}/projects/${slug}.md`),
       ]),

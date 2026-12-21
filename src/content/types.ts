@@ -97,3 +97,21 @@ export interface HackathonWin {
   repoName: string | null;
   thumbnail: Thumbnail | null;
 }
+
+export interface ResumeExperience {
+  role: Role;
+  bullets: string[];
+}
+
+export interface ResumeProject {
+  project: Project;
+  links: DetailLink[];
+  bullets: string[];
+}
+
+export interface Resume {
+  summary: string;
+  experience: ResumeExperience[];
+  projects: ResumeProject[];
+  skills: string[];
+}

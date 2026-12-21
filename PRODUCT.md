@@ -24,7 +24,7 @@ The portfolio connects Resume claims to public code. The Fidelity Ladder gives r
 
 ## Operating Context
 
-The Owner edits the live Resume in Google Docs. Role and Project content is generated at authoring time from the live Resume and Code Artifacts, then reviewed by the Owner and committed. Resume Snapshots are historical records. The site serves the committed content without calling an LLM at build time or runtime.
+The Owner edits the Resume in the portfolio. Role and Project content is generated at authoring time from the Resume and Code Artifacts, then reviewed by the Owner and committed. The site serves the committed content without calling an LLM at build time or runtime.
 
 ## Capabilities and Constraints
 

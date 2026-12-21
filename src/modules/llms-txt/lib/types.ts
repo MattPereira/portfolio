@@ -1,3 +1,5 @@
+import type { ResumeSocial } from "@/lib/resume-layout";
+
 export interface DateRangeInput {
   start: string;
   end: string | null;
@@ -80,11 +82,31 @@ export interface IndexContent {
   sections: SectionInput[];
   owner: { name: string; headline: string; tagline: string };
   socials: { label: string; href: string }[];
-  resumeUrl: string;
   roles: RoleInput[];
   projects: ProjectInput[];
   videos: VideoInput[];
   videosPlaylistUrl: string;
   hackathonWins: HackathonWinInput[];
+  credentials: CredentialInput[];
+}
+
+export interface ResumeExperienceInput {
+  role: DateRangeInput & { title: string; employer: string };
+  bullets: string[];
+}
+
+export interface ResumeProjectInput {
+  project: { title: string; repo: string };
+  links: LinkInput[];
+  bullets: string[];
+}
+
+export interface ResumeInput {
+  owner: { name: string; headline: string; location: string };
+  socials: ResumeSocial[];
+  summary: string;
+  experience: ResumeExperienceInput[];
+  projects: ResumeProjectInput[];
+  skills: string[];
   credentials: CredentialInput[];
 }

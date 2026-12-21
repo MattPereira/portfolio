@@ -24,9 +24,14 @@ describe(".md rewrites", () => {
     expect(await rewrittenUrl("/projects/open-caddie.md")).toBe(`${origin}/md/projects/open-caddie`);
   });
 
+  it("serves the Resume's .md from its Markdown route", async () => {
+    expect(await rewrittenUrl("/resume.md")).toBe(`${origin}/md/resume`);
+  });
+
   it("leaves the HTML Detail Pages alone", async () => {
     expect(await rewrittenUrl("/roles/walletbeat")).toBeNull();
     expect(await rewrittenUrl("/projects/open-caddie")).toBeNull();
+    expect(await rewrittenUrl("/resume")).toBeNull();
   });
 
   it("still serves a .md when the request also asks for Markdown", async () => {
@@ -49,8 +54,12 @@ describe("Accept: text/markdown negotiation", () => {
     expect(await rewrittenUrl("/projects/open-caddie", markdownAccept)).toBe(`${origin}/md/projects/open-caddie`);
   });
 
+  it("serves the Resume's Markdown for /resume", async () => {
+    expect(await rewrittenUrl("/resume", markdownAccept)).toBe(`${origin}/md/resume`);
+  });
+
   it("leaves browser requests on HTML", async () => {
-    for (const path of ["/", "/roles/walletbeat", "/projects/open-caddie"]) {
+    for (const path of ["/", "/roles/walletbeat", "/projects/open-caddie", "/resume"]) {
       expect(await rewrittenUrl(path, browserAccept)).toBeNull();
     }
   });

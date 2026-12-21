@@ -114,7 +114,6 @@ export const content: IndexContent = {
     { label: "GitHub", href: "https://github.com/owner" },
     { label: "LinkedIn", href: "https://linkedin.example/owner" },
   ],
-  resumeUrl: "https://docs.example/resume",
   roles: [roleWithDetailPage, roleWithoutDetailPage],
   projects: [project],
   videos: [video],

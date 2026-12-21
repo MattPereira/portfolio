@@ -14,21 +14,18 @@ Run `pnpm test:e2e` locally when touching routes, rewrites or llms content. It b
 
 ## Editing the Resume
 
-Snapshots are history only. Generation always reads the live Resume.
-
-### Before the Owner edits the Resume
-
-Run `pnpm --silent resume save "<label>"`. It saves a Resume Snapshot (Markdown + PDF) to `resume/snapshots/`, and does nothing if the Resume hasn't changed since the last Snapshot.
+The Resume is `src/content/resume.ts`; git history is its history.
 
 ### Drafting new Resume Bullets
 
-Run `/resume-bullet <role-or-project>`. It proposes Candidate Bullets from the entry's Highlights and Code Artifacts; the Owner pastes the chosen one into the Resume.
+Run `/resume-bullet <role-or-project>`. It proposes Candidate Bullets from the entry's Highlights and Code Artifacts, and writes the one the Owner picks into the Resume.
 
 ### After a Resume edit, or when asked to sync the site with the Resume
 
-1. Run `pnpm --silent resume drift`. It lists the stale Roles and Projects (stored `resumeBullets` no longer match the live Resume), Resume entries with no portfolio file, and portfolio entries missing from the Resume.
+1. Run `pnpm --silent resume drift`. It lists the stale Roles and Projects (stored `resumeBullets` no longer match the Resume), Resume entries with no portfolio file, and portfolio entries missing from the Resume.
 2. Run `/detail-page` for each stale or missing entry. A portfolio entry missing from the Resume is the Owner's call: keep it or delete it.
-3. Commit the Snapshot and the regenerated entries together.
+3. Run `pnpm resume pdf` to re-render `public/resume.pdf` from `/resume` and stage it. Pre-commit and CI fail on a stale PDF, including after a change to `src/components/resume.tsx`, `src/lib/resume-layout.ts` or `src/app/resume-print.css`. The first run on a machine needs `pnpm exec playwright install chromium`.
+4. Commit the Resume edit, the regenerated entries and the PDF together.
 
 ## Verifying in a browser
 

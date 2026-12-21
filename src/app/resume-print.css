@@ -1,0 +1,17 @@
+@page resume {
+  size: letter;
+  margin: 0.4in 0.5in;
+}
+
+@media print {
+  :root:has([data-resume]) {
+    color-scheme: light;
+    --background: var(--light-card);
+    --gutter: var(--light-card);
+    --foreground: var(--light-ink);
+  }
+
+  [data-resume] {
+    page: resume;
+  }
+}

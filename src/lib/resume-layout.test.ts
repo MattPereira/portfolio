@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+import { resumeContactLines, resumeCredentialLine, resumeProjectLine, resumeRoleLine } from "@/lib/resume-layout";
+
+describe("resumeContactLines", () => {
+  it("puts location and email on the first line, then GitHub, LinkedIn and the site, leaving out other socials", () => {
+    expect(
+      resumeContactLines(
+        "Springfield",
+        [
+          { id: "github", href: "https://github.com/owner" },
+          { id: "twitter", href: "https://x.com/owner" },
+          { id: "telegram", href: "https://t.me/owner" },
+          { id: "linkedin", href: "https://www.linkedin.com/in/-ada-/" },
+          { id: "email", href: "mailto:ada@owner.example" },
+        ],
+        "https://owner.example",
+      ),
+    ).toEqual([
+      ["Springfield", { label: "ada@owner.example", url: "mailto:ada@owner.example" }],
+      [
+        { label: "github.com/owner", url: "https://github.com/owner" },
+        { label: "linkedin.com/in/-ada-", url: "https://www.linkedin.com/in/-ada-/" },
+        { label: "owner.example", url: "https://owner.example" },
+      ],
+    ]);
+  });
+});
+
+describe("resumeProjectLine", () => {
+  it("is the title, then the project's GitHub repo, then its other links", () => {
+    expect(resumeProjectLine({ title: "App", repo: "owner/app" }, [{ label: "Website", url: "https://app.example" }])).toEqual([
+      "App",
+      { label: "GitHub", url: "https://github.com/owner/app" },
+      { label: "Website", url: "https://app.example" },
+    ]);
+  });
+});
+
+describe("resumeCredentialLine", () => {
+  it("is title, institution linked to its site, and Resume dates", () => {
+    expect(
+      resumeCredentialLine({ title: "BS", institution: "Uni", url: "https://uni.example", start: "2015-09", end: "2019-05" }),
+    ).toEqual(["BS", { label: "Uni", url: "https://uni.example" }, "Sep 2015 - May 2019"]);
+  });
+
+  it("leaves the institution as text when it has no site", () => {
+    expect(resumeCredentialLine({ title: "Cert", institution: "School", url: null, start: "2022-03", end: "2022-03" })).toEqual([
+      "Cert",
+      "School",
+      "Mar 2022",
+    ]);
+  });
+});
+
+describe("resumeRoleLine", () => {
+  it("is title, employer and Resume dates", () => {
+    expect(resumeRoleLine({ title: "Engineer", employer: "Acme", start: "2024-06", end: null })).toEqual([
+      "Engineer",
+      "Acme",
+      "Jun 2024 - Present",
+    ]);
+  });
+});

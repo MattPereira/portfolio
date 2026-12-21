@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./resume-print.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -51,14 +52,16 @@
 }
 
 :root {
+  --light-card: #fff;
+  --light-ink: #14161a;
   color-scheme: light;
   --background: #fbfbfc;
   /* Alternating Section tint and the area outside the framed page column. */
   --band: #f1f2f5;
   --gutter: #f1f2f5;
-  --foreground: #14161a;
-  --card: #fff;
-  --card-foreground: #14161a;
+  --foreground: var(--light-ink);
+  --card: var(--light-card);
+  --card-foreground: var(--light-ink);
   --popover: #fff;
   --popover-foreground: #14161a;
   --primary: #f5c451;
