@@ -1,10 +1,10 @@
-import { openCaddie } from "./projects/open-caddie";
-import { scaffoldBalancerV3 } from "./projects/scaffold-balancer-v3";
-import { balancerLabs } from "./roles/balancer-labs";
-import { buidlGuidl } from "./roles/buidl-guidl";
-import { hackForLa } from "./roles/hack-for-la";
-import { walletbeat } from "./roles/walletbeat";
-import type { Resume } from "./types";
+import { openCaddie } from "./projects/open-caddie.ts";
+import { scaffoldBalancerV3 } from "./projects/scaffold-balancer-v3.ts";
+import { balancerLabs } from "./roles/balancer-labs.ts";
+import { buidlGuidl } from "./roles/buidl-guidl.ts";
+import { hackForLa } from "./roles/hack-for-la.ts";
+import { walletbeat } from "./roles/walletbeat.ts";
+import type { Resume } from "./types.ts";
 
 export const resume: Resume = {
   summary:

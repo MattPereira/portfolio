@@ -19,7 +19,7 @@ Propose every repo where the Owner has public PRs inside the Role's dates, with 
 - `links`: the primary first. A Role: the employer's site, then its GitHub org. A Project: its live site if the Repo README links one, then the repo.
 - `lede`: the whole entry in one or two sentences.
 - `stack`: languages, frameworks and tools the sources show, most central first.
-- `resumeBullets`: every Resume Bullet for the entry, including dropped ones; empty for a Project with no PROJECTS line.
+- `resumeBullets`: every Resume Bullet for the entry, including dropped ones; empty for an entry absent from the Resume.
 - Card `summary` (see the Summary rule in [SKILL.md](SKILL.md)) and, for a Project, `thumbnail` (see [sources.md](sources.md)).
 
 ## The proposal
