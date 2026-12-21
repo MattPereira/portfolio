@@ -13,5 +13,6 @@
 
   [data-resume] {
     page: resume;
+    font-family: var(--font-resume-print), sans-serif;
   }
 }

@@ -8,7 +8,7 @@ import type { Resume } from "./types.ts";
 
 export const resume: Resume = {
   summary:
-    "Full stack developer focused on strategic programming, code quality, and fast feedback loops. Experienced building production applications, improving software reliability, and automating complex development processes.",
+    "Full stack software engineer focused on strategic programming, code quality, and fast feedback loops. Experienced building production applications, improving software reliability, and automating complex development processes.",
   experience: [
     {
       role: walletbeat,
@@ -21,7 +21,7 @@ export const resume: Resume = {
     {
       role: balancerLabs,
       bullets: [
-        "Built [liquidity pool creation UI](https://balancer.fi/create/step-1-type) abstracting complex pool configuration parameters into simple multi-step form",
+        "Built [liquidity pool creation UI](https://github.com/balancer/frontend-monorepo/tree/main/packages/lib/modules/pool/actions/create) abstracting complex pool configuration parameters into simple multi-step form",
         "Created a Scaffold-ETH starter kit for prototyping custom pools and hooks on Balancer V3 (100+ github stars)",
         "Implemented pool creation and liquidity operation features with unit and integration tests for the [Balancer SDK](https://github.com/balancer/b-sdk)",
         "Strengthened reliability of [frontend monorepo](https://github.com/balancer/frontend-monorepo) CI pipeline by improving unit, integration and E2E test coverage",

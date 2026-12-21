@@ -13,7 +13,7 @@ const acme = {
 const gizmo = { slug: "gizmo", title: "Gizmo", repo: "owner/gizmo", summary: sentinels.resumeBullet };
 
 export const resume: ResumeInput = {
-  owner: { name: "Ada Owner", headline: "Staff Engineer", location: "Springfield, IL" },
+  owner: { name: "Ada Owner", location: "Springfield, IL" },
   socials: [
     { id: "github", href: "https://github.com/owner" },
     { id: "twitter", href: "https://x.com/owner" },

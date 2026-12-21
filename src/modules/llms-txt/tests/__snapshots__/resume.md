@@ -1,4 +1,4 @@
-# Ada Owner | Staff Engineer
+# Ada Owner
 
 Springfield, IL | [ada@owner.example](mailto:ada@owner.example) | [github.com/owner](https://github.com/owner) | [owner.example](https://owner.example)
 

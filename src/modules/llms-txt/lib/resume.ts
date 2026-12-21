@@ -36,7 +36,7 @@ export function renderResumeMarkdown(resume: ResumeInput, siteUrl: string): stri
     .flat()
     .map(text);
   const blocks = [
-    `# ${resume.owner.name} | ${resume.owner.headline}`,
+    `# ${resume.owner.name}`,
     contacts.join(" | "),
     resume.summary,
     section("Experience", resume.experience.map(experienceEntry)),

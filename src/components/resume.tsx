@@ -162,17 +162,10 @@ export function Resume() {
   return (
     <article data-resume className="mx-auto max-w-4xl px-4 py-12 text-[14px] leading-snug lg:py-16 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-[1.3] print:[text-rendering:geometricPrecision] screen:max-w-6xl screen:text-[16px] screen:leading-[1.5] screen:xl:flex screen:xl:gap-12">
       <div className="screen:xl:min-w-0 screen:xl:flex-1">
-        <header className="border-b border-foreground/40 pb-1 print:border-accent screen:flex screen:flex-col screen:gap-8 screen:border-border screen:pb-8 screen:sm:flex-row screen:sm:items-end screen:sm:justify-between">
+        <div className="border-b border-foreground/40 pb-1 print:border-accent screen:flex screen:flex-col screen:gap-8 screen:border-border screen:pb-8 screen:sm:flex-row screen:sm:items-end screen:sm:justify-between">
           <div>
-            <h1 className="text-[22px] screen:text-4xl screen:leading-tight screen:sm:text-5xl">
-              <strong className="screen:font-heading">{owner.name}</strong>
-              <span className="screen:hidden"> | </span>
-              <span aria-hidden className="hidden screen:sm:inline screen:text-[28px] screen:font-light screen:text-foreground/30">
-                {" | "}
-              </span>
-              <span className="screen:font-heading screen:text-2xl screen:font-normal screen:text-foreground/70 screen:max-sm:mt-1 screen:max-sm:block screen:sm:text-[28px]">
-                <ResumeText text={owner.headline} />
-              </span>
+            <h1 className="text-[22px] font-bold screen:font-heading screen:text-4xl screen:leading-tight screen:sm:text-5xl">
+              {owner.name}
             </h1>
             <div className="screen:mt-5 screen:space-y-1 screen:text-[15px] screen:text-foreground/70">
               {resumeContactLines(owner.location, socials, siteUrl).map((line, i) => (
@@ -187,7 +180,7 @@ export function Resume() {
             </div>
           </div>
           <DownloadPdfButton className="screen:xl:hidden" />
-        </header>
+        </div>
 
         <p className="mt-3 screen:mt-8 screen:max-w-4xl screen:text-[19px] screen:leading-[1.6] screen:text-foreground/70">
           <ResumeText text={resume.summary} />
