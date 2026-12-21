@@ -1,1 +1,1 @@
-[![Matt Pereira](./.github/banner.png)](https://matt-pereira.vercel.app)
+[![Matt Pereira](./.github/banner.png)](https://mattpereira.vercel.app)

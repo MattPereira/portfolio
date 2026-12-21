@@ -13,7 +13,7 @@ export interface SocialLink {
   href: string;
 }
 
-export const siteUrl = "https://matt-pereira.vercel.app";
+export const siteUrl = "https://mattpereira.vercel.app";
 
 export const owner = {
   name: "Matt Pereira",
