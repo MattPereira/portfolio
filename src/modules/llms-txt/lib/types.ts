@@ -4,7 +4,6 @@
  * output may show are declared, so private or volatile ones can't be read.
  */
 
-/** `YYYY-MM`; null `end` means ongoing. */
 export interface DateRangeInput {
   start: string;
   end: string | null;
@@ -28,7 +27,6 @@ export interface HighlightInput {
   artifacts: CodeArtifactInput[];
 }
 
-/** What a Detail Page shows. Resume Bullets are deliberately absent. */
 export interface DetailInput {
   subtitle: string;
   links: LinkInput[];
@@ -42,7 +40,6 @@ export interface RoleInput extends DateRangeInput {
   title: string;
   employer: string;
   summary: string;
-  /** Present exactly when the Role has a Detail Page. */
   detail?: DetailInput;
 }
 
@@ -66,7 +63,6 @@ export interface VideoInput {
 
 export interface HackathonWinInput {
   title: string;
-  /** Display date, e.g. `Feb 2024`. */
   date: string;
   links: LinkInput[];
   repoName: string | null;

@@ -27,12 +27,10 @@ export function llmsFull(): string {
   return renderFull(content, siteUrl);
 }
 
-/** `/roles/<slug>.md`; 404s when the Role has no Detail Page. */
 export function roleMarkdown(slug: string): string {
   return renderEntry({ kind: "role", role: findDetailPageEntry(roles, slug) }, siteUrl);
 }
 
-/** `/projects/<slug>.md`; 404s when the Project has no Detail Page. */
 export function projectMarkdown(slug: string): string {
   return renderEntry({ kind: "project", project: findDetailPageEntry(projects, slug) }, siteUrl);
 }

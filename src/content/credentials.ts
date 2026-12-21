@@ -1,6 +1,5 @@
 import type { Credential } from "./types";
 
-/** Newest first. */
 export const credentials = [
   {
     slug: "aihero-software-factories",

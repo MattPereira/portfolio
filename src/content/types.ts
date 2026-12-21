@@ -1,16 +1,7 @@
-/**
- * The shapes of the content collections. Content is plain typed data, written
- * at authoring time and checked with `satisfies`; nothing is fetched at runtime.
- * Every image path is relative to `public/`, under `/content/<collection>/<slug>/`.
- */
-
-/** `YYYY-MM`. */
 export type YearMonth = `${number}-${number}`;
 
-/** `owner/repo` on GitHub. */
 export type RepoName = `${string}/${string}`;
 
-/** Null `end` means ongoing. */
 export interface DateRange {
   start: YearMonth;
   end: YearMonth | null;
@@ -36,7 +27,6 @@ export interface CodeArtifact {
 
 export interface Highlight {
   heading: string;
-  /** Plain text, no markdown. */
   body: string;
   artifacts: CodeArtifact[];
 }
@@ -46,10 +36,8 @@ export interface DetailLink {
   url: string;
 }
 
-/** The fields a Detail Page is built from. An entry without them has no Detail Page. */
 export interface Detail {
   subtitle: string;
-  /** Header buttons: the first is primary, the rest secondary. */
   links: DetailLink[];
   lede: string;
   stack: string[];
@@ -64,13 +52,11 @@ export interface Detail {
 }
 
 export interface Role extends DateRange {
-  /** Equals the entry's filename. */
   slug: string;
   title: string;
   employer: string;
   logo: Logo;
   summary: string;
-  /** Repos whose PRs back this Role's Highlights, confirmed by the Owner. */
   repos: RepoName[];
   detail?: Detail;
 }
@@ -84,11 +70,8 @@ export interface Credential extends DateRange {
   title: string;
   institution: string;
   logo: Logo;
-  /** Verbatim from the Resume. */
   bullets: string[];
-  /** Equals `start` for a single-month Credential. */
   end: YearMonth;
-  /** The program page, when the Resume links one. */
   url: string | null;
 }
 
@@ -103,14 +86,12 @@ export interface Thumbnail {
 }
 
 export interface Project {
-  /** Equals the entry's filename. */
   slug: string;
   title: string;
   summary: string;
   repo: RepoName;
   url: string;
   thumbnail: Thumbnail | null;
-  /** Show the repo's live GitHub star count beside its name. */
   showStars?: boolean;
   detail?: Detail;
 }
@@ -132,10 +113,8 @@ export interface ProofLink {
 export interface HackathonWin {
   slug: string;
   title: string;
-  /** Display date, e.g. `Feb 2024`. */
   date: string;
   links: ProofLink[];
-  /** The name of the repo among the Proof Links, or null when none is a repo. */
   repoName: string | null;
   thumbnail: Thumbnail | null;
 }

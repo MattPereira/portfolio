@@ -5,7 +5,6 @@ import type { CodeArtifact, Detail } from "@/content/types";
 
 interface DetailPageProps {
   icon: ReactNode;
-  /** E.g. `Role · Jun 2024 – Apr 2026` or `Project`. */
   meta: string;
   title: string;
   detail: Detail;
@@ -43,7 +42,6 @@ export function DetailPage({ icon, meta, title, detail }: DetailPageProps) {
       </header>
 
       <div className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
-        {/* Paragraphs keep a readable line length; the artifact lists span the container. */}
         <p className="max-w-4xl text-[19px] leading-[1.6] text-foreground/70">{detail.lede}</p>
         <p className="mt-4 text-sm text-muted-foreground">{detail.stack.join(" · ")}</p>
 

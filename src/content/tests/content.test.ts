@@ -12,7 +12,6 @@ import { hasDetailPage } from "@/lib/detail-page";
 const contentDir = fileURLToPath(new URL("..", import.meta.url));
 const publicDir = fileURLToPath(new URL("../../../public", import.meta.url));
 
-/** Entry files in a per-entry collection folder: everything but its index. */
 function entryFilenames(collection: string): string[] {
   return readdirSync(`${contentDir}/${collection}`)
     .filter(file => file.endsWith(".ts") && file !== "index.ts")
@@ -32,7 +31,6 @@ describe("per-entry collections", () => {
   });
 });
 
-/** Newest start first; on a tie, an ongoing entry, then the later end. */
 function isNewestFirst(newer: DateRange, older: DateRange): boolean {
   if (newer.start !== older.start) return newer.start > older.start;
   if (newer.end === null) return true;

@@ -4,7 +4,6 @@
  */
 
 export interface SectionLink {
-  /** Anchor id rendered by the corresponding section element. */
   id: string;
   label: string;
 }
@@ -45,7 +44,6 @@ export const socials: SocialLink[] = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/-matt-pereira-/" },
 ];
 
-/** Where the Message me button goes. */
 export const contactUrl = socials.find(({ id }) => id === "telegram")!.href;
 
 export const siteMetadata = {

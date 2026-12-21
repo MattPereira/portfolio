@@ -2,7 +2,6 @@ import { pathToFileURL } from "node:url";
 import type { Project, Role } from "../src/content/types.ts";
 
 export interface Options {
-  /** Where `roles/<slug>.ts` and `projects/<slug>.ts` live. */
   contentDir: string;
 }
 
