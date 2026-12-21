@@ -73,6 +73,10 @@ _Avoid_: Case study, project page
 A Detail Page or the Resume rendered as Markdown for LLMs, served at the page's path plus `.md` and listed in `/llms.txt`.
 _Avoid_: Markdown version, .md page
 
+**Agent View**:
+The current page shown as the text an agent would fetch: `/llms.txt` on the home page, the Markdown Twin elsewhere. A reader reaches it with the Human / Agent switch.
+_Avoid_: Raw mode, LLM mode
+
 **Highlight**:
 One claim on a Detail Page, backed by the Code Artifacts listed under it.
 _Avoid_: Bullet, achievement

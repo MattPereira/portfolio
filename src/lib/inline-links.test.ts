@@ -21,4 +21,10 @@ describe("parseInlineLinks", () => {
       { text: " shipped" },
     ]);
   });
+
+  it("keeps brackets inside a link's text", () => {
+    expect(parseInlineLinks("[[Pool Creation]: Initialize](https://a.example)")).toEqual([
+      { text: "[Pool Creation]: Initialize", url: "https://a.example" },
+    ]);
+  });
 });
