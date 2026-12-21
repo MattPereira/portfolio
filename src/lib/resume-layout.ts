@@ -39,7 +39,7 @@ function socialLinks(socials: ResumeSocial[], ids: string[]): ResumeLink[] {
 }
 
 export function resumeContactLines(location: string, socials: ResumeSocial[], siteUrl: string): ResumeLinePart[][] {
-  return [[location, ...socialLinks(socials, ["email", "github"]), { label: address(siteUrl), url: siteUrl }]];
+  return [[location, ...socialLinks(socials, ["email", "linkedin", "github"]), { label: address(siteUrl), url: siteUrl }]];
 }
 
 export function resumeRoleLine(role: ResumeRole): string[] {

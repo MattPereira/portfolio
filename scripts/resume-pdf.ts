@@ -72,6 +72,7 @@ export async function renderResumePdf(pdfPath = resumePdfPath) {
     const browser = await chromium.launch();
     try {
       const page = await browser.newPage({ colorScheme: "light" });
+      await page.emulateMedia({ media: "print" });
       await page.goto(`${site.baseUrl}/resume`, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready);
       const printed = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true }));

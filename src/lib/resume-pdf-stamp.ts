@@ -4,7 +4,7 @@ import { resumeMarkdown } from "@/lib/llms-txt";
 
 export const resumePdfHashKey = "ResumeSourceSha256";
 
-const layoutFiles = ["src/components/resume.tsx", "src/lib/resume-layout.ts", "src/app/resume-print.css"];
+const layoutFiles = ["src/components/resume.tsx", "src/lib/resume-layout.ts", "src/app/resume-print.css", "src/app/fonts.ts"];
 
 const readFromRepo = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
