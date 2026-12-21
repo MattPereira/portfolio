@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resumeContactLines, resumeCredentialLine, resumeProjectLine, resumeRoleLine } from "@/lib/resume-layout";
 
 describe("resumeContactLines", () => {
-  it("puts location and email on the first line, then GitHub, LinkedIn and the site, leaving out other socials", () => {
+  it("is one line of location, email, GitHub and the site, leaving out other socials", () => {
     expect(
       resumeContactLines(
         "Springfield",
@@ -16,10 +16,10 @@ describe("resumeContactLines", () => {
         "https://owner.example",
       ),
     ).toEqual([
-      ["Springfield", { label: "ada@owner.example", url: "mailto:ada@owner.example" }],
       [
+        "Springfield",
+        { label: "ada@owner.example", url: "mailto:ada@owner.example" },
         { label: "github.com/owner", url: "https://github.com/owner" },
-        { label: "linkedin.com/in/-ada-", url: "https://www.linkedin.com/in/-ada-/" },
         { label: "owner.example", url: "https://owner.example" },
       ],
     ]);
