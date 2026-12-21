@@ -1,9 +1,3 @@
-/**
- * The module's own view of site content. Structurally compatible with
- * `src/content/types.ts`, which modules may not import; only the fields the
- * output may show are declared, so private or volatile ones can't be read.
- */
-
 export interface DateRangeInput {
   start: string;
   end: string | null;

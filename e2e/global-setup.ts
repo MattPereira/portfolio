@@ -8,7 +8,6 @@ declare module "vitest" {
   }
 }
 
-// A sh wrapper that `exec`s node, so killing the child reaches the server itself.
 const next = "node_modules/.bin/next";
 
 function freePort(): Promise<number> {

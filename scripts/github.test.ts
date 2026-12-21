@@ -152,7 +152,6 @@ const storedResources = {
   },
   "https://github.com/acme/app/commit/abc": {
     __typename: "Commit",
-    // GitHub truncates long headlines; the title is the message's first line.
     messageHeadline: "Fix bu…",
     message: "Fix build\n\nDetails",
     authoredDate: "2024-10-01T00:00:00Z",
@@ -162,7 +161,7 @@ const storedResources = {
 };
 
 describe("role, re-run", () => {
-  it("reports each stored Code Artifact's current title, date and visibility", async () => {
+  it("reports each stored Code Artifact's current title (a commit's untruncated first line), date and visibility", async () => {
     fakeGitHub({ resources: storedResources });
     const result = await runGithub(["role", "acme-rerun"], { contentDir });
     expect(result).toMatchObject({

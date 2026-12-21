@@ -19,11 +19,6 @@ export type {
   VideoInput,
 } from "./lib/types";
 
-/**
- * `/llms.txt`: the landing page as Markdown, per llmstxt.org. Roles and Projects
- * with a Detail Page link to their absolute Markdown Twin; everything else is inline.
- * Deterministic: the same content always renders the same bytes.
- */
 export function renderIndex(content: IndexContent, siteUrl: string): string {
   return renderIndexMarkdown(content, siteUrl);
 }

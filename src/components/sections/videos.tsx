@@ -25,7 +25,6 @@ export function Videos() {
               className="group block rounded-[13px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               <div className="relative aspect-video overflow-hidden rounded-[13px] border bg-muted">
-                {/* YouTube hqdefault thumbnails are 4:3 with letterbox bars; object-cover crops them off. */}
                 <Image
                   src={video.thumbnail}
                   alt=""

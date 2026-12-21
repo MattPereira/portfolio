@@ -64,13 +64,10 @@ export async function loadResume() {
 
 async function saveSnapshot(snapshotDir: string, label: string | undefined) {
   const markdown = await (await download("md")).text();
-  // Parsed only to reject a sign-in page or a malformed export before saving it.
   parseResume(markdown);
   const pdf = new Uint8Array(await (await download("pdf")).arrayBuffer());
   await mkdir(snapshotDir, { recursive: true });
   const files = await readdir(snapshotDir);
-  // Same-day names don't sort by save order, so mtime breaks ties within the newest date;
-  // equal mtimes (saves within one clock tick) fall back to the longer, i.e. numbered, name.
   const dated = await Promise.all(
     files.filter(name => /^\d{4}-\d{2}-\d{2}.*\.md$/.test(name)).map(async name => ({ name, mtime: (await stat(join(snapshotDir, name))).mtimeMs })),
   );
@@ -78,14 +75,13 @@ async function saveSnapshot(snapshotDir: string, label: string | undefined) {
   if (newest && (await readFile(join(snapshotDir, newest.name), "utf8")) === markdown) {
     return { saved: [], unchanged: newest.name };
   }
-  // en-CA formats as YYYY-MM-DD in the local timezone.
-  const date = new Date().toLocaleDateString("en-CA");
+  const localIsoDate = new Date().toLocaleDateString("en-CA");
   const slug = label
     ?.replace(/\d{4}-\d{2}-\d{2}/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  const stem = slug ? `${date}-${slug}` : date;
+  const stem = slug ? `${localIsoDate}-${slug}` : localIsoDate;
   let base = stem;
   for (let n = 2; files.includes(`${base}.md`) || files.includes(`${base}.pdf`); n++) base = `${stem}-${n}`;
   await writeFile(join(snapshotDir, `${base}.pdf`), pdf);

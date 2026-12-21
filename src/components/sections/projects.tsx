@@ -65,7 +65,6 @@ async function ProjectRow({ project }: { project: Project }) {
         )}
       </div>
       {project.thumbnail !== null && (
-        // Thumbnails are authored at 1200x630 (2x); anything else is cropped to that frame.
         <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-[9px] border">
           <RepoThumbnail thumbnail={project.thumbnail} sizes="(min-width: 768px) 384px, 100vw" className="object-cover" />
         </div>

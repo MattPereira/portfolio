@@ -4,7 +4,6 @@ import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
-  // Yellow primary text is ~1.6:1 on the light background, so light mode hovers to muted instead.
   const linkClassName = "font-heading text-2xl hover:text-muted-foreground dark:hover:text-primary";
 
   return (

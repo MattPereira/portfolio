@@ -140,7 +140,6 @@ function truncate(text: string, length = 400) {
 }
 
 function summarisePullRequest(node: PullRequestNode) {
-  // Only the first 100 files are fetched, so generated files beyond them still count.
   const generatedLines = (node.files?.nodes ?? [])
     .filter(({ path }) => generated.test(path))
     .reduce((sum, { additions, deletions }) => sum + additions + deletions, 0);
@@ -259,7 +258,6 @@ async function role(slug: string, options: Options) {
   };
 }
 
-/** GitHub's `messageHeadline` truncates long titles with "…"; the first line is the whole title. */
 function commitTitle(message: string) {
   return message.split("\n")[0].trim();
 }

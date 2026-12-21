@@ -65,7 +65,6 @@ export function ListRow({ media, tag, title, description, link, extra, mobileLay
   const linkClass = cn(linkStateClass, rowClass);
   const arrowClass = cn(
     "size-5 shrink-0 text-muted-foreground",
-    // Stacked, the arrow would land under the text; pin it beside the media instead.
     mobileLayout === "stack" && "absolute top-4 right-4 sm:static",
     header && "col-start-3 row-start-1",
   );
@@ -81,7 +80,6 @@ export function ListRow({ media, tag, title, description, link, extra, mobileLay
         <Link href={link.href} className={linkClass}>
           {content}
           <ArrowRight className={cn(arrowClass, "sm:hidden")} />
-          {/* A span, not a second link: the whole row is already the link. */}
           <span className={cn(secondaryButtonClass, "hidden shrink-0 group-hover:border-foreground/40 sm:inline-flex")}>
             Details
             <ArrowRight className="size-4" />
@@ -110,7 +108,7 @@ export function LogoMedia({
         height={80}
         sizes={sizes}
         className="size-full object-contain"
-        style={{ scale: logo.scale }}
+        style={{ scale: logo.opticalScale }}
       />
     </div>
   );
