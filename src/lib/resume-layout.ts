@@ -2,6 +2,7 @@ import { formatResumeDates, type DateRange } from "@/lib/dates";
 
 export interface ResumeLink {
   label: string;
+  screenLabel?: string;
   url: string;
 }
 
@@ -50,8 +51,9 @@ export function resumeRoleLine(role: ResumeRole): string[] {
   return [role.title, role.employer, formatResumeDates(role)];
 }
 
-export function resumeProjectLine(project: ResumeProject, urls: string[]): ResumeLinePart[] {
-  return [project.title, ...[`https://github.com/${project.repo}`, ...urls].map(addressLink)];
+export function resumeProjectLine(project: ResumeProject, links: ResumeLink[]): ResumeLinePart[] {
+  const repoLink = { label: "GitHub", url: `https://github.com/${project.repo}` };
+  return [project.title, ...[repoLink, ...links].map(({ label, url }) => ({ ...addressLink(url), screenLabel: label }))];
 }
 
 export function resumeCredentialLine(credential: ResumeCredential): ResumeLinePart[] {

@@ -33,7 +33,7 @@ export const resume: ResumeInput = {
   projects: [
     {
       project: gizmo,
-      links: ["https://gizmo.example"],
+      links: [{ label: "Website", url: "https://gizmo.example" }],
       bullets: ["Shipped a gizmo for golf clubs"],
     },
   ],

@@ -49,7 +49,7 @@ export const resume: Resume = {
   projects: [
     {
       project: openCaddie,
-      links: ["https://opencaddie.app/"],
+      links: [{ label: "Website", url: "https://opencaddie.app/" }],
       bullets: [
         "Automated development with software factory using agents to triage, implement issues and review PRs",
         "Built a golf scorekeeping platform with multiplayer formats including match play, skins games, and tournaments",
@@ -60,7 +60,7 @@ export const resume: Resume = {
     },
     {
       project: scaffoldBalancerV3,
-      links: ["https://youtu.be/m6q5M34ZdXw"],
+      links: [{ label: "YouTube", url: "https://youtu.be/m6q5M34ZdXw" }],
       bullets: [
         "Wrote Foundry scripts to deploy tokens, custom liquidity pools, and hooks contracts on Balancer V3",
         "Built Next.js playground to inspect pool configurations and execute swaps, add liquidity, and remove liquidity",

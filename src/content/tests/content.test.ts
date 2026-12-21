@@ -158,7 +158,7 @@ describe("Resume", () => {
     owner.location,
     resume.summary,
     ...resume.experience.flatMap(({ role, bullets }) => [role.title, role.employer, ...bullets]),
-    ...resume.projects.flatMap(({ project, links, bullets }) => [project.title, ...links, ...bullets]),
+    ...resume.projects.flatMap(({ project, links, bullets }) => [project.title, ...links.map(link => link.label), ...bullets]),
     ...resume.skills,
     ...credentials.flatMap(credential => [credential.title, credential.institution, ...credential.bullets]),
   ];

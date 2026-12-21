@@ -98,7 +98,7 @@ export interface ResumeExperienceInput {
 
 export interface ResumeProjectInput {
   project: { title: string; repo: string };
-  links: string[];
+  links: LinkInput[];
   bullets: string[];
 }
 

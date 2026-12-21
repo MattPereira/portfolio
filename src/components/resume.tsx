@@ -18,7 +18,7 @@ const linkClassName = "underline decoration-foreground/30 underline-offset-2 hov
 function ResumeText({ text }: { text: string }) {
   return text.split(/(\S+-\S+)/).map((part, i) =>
     i % 2 === 0 ? part : (
-      <span key={i} className="whitespace-nowrap screen:max-[359px]:whitespace-normal">
+      <span key={i} className="whitespace-nowrap">
         {part}
       </span>
     ),
@@ -28,7 +28,16 @@ function ResumeText({ text }: { text: string }) {
 function ExternalLink({ link }: { link: ResumeLink }) {
   return (
     <a href={link.url} target="_blank" rel="noreferrer" className={linkClassName}>
-      <ResumeText text={link.label} />
+      {link.screenLabel === undefined ? (
+        <ResumeText text={link.label} />
+      ) : (
+        <>
+          <span className="screen:hidden">
+            <ResumeText text={link.label} />
+          </span>
+          <span className="hidden screen:inline">{link.screenLabel}</span>
+        </>
+      )}
     </a>
   );
 }
