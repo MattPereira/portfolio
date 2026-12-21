@@ -4,6 +4,7 @@
 @import "./resume-print.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant screen (@media screen);
 
 @theme inline {
   --color-background: var(--background);
