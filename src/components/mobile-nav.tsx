@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -76,10 +77,10 @@ export function MobileNav() {
               </li>
             ))}
             <li>
-              <a href={resumeUrl} target="_blank" rel="noreferrer" className={linkClassName} onClick={close}>
+              <Link href={resumeUrl} className={linkClassName} onClick={close}>
                 Resume
-                <ArrowUpRight className={arrowClassName} />
-              </a>
+                <ArrowRight className={arrowClassName} />
+              </Link>
             </li>
           </ul>
         </nav>

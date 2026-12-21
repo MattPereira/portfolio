@@ -1,9 +1,11 @@
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { resumeUrl } from "../src/content/site.ts";
 import type { Project, Role } from "../src/content/types.ts";
 import { defaultOptions, loadEntry, type Options } from "./entries.ts";
+
+const resumeDocUrl =
+  "https://docs.google.com/document/d/1GAvP7iTx6E8Cr7cIe9kg5amQnEYF6r8WjV8-FUUTBrk/edit?usp=sharing";
 
 export function parseResume(markdown: string) {
   const lines = markdown.replace(/\\([|-])/g, "$1").split(/\r?\n/).map(line => line.trimEnd());
@@ -49,7 +51,7 @@ export function parseResume(markdown: string) {
 }
 
 async function download(format: "md" | "pdf") {
-  const url = new URL(resumeUrl);
+  const url = new URL(resumeDocUrl);
   url.pathname = url.pathname.replace(/\/edit\/?$/, "/export");
   url.search = `?format=${format}`;
   url.hash = "";

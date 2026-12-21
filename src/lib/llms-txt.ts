@@ -11,7 +11,7 @@ const content: IndexContent = {
   sections,
   owner,
   socials: socials.filter(({ id }) => id !== "email"),
-  resumeUrl,
+  resumeUrl: `${siteUrl}${resumeUrl}`,
   roles,
   projects,
   videos,

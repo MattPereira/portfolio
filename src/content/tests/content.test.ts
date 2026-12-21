@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { credentials } from "@/content/credentials";
 import { hackathonWins } from "@/content/hackathon-wins";
 import { projects } from "@/content/projects";
+import { resume } from "@/content/resume";
 import { roles } from "@/content/roles";
 import { videos } from "@/content/videos";
 import type { DateRange } from "@/content/types";
@@ -142,5 +143,28 @@ describe("Detail Pages", () => {
       expect(wordCount(heading), heading).toBeLessThanOrEqual(8);
       expect(wordCount(body), heading).toBeLessThanOrEqual(60);
     }
+  });
+});
+
+const nonAsciiPunctuation = /[\u2018\u2019\u201C\u201D\u2013\u2014]/;
+
+describe("Resume", () => {
+  const resumeBullets = [...resume.experience, ...resume.projects].flatMap(entry => entry.bullets);
+  const credentialBullets = credentials.flatMap(credential => credential.bullets);
+
+  it("references only indexed Roles and Projects, each at most once", () => {
+    for (const { role } of resume.experience) expect(roles).toContain(role);
+    for (const { project } of resume.projects) expect(projects).toContain(project);
+    expect(new Set(resume.experience.map(({ role }) => role)).size).toBe(resume.experience.length);
+    expect(new Set(resume.projects.map(({ project }) => project)).size).toBe(resume.projects.length);
+  });
+
+  it.each([...resumeBullets, ...credentialBullets])("%s: uses ASCII punctuation and no trailing period", bullet => {
+    expect(bullet).not.toMatch(nonAsciiPunctuation);
+    expect(bullet).not.toMatch(/\.$/);
+  });
+
+  it("writes its Resume Summary and Skills in ASCII punctuation", () => {
+    for (const text of [resume.summary, ...resume.skills]) expect(text).not.toMatch(nonAsciiPunctuation);
   });
 });

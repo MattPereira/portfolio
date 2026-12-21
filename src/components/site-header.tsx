@@ -21,9 +21,9 @@ export function SiteHeader() {
               </li>
             ))}
             <li>
-              <a href={resumeUrl} target="_blank" rel="noreferrer" className={linkClassName}>
+              <Link href={resumeUrl} className={linkClassName}>
                 Resume
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>

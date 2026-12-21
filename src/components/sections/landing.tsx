@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { scaffoldBalancerV3 } from "@/content/projects/scaffold-balancer-v3";
 import { roles } from "@/content/roles";
 import { owner, resumeUrl, socials } from "@/content/site";
@@ -36,14 +37,9 @@ export async function Landing() {
           <h1 className="-mt-3 font-heading text-[44px] lg:mt-0 leading-[1.05] sm:text-[56px] lg:text-[76px]">{owner.name}</h1>
           <p className="max-w-xl text-[17px] leading-[1.68] text-foreground/70 sm:text-[18.5px]">{owner.tagline}</p>
           <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row lg:justify-start">
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(primaryButtonClass, "w-full max-w-xs justify-center sm:w-auto")}
-            >
+            <Link href={resumeUrl} className={cn(primaryButtonClass, "w-full max-w-xs justify-center sm:w-auto")}>
               Resume
-            </a>
+            </Link>
             <SocialLinks
               iconClassName="size-6"
               linkClassName={socialIconButtonClass}

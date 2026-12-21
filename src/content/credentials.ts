@@ -7,8 +7,8 @@ export const credentials = [
     institution: "AIHero.dev",
     logo: { src: "/content/credentials/aihero-software-factories/logo.svg", alt: "AI Hero logo" },
     bullets: [
-      "Built AI powered workflows with spec-driven delegation, agent-friendly architecture, and automated reviews.",
-      "Applied context management, agent steering, skills, and task decomposition to AI-assisted development.",
+      "Built AI powered workflows with spec-driven delegation, agent-friendly architecture, and automated reviews",
+      "Applied context management, agent steering, skills, and task decomposition to AI-assisted development",
     ],
     start: "2026-11",
     end: "2026-11",
@@ -20,7 +20,7 @@ export const credentials = [
     institution: "Springboard",
     logo: { src: "/content/credentials/springboard/logo.png", alt: "Springboard logo" },
     bullets: [
-      "Completed 700+ hour course mastering full stack web development with 1:1 industry expert mentor oversight.",
+      "Completed 700+ hour course mastering full stack web development with 1:1 industry expert mentor oversight",
     ],
     start: "2022-01",
     end: "2022-09",
@@ -28,11 +28,11 @@ export const credentials = [
   },
   {
     slug: "azusa-pacific",
-    title: "Bachelor’s Degree in Economics",
+    title: "Bachelor's Degree in Economics",
     institution: "Azusa Pacific University",
     logo: { src: "/content/credentials/azusa-pacific/logo.svg", alt: "Azusa Pacific University seal" },
     bullets: [
-      "Received the outstanding senior award in economics and graduated summa cum laude with 3.97 GPA.",
+      "Received the outstanding senior award in economics and graduated summa cum laude with 3.97 GPA",
     ],
     start: "2011-01",
     end: "2013-05",

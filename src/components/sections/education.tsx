@@ -15,7 +15,11 @@ export function Education() {
             tag={[credential.institution, formatDates(credential)]}
             title={credential.title}
             extra={
-              <p className="text-[15px] text-foreground/70">{credential.bullets.join(" ")}</p>
+              <ul className="text-[15px] text-foreground/70">
+                {credential.bullets.map(bullet => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
             }
             link={credential.url === null ? undefined : { href: credential.url, external: true }}
           />

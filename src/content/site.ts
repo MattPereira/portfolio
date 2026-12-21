@@ -21,10 +21,10 @@ export const owner = {
   tagline:
     "Full stack developer focused on code quality, tight feedback loops, and automating the path from idea to production.",
   photo: "/pfp.png",
+  location: "San Francisco (UTC-7)",
 } as const;
 
-export const resumeUrl =
-  "https://docs.google.com/document/d/1GAvP7iTx6E8Cr7cIe9kg5amQnEYF6r8WjV8-FUUTBrk/edit?usp=sharing";
+export const resumeUrl = "/resume";
 
 export const sections: SectionLink[] = [
   { id: "experience", label: "Experience" },
