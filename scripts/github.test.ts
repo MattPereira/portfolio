@@ -5,9 +5,7 @@ import { runGithub } from "./github.ts";
 const contentDir = fileURLToPath(new URL("./fixtures/content", import.meta.url));
 
 interface FakeGitHub {
-  /** Search results; filtered by the query's repo: qualifier when present. */
   prs?: object[];
-  /** Nodes returned by `resource(url:)`, keyed by URL. */
   resources?: Record<string, object | null>;
   commits?: object[];
   readme?: { path: string; markdown: string };
@@ -15,7 +13,6 @@ interface FakeGitHub {
   issueCount?: number;
 }
 
-/** A stand-in for api.github.com that answers the requests the script makes, recording each one. */
 function fakeGitHub(world: FakeGitHub = {}) {
   const requests: { url: string; query?: string; variables?: Record<string, unknown> }[] = [];
   const fetchMock = vi.fn(async (input: string | URL, init?: RequestInit) => {

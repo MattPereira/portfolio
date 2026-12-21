@@ -7,16 +7,11 @@ import { cn } from "@/lib/utils";
 import { RepoThumbnail } from "@/components/repo-thumbnail";
 import type { Logo, Thumbnail } from "@/content/types";
 
-/**
- * The bordered panel every Section's rows sit in, one divider between each.
- * `split` lays two rows side by side on wide screens; divide-x only suits exactly two.
- */
 export function ListPanel({ children, split = false }: { children: ReactNode; split?: boolean }) {
   const layout = split ? "grid divide-y lg:grid-cols-2 lg:divide-x lg:divide-y-0" : "divide-y";
   return <ul className={`${layout} overflow-hidden rounded-[13px] border bg-card`}>{children}</ul>;
 }
 
-/** An external link opens in a new tab with an ↗ arrow; a page on this site gets a Details button (a → arrow on phones). */
 export interface RowLink {
   href: string;
   external: boolean;
@@ -24,19 +19,11 @@ export interface RowLink {
 
 interface ListRowProps {
   media: ReactNode;
-  /** Joined with · ; in the `header` layout on phones, one line each. */
   tag: string[];
   title: string;
   description?: string;
-  /** Without it the row doesn't link. */
   link?: RowLink;
-  /** Sits under the title, e.g. Proof Link chips. */
   extra?: ReactNode;
-  /**
-   * Layout on phones; from `sm` up every row is media beside text.
-   * `row`: same as wide screens. `stack`: media above the text, for wide thumbnails.
-   * `header`: the media and a stacked tag share a top line, the rest runs full width beneath, for logos.
-   */
   mobileLayout?: "row" | "stack" | "header";
 }
 
@@ -44,7 +31,6 @@ const desktopRowClass = "sm:flex sm:flex-row sm:items-center sm:gap-5 sm:p-5";
 const rowClasses = {
   row: "flex items-center gap-4 p-4 sm:gap-5 sm:p-5",
   stack: `relative flex flex-col items-stretch gap-4 p-4 ${desktopRowClass}`,
-  // The text column dissolves into the grid on phones so the tag can sit beside the media while the title and body span the row.
   header: `grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 p-4 ${desktopRowClass}`,
 };
 const linkStateClass = "group transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
@@ -106,14 +92,12 @@ export function ListRow({ media, tag, title, description, link, extra, mobileLay
   );
 }
 
-/** Role and Credential logos are dark artwork, so they get a light tile to stay legible on the dark theme. */
 export function LogoMedia({
   logo,
   className = "size-12 p-1.5 sm:size-16 sm:p-2",
   sizes = "(min-width: 640px) 64px, 48px",
 }: {
   logo: Logo;
-  /** Size and padding of the tile; `sizes` should match its width. */
   className?: string;
   sizes?: string;
 }) {
@@ -132,11 +116,6 @@ export function LogoMedia({
   );
 }
 
-/**
- * A 16:9 frame, hidden on phones (unless `showOnMobile`) so the text keeps the row's width. An SVG is
- * a wordmark or logo often enough that cropping one looks broken, so those are
- * fitted whole instead.
- */
 export function ThumbnailMedia({
   thumbnail,
   className = "w-36",
@@ -144,7 +123,6 @@ export function ThumbnailMedia({
   showOnMobile = false,
 }: {
   thumbnail: Thumbnail | null;
-  /** Width of the frame; `sizes` should match it. */
   className?: string;
   sizes?: string;
   showOnMobile?: boolean;

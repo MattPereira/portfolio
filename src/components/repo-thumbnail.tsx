@@ -4,7 +4,6 @@ import type { Thumbnail } from "@/content/types";
 interface RepoThumbnailProps {
   thumbnail: Thumbnail;
   sizes: string;
-  /** Fit and padding, which differ per use; the theme swap is handled here. */
   className: string;
 }
 

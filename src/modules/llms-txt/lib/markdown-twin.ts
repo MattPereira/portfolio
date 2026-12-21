@@ -25,7 +25,6 @@ function render(title: string, facts: string[], detail: DetailInput): string {
   return `${blocks.join("\n\n")}\n`;
 }
 
-/** A Detail Page as Markdown, in the page's own field order. */
 export function renderDetailPageMarkdown(detailPage: DetailPageInput, siteUrl: string): string {
   if (detailPage.kind === "role") {
     const { role } = detailPage;

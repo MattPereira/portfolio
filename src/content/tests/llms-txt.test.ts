@@ -12,7 +12,6 @@ import { llmsFull, llmsIndex } from "@/lib/llms-txt";
 
 const snapshotsDir = fileURLToPath(new URL("../../../resume/snapshots", import.meta.url));
 
-/** The Resume's email and location, from the header line of the newest Resume Snapshot. */
 function resumeContactDetails(): string[] {
   const newest = readdirSync(snapshotsDir).filter(file => file.endsWith(".md")).sort().at(-1)!;
   const header = readFileSync(`${snapshotsDir}/${newest}`, "utf8").split("\n")[1];
@@ -35,7 +34,6 @@ describe("llms.txt from live content", () => {
     );
   });
 
-  // llms-full.txt holds the index and every entry, so it covers both.
   const full = llmsFull();
 
   it("links every site page absolutely, under siteUrl", () => {

@@ -28,12 +28,10 @@ export function renderIndex(content: IndexContent, siteUrl: string): string {
   return renderIndexMarkdown(content, siteUrl);
 }
 
-/** A Detail Page's Markdown Twin, served at `/roles/<slug>.md` or `/projects/<slug>.md`. */
 export function renderEntry(detailPage: DetailPageInput, siteUrl: string): string {
   return renderDetailPageMarkdown(detailPage, siteUrl);
 }
 
-/** `/llms-full.txt`: the index, then every Role and Project with a Detail Page, in site order. */
 export function renderFull(content: IndexContent, siteUrl: string): string {
   return [renderIndex(content, siteUrl), ...detailPages(content).map(page => renderEntry(page, siteUrl))].join("\n");
 }

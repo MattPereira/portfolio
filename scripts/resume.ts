@@ -88,13 +88,11 @@ async function saveSnapshot(snapshotDir: string, label: string | undefined) {
   const stem = slug ? `${date}-${slug}` : date;
   let base = stem;
   for (let n = 2; files.includes(`${base}.md`) || files.includes(`${base}.pdf`); n++) base = `${stem}-${n}`;
-  // PDF first: a half-written Snapshot without its .md is never compared against.
   await writeFile(join(snapshotDir, `${base}.pdf`), pdf);
   await writeFile(join(snapshotDir, `${base}.md`), markdown);
   return { saved: [`${base}.md`, `${base}.pdf`] };
 }
 
-/** Reworded bullets show up as one removed and one added. */
 export function diffBullets(stored: string[], live: string[]) {
   return {
     added: live.filter(bullet => !stored.includes(bullet)),
@@ -109,7 +107,6 @@ async function loadCollection<T extends Role | Project>(options: Options, collec
   return Promise.all(slugs.sort().map(slug => loadEntry<T>(options, collection, slug)));
 }
 
-/** Entries without a Detail Page store no bullets, so they are never stale. */
 async function drift(options: Options) {
   const resume = await loadResume();
   const sides = [
@@ -141,7 +138,6 @@ async function drift(options: Options) {
 const usage = 'Usage: pnpm --silent resume [role <slug|"Employer"> | project <slug|"Name"> | save ["label"] | drift]';
 
 export interface ResumeOptions extends Options {
-  /** Where Resume Snapshots are saved. */
   snapshotDir: string;
 }
 
@@ -164,7 +160,6 @@ export async function runResume(args: string[], options: ResumeOptions = default
   const matches = kind === "role"
     ? resume.roles.filter(role => role.employer.toLowerCase() === name.toLowerCase())
     : resume.projects.filter(project => project.name.toLowerCase() === name.toLowerCase());
-  // An existing Project may be absent from the Resume: it then has no Resume Bullets.
   const absentProject = kind === "project" && entry && !matches.length;
   if (matches.length !== 1 && !absentProject) {
     throw new Error(`Expected one ${kind} named "${name}"; found ${matches.length}. Run pnpm --silent resume to list entries.`);

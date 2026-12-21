@@ -16,7 +16,6 @@ import { SocialLinks } from "@/components/social-links";
 import { contactUrl, owner, resumeUrl, sections } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-/** Matches the drawer's close transition so scrolling starts after the scroll lock lifts. */
 const CLOSE_DURATION_MS = 450;
 
 const linkClassName =
@@ -31,7 +30,6 @@ export function MobileNav() {
     setOpen(false);
     setTimeout(() => {
       const section = document.getElementById(id);
-      // Sections only exist on the homepage; elsewhere, e.g. a Detail Page, go there.
       if (section === null) router.push(`/#${id}`);
       else section.scrollIntoView({ behavior: "smooth" });
     }, CLOSE_DURATION_MS);

@@ -2,7 +2,6 @@ import type { DetailPageInput, IndexContent } from "../index";
 
 export const siteUrl = "https://owner.example";
 
-/** Planted where the site has private or volatile data; none may reach the output. */
 export const sentinels = {
   resumeBullet: "SENTINEL_RESUME_BULLET",
   logo: "/content/SENTINEL_LOGO.png",

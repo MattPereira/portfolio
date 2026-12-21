@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-/** The shell every content section shares: anchor, heading, page gutter, and divider. Even siblings get the band tint. */
 export function Section({
   id,
   title,
@@ -9,7 +8,6 @@ export function Section({
 }: {
   id: string;
   title: string;
-  /** Sits opposite the heading, e.g. a "See more" link. */
   action?: ReactNode;
   children: ReactNode;
 }) {

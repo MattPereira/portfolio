@@ -1,6 +1,5 @@
 import type { HackathonWin } from "./types";
 
-/** Shown in this order. */
 export const hackathonWins = [
   {
     slug: "fundguys",

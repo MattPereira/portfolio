@@ -46,7 +46,6 @@ async function readme(repo: RepoName) {
 
 const badge = /img\.shields\.io|badge\.fury\.io|badgen\.net|\/badge\.svg|\/actions\/workflows\//;
 
-/** The README's first non-badge image; both variants when it is a light/dark pair. */
 export function findHero(markdown: string, base: string) {
   const images: { light: string; dark?: string }[] = [];
   const pattern = /<picture>([\s\S]*?)<\/picture>|!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)|<img\s[^>]*?src=["']([^"']+)["']/gi;
@@ -181,7 +180,6 @@ type ResourceNode =
   | { __typename: "Commit"; message: string; authoredDate: string; repository: { isPrivate: boolean } }
   | { __typename: "Repository"; isPrivate: boolean };
 
-/** Each stored Code Artifact as GitHub shows it now, for the cutoff and snapshot checks. */
 async function storedArtifacts(entry: Role | Project) {
   const artifacts = (entry.detail?.highlights ?? []).flatMap(({ artifacts }) => artifacts);
   const results = [];
@@ -222,7 +220,6 @@ async function storedArtifacts(entry: Role | Project) {
   return { stored: results, cutoff: dates.sort().at(-1)! };
 }
 
-/** A search qualifier for PRs merged after `cutoff` (an ISO timestamp) up to `to` (inclusive day). */
 function mergedSince(cutoff: string, to: string) {
   return `is:merged merged:${cutoff.replace(/Z$/, "+00:00")}..${to}`;
 }
@@ -277,7 +274,6 @@ interface CommitNode {
   associatedPullRequests: { nodes: { merged: boolean; author: { login: string } | null }[] };
 }
 
-/** The Owner's commits on the default branch that no merged PR by the Owner carries. */
 async function orphanCommits(repo: RepoName, ownerId: string, since?: string) {
   const [owner, name] = repo.split("/");
   const nodes: CommitNode[] = [];
@@ -313,7 +309,6 @@ async function orphanCommits(repo: RepoName, ownerId: string, since?: string) {
     }));
 }
 
-/** Fails unless the repo is public; returns the Owner's user id for commit history. */
 async function publicRepo(repo: RepoName) {
   const [owner, name] = repo.split("/");
   const { user, repository } = await graphql<{ user: { id: string }; repository: { isPrivate: boolean } }>(

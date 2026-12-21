@@ -6,7 +6,6 @@ function link(text: string, url: string): string {
   return `[${text}](${url})`;
 }
 
-/** A Role or Project line: linked to its Markdown Twin when it has a Detail Page, plain text otherwise. */
 function rowLine(name: string, mdUrl: string, hasDetailPage: boolean, rest: string): string {
   return `- ${hasDetailPage ? link(name, mdUrl) : name}: ${rest}`;
 }
@@ -53,7 +52,6 @@ export function renderIndexMarkdown(content: IndexContent, siteUrl: string): str
     ...content.socials.map(({ label, href }) => `- ${link(label, href)}`),
   ].join("\n");
 
-  // Section order and headings mirror the site's nav.
   const blocks = [
     header,
     section("Experience", content.roles.map(role => roleLine(role, siteUrl))),
