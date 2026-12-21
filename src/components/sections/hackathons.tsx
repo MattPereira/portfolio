@@ -15,8 +15,7 @@ export function Hackathons() {
               <ThumbnailMedia
                 thumbnail={win.thumbnail}
                 showOnMobile
-                className="w-full sm:w-40 xl:w-56"
-                sizes="(min-width: 1280px) 224px, (min-width: 640px) 160px, 100vw"
+                width={{ base: "full", sm: 160, xl: 224 }}
               />
             }
             tag={["Hackathon", win.repoName, win.date].filter((part): part is string => part !== null)}

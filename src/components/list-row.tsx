@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { monoLabelClass, secondaryButtonClass } from "@/components/class-names";
 import { cn } from "@/lib/utils";
+import { type MediaWidth, mediaSizes, mediaWidthClass, mediaWidthStyle } from "@/lib/media-width";
 import { RepoThumbnail } from "@/components/repo-thumbnail";
 import type { Logo, Thumbnail } from "@/content/types";
 
@@ -92,21 +93,24 @@ export function ListRow({ media, tag, title, description, link, extra, mobileLay
 
 export function LogoMedia({
   logo,
-  className = "size-12 p-1.5 sm:size-16 sm:p-2",
-  sizes = "(min-width: 640px) 64px, 48px",
+  width = { base: 48, sm: 64 },
+  className = "p-1.5 sm:p-2",
 }: {
   logo: Logo;
+  width?: MediaWidth;
   className?: string;
-  sizes?: string;
 }) {
   return (
-    <div className={`flex shrink-0 items-center justify-center rounded-[9px] bg-white ${className}`}>
+    <div
+      className={cn("flex aspect-square shrink-0 items-center justify-center rounded-[9px] bg-white", mediaWidthClass, className)}
+      style={mediaWidthStyle(width)}
+    >
       <Image
         src={logo.src}
         alt={logo.alt}
         width={80}
         height={80}
-        sizes={sizes}
+        sizes={mediaSizes(width)}
         className="size-full object-contain"
         style={{ scale: logo.opticalScale }}
       />
@@ -116,21 +120,22 @@ export function LogoMedia({
 
 export function ThumbnailMedia({
   thumbnail,
-  className = "w-36",
-  sizes = "144px",
+  width = { base: 144 },
   showOnMobile = false,
 }: {
   thumbnail: Thumbnail | null;
-  className?: string;
-  sizes?: string;
+  width?: MediaWidth;
   showOnMobile?: boolean;
 }) {
   return (
-    <div className={`relative ${showOnMobile ? "" : "hidden sm:block"} aspect-video shrink-0 overflow-hidden rounded-[9px] border bg-muted ${className}`}>
+    <div
+      className={cn("relative aspect-video shrink-0 overflow-hidden rounded-[9px] border bg-muted", !showOnMobile && "hidden sm:block", mediaWidthClass)}
+      style={mediaWidthStyle(width)}
+    >
       {thumbnail !== null && (
         <RepoThumbnail
           thumbnail={thumbnail}
-          sizes={sizes}
+          sizes={mediaSizes(width)}
           className={thumbnail.light.endsWith(".svg") ? "object-contain p-3" : "object-cover"}
         />
       )}
