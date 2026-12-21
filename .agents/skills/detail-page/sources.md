@@ -8,7 +8,7 @@ Both scripts print JSON. If either fails (no token, rate limit, private repo, ne
 
 After a Resume edit, run `pnpm --silent resume drift` first. It lists every stale entry, not just the target, so tell the Owner which other entries need a run.
 
-Run `pnpm --silent resume role <slug>` or `pnpm --silent resume project <slug>`. For an entry with no file yet, pass the Resume's employer or Project name instead; `pnpm --silent resume` lists them all. A Project absent from the Resume returns empty `bullets`.
+Run `pnpm --silent resume role <slug>` or `pnpm --silent resume project <slug>`. An employer or Project name works too; `pnpm --silent resume` lists them all. An entry absent from the Resume returns empty `bullets`.
 
 Use the returned `bullets` verbatim for `resumeBullets`; Markdown links are preserved. On a re-run the output adds `resumeDiff`; see [re-run.md](re-run.md).
 

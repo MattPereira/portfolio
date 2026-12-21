@@ -1,20 +1,20 @@
 ---
 name: resume-bullet
-description: Propose Candidate Bullets for one Role or Project on the Resume, drawn from its Highlights and Code Artifacts.
+description: Propose Candidate Bullets for one Role or Project on the Resume, drawn from its Highlights and Code Artifacts, and write the picked one into the Resume.
 disable-model-invocation: true
 ---
 
 # Resume Bullet
 
-Proposes new Resume Bullets for one Role or Project, for the Owner to paste into the Resume by hand. Read `GLOSSARY.md` first; this skill speaks its language (Role, Project, Resume Bullet, Candidate Bullet, Highlight, Code Artifact).
+Proposes new Resume Bullets for one Role or Project and writes the ones the Owner picks into the Resume, `src/content/resume.ts`. Read `GLOSSARY.md` first; this skill speaks its language (Role, Project, Resume Bullet, Candidate Bullet, Highlight, Code Artifact).
 
-The run writes nothing: the Resume is hand-edited in Google Docs (ADR 0001), and every output is chat.
+The run's only write is step 6; everything before it is chat.
 
 ## 1. Resolve the target
 
 The argument names one Role (employer or slug) or one Project (name or slug). Find its file in `src/content/roles/` or `src/content/projects/`; ask the Owner only when the argument matches none or several. A Role with no file stops the run: tell the Owner to run `/detail-page` for it first, since the `github` script needs the file.
 
-Completion: the target's kind, and its file path or (Project only) its `owner/repo` from the Resume heading.
+Completion: the target's kind and its file path.
 
 ## 2. Gather the sources
 
@@ -53,6 +53,14 @@ Completion: 3–5 ranked Candidate Bullets, each inside the length range.
 
 ## 5. Revise
 
-Take the Owner's rewrites, shortenings and new angles, holding every rule in step 4, until the Owner picks one or more. Show the picked lines verbatim, ready to paste. Close by reminding the Owner: after the Resume edit, `pnpm --silent resume drift`, then `/detail-page` for each stale entry.
+Take the Owner's rewrites, shortenings and new angles, holding every rule in step 4, until the Owner picks one or more, and where each goes in the entry's list (default: appended).
 
-Completion: the Owner has picked, and the final lines are shown.
+Completion: the Owner has picked, and the final lines and their positions are shown.
+
+## 6. Write into the Resume
+
+Add each picked line verbatim to the target's `bullets` in `src/content/resume.ts`, at its picked position. A target with no Resume entry gets one: ask the Owner where it goes in `experience` or `projects`, and, for a Project, which `links` it shows. Resume Bullets are ASCII: straight quotes, a plain hyphen for a dash.
+
+Then run `pnpm --silent resume drift` and hand its stale entries to the Owner for `/detail-page`.
+
+Completion: every picked line is in the Resume, and the drift output is shown.
