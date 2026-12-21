@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,8 +16,6 @@ import { SocialLinks } from "@/components/social-links";
 import { contactUrl, owner, resumeUrl, sections } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-const CLOSE_DURATION_MS = 450;
-
 const linkClassName =
   "flex w-full items-center justify-between py-2 font-heading text-2xl text-left hover:text-muted-foreground dark:hover:text-primary";
 const arrowClassName = "size-5 text-muted-foreground";
@@ -26,19 +24,32 @@ export function MobileNav() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
+  const pendingSectionId = useRef<string | null>(null);
+
   function goToSection(id: string) {
+    pendingSectionId.current = id;
     setOpen(false);
-    setTimeout(() => {
-      const section = document.getElementById(id);
-      if (section === null) router.push(`/#${id}`);
-      else section.scrollIntoView({ behavior: "smooth" });
-    }, CLOSE_DURATION_MS);
+  }
+
+  function scrollToPendingSection(isOpen: boolean) {
+    const id = pendingSectionId.current;
+    if (isOpen || id === null) return;
+    pendingSectionId.current = null;
+    const section = document.getElementById(id);
+    if (section === null) router.push(`/#${id}`);
+    else section.scrollIntoView({ behavior: "smooth" });
   }
 
   const close = () => setOpen(false);
 
   return (
-    <Drawer open={open} onOpenChange={setOpen} swipeDirection="up" showSwipeHandle>
+    <Drawer
+      open={open}
+      onOpenChange={setOpen}
+      onOpenChangeComplete={scrollToPendingSection}
+      swipeDirection="up"
+      showSwipeHandle
+    >
       <DrawerTrigger
         render={<Button variant="ghost" size="icon" aria-label="Open menu" />}
         className="lg:hidden"
