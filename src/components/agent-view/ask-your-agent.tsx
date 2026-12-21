@@ -9,7 +9,7 @@ export function AskYourAgent() {
     <section
       id="ask-your-agent"
       aria-labelledby="ask-your-agent-heading"
-      className="scroll-mt-16 border-t bg-band py-12 lg:py-20 print:hidden"
+      className="scroll-mt-16 border-t py-12 lg:py-20 print:hidden"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:grid-cols-[1fr_auto]">
         <div className="space-y-4">
