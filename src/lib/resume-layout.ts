@@ -18,11 +18,21 @@ function address(url: string): string {
   return `${host.replace(/^www\./, "")}${pathname.replace(/\/$/, "")}`;
 }
 
-const resumeSocialIds = ["email", "github", "linkedin"];
+export type ResumeContact = string | ResumeLink;
 
-export function resumeContacts(socials: { id: string; href: string }[], siteUrl: string): ResumeLink[] {
-  const hrefs = resumeSocialIds.flatMap(id => socials.filter(social => social.id === id).map(({ href }) => href));
-  return [...hrefs, siteUrl].map(url => ({ label: address(url), url }));
+function socialLinks(socials: { id: string; href: string }[], ids: string[]): ResumeLink[] {
+  return ids.flatMap(id => socials.filter(social => social.id === id).map(({ href }) => ({ label: address(href), url: href })));
+}
+
+export function resumeContactLines(
+  location: string,
+  socials: { id: string; href: string }[],
+  siteUrl: string,
+): ResumeContact[][] {
+  return [
+    [location, ...socialLinks(socials, ["email"])],
+    [...socialLinks(socials, ["github", "linkedin"]), { label: address(siteUrl), url: siteUrl }],
+  ];
 }
 
 export function resumeProjectLinks(repo: string, links: ResumeLink[]): ResumeLink[] {

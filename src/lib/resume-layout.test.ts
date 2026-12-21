@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { resumeContacts, resumeProjectLinks, resumeRoleLine } from "@/lib/resume-layout";
+import { resumeContactLines, resumeProjectLinks, resumeRoleLine } from "@/lib/resume-layout";
 
-describe("resumeContacts", () => {
-  it("shows email, GitHub, LinkedIn then the site, each address as its text, leaving out other socials", () => {
+describe("resumeContactLines", () => {
+  it("puts location and email on the first line, then GitHub, LinkedIn and the site, leaving out other socials", () => {
     expect(
-      resumeContacts(
+      resumeContactLines(
+        "Springfield",
         [
           { id: "github", href: "https://github.com/owner" },
           { id: "twitter", href: "https://x.com/owner" },
@@ -15,10 +16,12 @@ describe("resumeContacts", () => {
         "https://owner.example",
       ),
     ).toEqual([
-      { label: "ada@owner.example", url: "mailto:ada@owner.example" },
-      { label: "github.com/owner", url: "https://github.com/owner" },
-      { label: "linkedin.com/in/-ada-", url: "https://www.linkedin.com/in/-ada-/" },
-      { label: "owner.example", url: "https://owner.example" },
+      ["Springfield", { label: "ada@owner.example", url: "mailto:ada@owner.example" }],
+      [
+        { label: "github.com/owner", url: "https://github.com/owner" },
+        { label: "linkedin.com/in/-ada-", url: "https://www.linkedin.com/in/-ada-/" },
+        { label: "owner.example", url: "https://owner.example" },
+      ],
     ]);
   });
 });

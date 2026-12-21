@@ -1,5 +1,5 @@
 import { formatResumeDates } from "@/lib/dates";
-import { resumeContacts, resumeProjectLinks, resumeRoleLine } from "@/lib/resume-layout";
+import { resumeContactLines, resumeProjectLinks, resumeRoleLine } from "@/lib/resume-layout";
 import type { CredentialInput, LinkInput, ResumeExperienceInput, ResumeInput, ResumeProjectInput } from "./types";
 
 export const resumeMarkdownPath = "/resume.md";
@@ -31,7 +31,9 @@ function credentialEntry(credential: CredentialInput): string {
 }
 
 export function renderResumeMarkdown(resume: ResumeInput, siteUrl: string): string {
-  const contacts = [resume.owner.location, ...resumeContacts(resume.socials, siteUrl).map(link)];
+  const contacts = resumeContactLines(resume.owner.location, resume.socials, siteUrl)
+    .flat()
+    .map(contact => (typeof contact === "string" ? contact : link(contact)));
   const blocks = [
     `# ${resume.owner.name} | ${resume.owner.headline}`,
     contacts.join(" | "),

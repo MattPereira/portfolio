@@ -6,7 +6,7 @@ import { resume } from "@/content/resume";
 import { owner, siteUrl, socials } from "@/content/site";
 import { formatResumeDates } from "@/lib/dates";
 import { parseInlineLinks } from "@/lib/inline-links";
-import { resumeContacts, resumeProjectLinks, resumeRoleLine, type ResumeLink } from "@/lib/resume-layout";
+import { resumeContactLines, resumeProjectLinks, resumeRoleLine, type ResumeLink } from "@/lib/resume-layout";
 
 const linkClassName = "underline decoration-foreground/30 underline-offset-2 hover:decoration-primary";
 
@@ -88,14 +88,15 @@ export function Resume() {
         <h1 className="text-[22px]">
           <strong>{owner.name}</strong> | <ResumeText text={owner.headline} />
         </h1>
-        <p>
-          <Separated
-            items={[
-              owner.location,
-              ...resumeContacts(socials, siteUrl).map(link => <ExternalLink key={link.url} link={link} />),
-            ]}
-          />
-        </p>
+        {resumeContactLines(owner.location, socials, siteUrl).map((line, i) => (
+          <p key={i} className="print:whitespace-nowrap">
+            <Separated
+              items={line.map(contact =>
+                typeof contact === "string" ? contact : <ExternalLink key={contact.url} link={contact} />,
+              )}
+            />
+          </p>
+        ))}
       </header>
 
       <p className="mt-3">

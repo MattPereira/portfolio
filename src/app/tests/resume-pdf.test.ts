@@ -3,7 +3,6 @@ import { extractText, getDocumentProxy, getMeta } from "unpdf";
 import { beforeAll, describe, expect, it } from "vitest";
 import { credentials } from "@/content/credentials";
 import { resume } from "@/content/resume";
-import { siteUrl, socials } from "@/content/site";
 import { parseInlineLinks } from "@/lib/inline-links";
 import { markdownTwinHash, markdownTwinHashKey } from "@/lib/resume-pdf-stamp";
 
@@ -43,11 +42,11 @@ describe("the committed /resume.pdf", () => {
     expect(lines).toContain(heading);
   });
 
-  it("shows the email address and site URL as text in the contact line", () => {
-    const contactLines = lines.slice(1, 3).join(" ");
-    const email = socials.find(({ id }) => id === "email")!.href.replace(/^mailto:/, "");
-    expect(contactLines).toContain(email);
-    expect(contactLines).toContain(new URL(siteUrl).host);
+  it("extracts the contact block as two lines: location and email, then GitHub, LinkedIn and the site", () => {
+    expect(lines.slice(1, 3)).toEqual([
+      "San Francisco, CA | mattpereira.dev@gmail.com",
+      "github.com/MattPereira | linkedin.com/in/-matt-pereira- | matt-pereira.vercel.app",
+    ]);
   });
 
   it("contains every Resume Bullet unbroken", () => {
