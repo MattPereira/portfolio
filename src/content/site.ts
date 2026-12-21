@@ -1,5 +1,7 @@
+export type SectionId = "experience" | "projects" | "videos" | "hackathons" | "education";
+
 export interface SectionLink {
-  id: string;
+  id: SectionId;
   label: string;
 }
 

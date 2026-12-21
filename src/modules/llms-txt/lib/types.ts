@@ -69,7 +69,15 @@ export interface CredentialInput extends DateRangeInput {
   url: string | null;
 }
 
+export type SectionId = "experience" | "projects" | "videos" | "hackathons" | "education";
+
+export interface SectionInput {
+  id: SectionId;
+  label: string;
+}
+
 export interface IndexContent {
+  sections: SectionInput[];
   owner: { name: string; headline: string; tagline: string };
   socials: { label: string; href: string }[];
   resumeUrl: string;

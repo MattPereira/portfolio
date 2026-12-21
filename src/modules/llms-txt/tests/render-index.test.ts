@@ -38,6 +38,14 @@ describe("renderIndex invariants", () => {
     expect(output).toContain("- Developer | Initech: Maintained TPS reports.");
   });
 
+  it("renders sections in the order and with the labels it is given", () => {
+    const reordered = renderIndex(
+      { ...content, sections: [{ id: "education", label: "School" }, { id: "experience", label: "Work" }] },
+      siteUrl,
+    );
+    expect([...reordered.matchAll(/^## (.*)$/gm)].map(([, heading]) => heading)).toEqual(["School", "Work", "Optional"]);
+  });
+
   it("starts with the H1, so there is no front matter", () => {
     expect(output.startsWith("# Ada Owner\n")).toBe(true);
   });
