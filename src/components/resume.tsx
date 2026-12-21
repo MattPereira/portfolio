@@ -32,7 +32,7 @@ function ExternalLink({ link }: { link: ResumeLink }) {
         <ResumeText text={link.label} />
       ) : (
         <>
-          <span className="screen:hidden">
+          <span className="print:text-[9.5pt] screen:hidden">
             <ResumeText text={link.label} />
           </span>
           <span className="hidden screen:inline">{link.screenLabel}</span>
