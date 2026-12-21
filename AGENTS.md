@@ -6,7 +6,7 @@ Modules are deep modules: see [src/modules/README.md](./src/modules/README.md) b
 
 ## Coding standards
 
-See [CODING_STANDARDS.md](./CODING_STANDARDS.md). No code comments: `pnpm lint` (oxlint) fails on them.
+See [CODING_STANDARDS.md](./CODING_STANDARDS.md). No code comments: `pnpm lint` (oxlint) fails on them. A husky pre-commit hook runs `oxlint --fix` on staged files via lint-staged.
 
 ## End-to-end tests
 
