@@ -20,8 +20,9 @@ export const openCaddie = {
     links: [
       { label: "opencaddie.app", url: "https://opencaddie.app" },
       { label: "GitHub", url: "https://github.com/MattPereira/open-caddie" },
+      { label: "First version", url: "https://github.com/MattPereira/contra-costa-golf-club" },
     ],
-    lede: "Golf scorekeeping platform covering match play, skins and tournaments, where clubs run seasons on their own points rules. Scorecard photos become course data and round scores through AI, with an eval harness measuring each model. Agent workflows triage issues, implement them and review the PRs.",
+    lede: "Golf scorekeeping platform a club of about 40 has used since late 2022, rebuilt in 2026. Covers match play, skins, tournaments and club seasons. AI turns scorecard photos into scores, with an eval harness measuring each model. Agent workflows triage issues, implement them and review the PRs.",
     stack: [
       "TypeScript",
       "Next.js",
@@ -29,6 +30,7 @@ export const openCaddie = {
       "PostgreSQL",
       "Drizzle",
       "Vercel AI SDK",
+      "Langfuse",
       "Tailwind CSS",
       "Vitest",
       "Playwright",
@@ -156,13 +158,13 @@ export const openCaddie = {
       },
       {
         heading: "Agent software factory on GitHub Actions",
-        body: "Adapted a software factory of GitHub Actions agent workflows to the app. Labels route issues through three agents: explore triages and closes duplicates, implement opens a draft PR, and review commits fixes and posts a verdict.",
+        body: "Adapted a software factory of GitHub Actions agent workflows to the app. Labels route issues through three agents: explore triages, implement opens a draft PR, and review commits fixes and posts a verdict. Traces every agent run in Langfuse to see what it did and what it cost.",
         artifacts: [
           {
             kind: "pr",
-            title: "Add the explore agent workflow",
+            title: "Send each Remote Agent Run's traces to Langfuse Cloud",
             repo,
-            url: "https://github.com/MattPereira/open-caddie/pull/213",
+            url: "https://github.com/MattPereira/open-caddie/pull/578",
           },
           {
             kind: "pr",
