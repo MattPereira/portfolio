@@ -116,7 +116,7 @@ function ResumeRail() {
 
 function ResumeSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section id={title.toLowerCase()} className="mt-4 screen:mt-10 screen:scroll-mt-24">
+    <section id={title.toLowerCase()} className="mt-3 screen:mt-10 screen:scroll-mt-24">
       <h2 className="border-b border-foreground/40 pb-0.5 print:border-accent text-[15px] font-bold uppercase screen:font-heading screen:border-border screen:pb-2 screen:text-2xl screen:normal-case">
         {title}
       </h2>
@@ -131,7 +131,7 @@ function Entry({ heading, dated = false, bullets }: { heading: ResumeLinePart[];
   const metaClassName = "screen:text-[15px] screen:font-normal screen:text-muted-foreground";
   return (
     <div>
-      <h3 className="font-semibold print:flex print:items-baseline print:justify-between print:gap-4 screen:flex screen:flex-wrap screen:items-baseline">
+      <h3 className="font-semibold print:flex print:text-[10.5pt] print:items-baseline print:justify-between print:gap-4 screen:flex screen:flex-wrap screen:items-baseline">
         <span className="screen:flex screen:flex-wrap screen:items-baseline screen:gap-x-2 screen:max-sm:contents">
           <span className="screen:text-lg screen:leading-snug screen:max-sm:basis-full">
             <Separated parts={[title]} />
@@ -145,7 +145,7 @@ function Entry({ heading, dated = false, bullets }: { heading: ResumeLinePart[];
           </span>
         </span>
         {dates !== undefined && (
-          <span className={`${metaClassName} print:shrink-0 screen:max-sm:ml-1 screen:sm:ml-auto`}>
+          <span className={`${metaClassName} print:shrink-0 print:text-[9.5pt] print:font-normal screen:max-sm:ml-1 screen:sm:ml-auto`}>
             <span aria-hidden className="hidden screen:max-sm:inline">
               {"· "}
             </span>
@@ -167,7 +167,7 @@ export function Resume() {
             <h1 className="text-[22px] font-bold screen:font-heading screen:text-4xl screen:leading-tight screen:sm:text-5xl">
               {owner.name}
             </h1>
-            <div className="screen:mt-5 screen:space-y-1 screen:text-[15px] screen:text-foreground/70">
+            <div className="screen:mt-5 screen:space-y-1 screen:text-[15px] screen:sm:text-[14px] screen:text-foreground/70">
               {resumeContactLines(owner.location, socials, siteUrl).map((line, i) => (
                 <p key={i} className="print:whitespace-nowrap print:text-[8.75pt] screen:max-sm:flex screen:max-sm:flex-col screen:max-sm:gap-1">
                   <Separated
