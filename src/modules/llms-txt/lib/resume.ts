@@ -31,7 +31,7 @@ function credentialEntry(credential: CredentialInput): string {
 }
 
 export function renderResumeMarkdown(resume: ResumeInput, siteUrl: string): string {
-  const contacts = [...resumeContacts(resume.socials, siteUrl).map(link), resume.owner.location];
+  const contacts = [resume.owner.location, ...resumeContacts(resume.socials, siteUrl).map(link)];
   const blocks = [
     `# ${resume.owner.name} | ${resume.owner.headline}`,
     contacts.join(" | "),

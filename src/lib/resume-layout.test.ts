@@ -2,20 +2,22 @@ import { describe, expect, it } from "vitest";
 import { resumeContacts, resumeProjectLinks, resumeRoleLine } from "@/lib/resume-layout";
 
 describe("resumeContacts", () => {
-  it("shows each contact's address as its text, then the site", () => {
+  it("shows email, GitHub, LinkedIn then the site, each address as its text, leaving out other socials", () => {
     expect(
       resumeContacts(
         [
-          { href: "https://github.com/owner" },
-          { href: "https://www.linkedin.com/in/-ada-/" },
-          { href: "mailto:ada@owner.example" },
+          { id: "github", href: "https://github.com/owner" },
+          { id: "twitter", href: "https://x.com/owner" },
+          { id: "telegram", href: "https://t.me/owner" },
+          { id: "linkedin", href: "https://www.linkedin.com/in/-ada-/" },
+          { id: "email", href: "mailto:ada@owner.example" },
         ],
         "https://owner.example",
       ),
     ).toEqual([
+      { label: "ada@owner.example", url: "mailto:ada@owner.example" },
       { label: "github.com/owner", url: "https://github.com/owner" },
       { label: "linkedin.com/in/-ada-", url: "https://www.linkedin.com/in/-ada-/" },
-      { label: "ada@owner.example", url: "mailto:ada@owner.example" },
       { label: "owner.example", url: "https://owner.example" },
     ]);
   });

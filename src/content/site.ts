@@ -21,7 +21,7 @@ export const owner = {
   tagline:
     "Full stack developer focused on code quality, tight feedback loops, and automating the path from idea to production.",
   photo: "/pfp.png",
-  location: "San Francisco (UTC-7)",
+  location: "San Francisco, CA",
 } as const;
 
 export const resumeUrl = "/resume";

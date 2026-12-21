@@ -91,8 +91,8 @@ export function Resume() {
         <p>
           <Separated
             items={[
-              ...resumeContacts(socials, siteUrl).map(link => <ExternalLink key={link.url} link={link} />),
               owner.location,
+              ...resumeContacts(socials, siteUrl).map(link => <ExternalLink key={link.url} link={link} />),
             ]}
           />
         </p>
