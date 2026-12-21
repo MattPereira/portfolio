@@ -1,8 +1,3 @@
-/**
- * Hand-written site content, seeded from the resume document.
- * Deliberately static: no runtime fetching, no environment variables.
- */
-
 export interface SectionLink {
   id: string;
   label: string;
@@ -47,13 +42,10 @@ export const socials: SocialLink[] = [
 export const contactUrl = socials.find(({ id }) => id === "telegram")!.href;
 
 export const siteMetadata = {
-  /** Browser tab title: name only, so it stays readable in a narrow tab. */
   title: owner.name,
-  /** Longer title for link previews, where there is room for the role. */
   socialTitle: `${owner.name} | ${owner.headline}`,
   description: owner.tagline,
   socialImage: { url: "/thumbnail.png", width: 1200, height: 630, alt: owner.name },
-  /** Favicons. A page that sets its own `icons` replaces the layout's, so it must spread these back in. */
   favicons: [
     { url: "/favicon.svg", type: "image/svg+xml" },
     { url: "/favicon.png", sizes: "256x256", type: "image/png" },

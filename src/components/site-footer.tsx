@@ -6,7 +6,6 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto border-t py-6">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between">
-        {/* The year is fixed at build time; the site is rebuilt often enough for that to hold. */}
         <p className={monoLabelClass}>
           © {new Date().getFullYear()} {owner.name}
         </p>

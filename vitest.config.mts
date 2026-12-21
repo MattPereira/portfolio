@@ -7,7 +7,6 @@ export default defineConfig({
   },
   test: {
     projects: [
-      // Vitest 4's default exclude is only node_modules/.git, so e2e/ must be excluded explicitly.
       {
         extends: true,
         test: { name: "unit", exclude: ["**/node_modules/**", "e2e/**"], setupFiles: ["vitest.setup.ts"] },

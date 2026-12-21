@@ -33,7 +33,7 @@ A read-only copy of the Resume saved at a moment the Owner chose. History only: 
 _Avoid_: Version, backup, revision
 
 **Resume Bullet**:
-One line of the Resume listed under a Role, Project, or Credential. Under a Role or Project it seeds at most one Highlight; under a Credential it is shown verbatim.
+One line of the Resume listed under a Role, Project, or Credential. Under a Role or Project it seeds at most one Highlight; under a Credential it is shown verbatim. A Role or Project with a Detail Page stores its Resume Bullets as of its last generation, including ones dropped for lack of a public Code Artifact, so a re-run doesn't propose a Resume Bullet the Owner declined again.
 _Avoid_: Bullet (unqualified), point
 
 **Candidate Bullet**:
@@ -41,7 +41,7 @@ A proposed Resume Bullet for a Role or Project, backed by a Highlight or Code Ar
 _Avoid_: Suggestion, draft bullet
 
 **Code Artifact**:
-A public repo, PR, or commit by the Owner that backs a claim in the portfolio. The highest rung of the Fidelity Ladder.
+A public repo, PR, or commit by the Owner that backs a claim in the portfolio. The portfolio stores its title as of authoring time. The highest rung of the Fidelity Ladder.
 _Avoid_: Contribution, link
 
 **Fidelity Ladder**:

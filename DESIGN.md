@@ -148,15 +148,19 @@ Sections and panels use subtle layers. Background, bands, borders, and inset pan
 
 ## Shapes
 
-Controls, logo tiles, and Thumbnail frames use 9px corners. Shared list panels and the square portrait use 13px corners. The mobile drawer rounds its bottom corners at 12.6px. Logos sit inside white tiles in both themes. Thumbnail frames use a 16:9 aspect ratio, with raster media generally cropped to fill and SVG wordmarks fitted whole in list rows.
+Controls, logo tiles, and Thumbnail frames use 9px corners. Shared list panels and the square portrait use 13px corners. The mobile drawer rounds its bottom corners at 12.6px. Logos sit inside white tiles in both themes. A logo's `opticalScale` enlarges a rotated mark, whose bounding box is larger than its visible body, so it doesn't look smaller than square marks beside it. Thumbnail frames use a 16:9 aspect ratio, with raster media generally cropped to fill and SVG wordmarks fitted whole in list rows.
+
+The Projects Section is the exception: it frames Thumbnails at 1200×630, the size they are authored at (2x), and crops anything else to that frame. Video Thumbnails are YouTube hqdefault frames, 4:3 (480×360) with letterbox bars, which the 16:9 cover crop removes.
+
+A Repo README Hero is often a wordmark drawn for one background that disappears on the other, so when the README ships a light/dark `<picture>`, both variants are kept; otherwise both point to the one image. Both render, and CSS shows the one for the theme: the theme is only known in the browser, and rows are server-rendered.
 
 ## Components
 
 Controls and rows are quiet and restrained.
 
 - **Actions.** The filled primary action and outlined secondary action share a 46px height and 20px horizontal padding. Primary hover deepens the gold. Secondary hover strengthens the outline and adds the theme hover tint. Square social links use the same height. Ghost header controls use a 32px square with a subtle hover fill.
-- **Navigation.** The sticky 64px header uses 24px bold links. Hover shifts to muted text in light mode and gold in dark mode. The mobile drawer opens from the top and groups Section links, Resume, contact, and socials.
-- **List panels.** One rounded border surrounds the section’s rows. Dividers separate items. Linked rows tint on hover, underline the title, and show an inset gold keyboard outline. Internal links show Details at 640px and up and a right arrow below it. External links show an up-right arrow.
+- **Navigation.** The sticky 64px header uses 24px bold links. Hover shifts to muted text in light mode and gold in dark mode, because gold text is about 1.6:1 on the light background. The theme toggle hovers like the links, with no fill. Its sun and moon icons both render on the server and CSS shows one, so the right icon never waits on hydration. The mobile drawer opens from the top and groups Section links, Resume, contact, and socials. Its socials leave out Telegram, which the Message me button already links to.
+- **List panels.** One rounded border surrounds the section’s rows. Dividers separate items. Linked rows tint on hover, underline the title, and show an inset gold keyboard outline. Internal links show Details at 640px and up and a right arrow below it. Details is styled as a button but is not a link, since the whole row already is. External links show an up-right arrow. On a stacked row the arrow pins to the top right beside the media, not below the text.
 - **Proof Links.** Compact outlined links are 32px high, use 12px labels, and pair text with a small up-right arrow. Their visible focus outline sits outside the border.
 - **Code Artifact rows.** A compact bordered row leads with an uppercase mono kind badge. The title truncates as needed, repository metadata appears from 640px, and an up-right arrow ends the row. Hover strengthens the border and underlines the title.
 

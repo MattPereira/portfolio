@@ -24,4 +24,4 @@ Enforced by dependency-cruiser (`.dependency-cruiser.cjs`); run `pnpm lint:bound
 3. **Tests through the entry points**: files in `<module>/tests/` import entry points and their own fixtures, never `lib/` (not even their own). Stub the outside world (e.g. `fetch`) rather than reaching for internals.
 4. **No cycles.**
 
-**Layering**: modules may not import `src/app`, `src/components`, or `src/content`.
+**Layering**: modules may not import `src/app`, `src/components`, or `src/content`. A module that needs content declares its own types for it (e.g. `llms-txt/lib/types.ts`), structurally compatible with `src/content/types.ts`. It declares only the fields its output may show, so it can't read private or volatile ones. A helper in `src/lib` that modules share takes plain values, not `@/content/types` (e.g. `src/lib/dates.ts`).

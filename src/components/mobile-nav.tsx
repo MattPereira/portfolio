@@ -83,7 +83,6 @@ export function MobileNav() {
           >
             Message me
           </a>
-          {/* Telegram is already the Message me button. */}
           <SocialLinks exclude={["telegram"]} iconClassName="size-6" linkClassName={socialIconButtonClass} />
         </div>
       </DrawerContent>

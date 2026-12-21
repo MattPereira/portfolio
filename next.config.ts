@@ -6,8 +6,6 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   async rewrites() {
     return {
-      // beforeFiles, not the array form (afterFiles): `Accept` negotiation on `/` must run before the static
-      // page is served, and `.md` rules must precede it so `/roles/x.md` isn't read as slug `x.md`.
       beforeFiles: [
         { source: "/roles/:slug.md", destination: "/md/roles/:slug" },
         { source: "/projects/:slug.md", destination: "/md/projects/:slug" },

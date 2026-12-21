@@ -3,7 +3,6 @@ import type { SocialId } from "@/content/site";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-// Brand marks are inline so they inherit currentColor; lucide ships no brand icons.
 function GithubIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>

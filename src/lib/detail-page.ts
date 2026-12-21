@@ -27,7 +27,6 @@ export interface DetailPageRouteProps {
 export function detailPageDiscovery(kind: "role" | "project", slug: string): Pick<Metadata, "alternates" | "icons"> {
   return {
     alternates: { types: { "text/markdown": markdownTwinPath(kind, slug) } },
-    // Metadata has no `<link>` field besides icons; `rel` overrides icons' default `rel="icon"`.
     icons: {
       icon: [...siteMetadata.favicons],
       other: [{ rel: "describedby", url: "/llms.txt", type: "text/plain" }],

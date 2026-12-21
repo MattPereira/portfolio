@@ -20,8 +20,7 @@ function resumeContactDetails(): string[] {
   return [email, location];
 }
 
-// Live content changes, so assert invariants only, never a snapshot.
-describe("llms.txt from live content", () => {
+describe("llms.txt from live content: invariants only, since content changes", () => {
   const output = llmsIndex();
 
   it("links a .md for exactly the Roles and Projects with a Detail Page", () => {
