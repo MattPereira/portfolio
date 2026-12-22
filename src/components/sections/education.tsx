@@ -1,28 +1,27 @@
-import { ListPanel, ListRow, LogoMedia } from "@/components/list-row";
+import { DatedRow } from "@/components/dated-row";
+import { ListPanel } from "@/components/list-row";
 import { Section } from "@/components/section";
 import { credentials } from "@/content/credentials";
-import { formatDates } from "@/lib/dates";
 
 export function Education() {
   return (
     <Section id="education" title="Education">
       <ListPanel>
         {credentials.map(credential => (
-          <ListRow
-            mobileLayout="header"
+          <DatedRow
             key={credential.slug}
-            media={<LogoMedia logo={credential.logo} />}
-            tag={[credential.institution, formatDates(credential)]}
+            logo={credential.logo}
             title={credential.title}
-            extra={
-              <ul className="text-[15px] text-foreground/70">
-                {credential.bullets.map(bullet => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            }
+            organization={credential.institution}
+            dates={credential}
             link={credential.url === null ? undefined : { href: credential.url, external: true }}
-          />
+          >
+            <ul className="space-y-1 lg:space-y-0">
+              {credential.bullets.map(bullet => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </DatedRow>
         ))}
       </ListPanel>
     </Section>
