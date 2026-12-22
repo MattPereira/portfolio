@@ -38,9 +38,7 @@ function TriggerContent({ variant }: { variant: TriggerVariant }) {
   return (
     <>
       <AgentIcon className="size-4" />
-      <span>
-        Ask your agent<span className="hidden sm:inline"> about me</span>
-      </span>
+      <span>Ask your agent</span>
       <ChevronDown className="size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-popup-open:rotate-180 motion-reduce:transition-none" />
     </>
   );
