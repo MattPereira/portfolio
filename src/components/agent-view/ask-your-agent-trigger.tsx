@@ -2,9 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 import { Popover } from "@base-ui/react/popover";
-import { Bot, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { AgentIcon } from "@/components/agent-view/agent-icon";
 import { AgentPromptActions, AgentPromptText } from "@/components/agent-view/agent-prompt-actions";
-import { secondaryButtonClass } from "@/components/class-names";
+import { socialIconButtonClass } from "@/components/class-names";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
 
@@ -14,12 +15,6 @@ const focusClass = "cursor-pointer focus-visible:outline-2 focus-visible:outline
 
 const triggers = {
   strip: {
-    label: (
-      <>
-        Ask your agent<span className="hidden sm:inline"> about me</span>
-      </>
-    ),
-    chevron: true,
     align: "end",
     className: cn(
       "group inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-foreground/20 pr-2 pl-2.5 text-[13px] font-medium whitespace-nowrap transition-colors hover:border-foreground/40 hover:bg-secondary data-popup-open:border-foreground/40 data-popup-open:bg-secondary",
@@ -27,12 +22,10 @@ const triggers = {
     ),
   },
   hero: {
-    label: "Ask your agent",
-    chevron: false,
     align: "start",
     className: cn(
-      secondaryButtonClass,
-      "group w-full max-w-xs justify-center whitespace-nowrap data-popup-open:border-foreground/40 data-popup-open:bg-secondary sm:w-auto",
+      socialIconButtonClass,
+      "inline-flex shrink-0 items-center justify-center transition-colors data-popup-open:border-foreground/40 data-popup-open:bg-secondary data-popup-open:text-foreground",
       focusClass,
     ),
   },
@@ -41,15 +34,21 @@ const triggers = {
 type TriggerVariant = keyof typeof triggers;
 
 function TriggerContent({ variant }: { variant: TriggerVariant }) {
+  if (variant === "hero") return <AgentIcon className="size-6" />;
   return (
     <>
-      <Bot className={variant === "hero" ? "size-5" : "size-4"} />
-      <span>{triggers[variant].label}</span>
-      {triggers[variant].chevron && (
-        <ChevronDown className="size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-popup-open:rotate-180 motion-reduce:transition-none" />
-      )}
+      <AgentIcon className="size-4" />
+      <span>
+        Ask your agent<span className="hidden sm:inline"> about me</span>
+      </span>
+      <ChevronDown className="size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-popup-open:rotate-180 motion-reduce:transition-none" />
     </>
   );
+}
+
+function triggerProps(variant: TriggerVariant) {
+  const { className } = triggers[variant];
+  return variant === "hero" ? { className, title, "aria-label": title } : { className };
 }
 
 const wideQuery = "(min-width: 640px)";
@@ -75,7 +74,7 @@ export function AskYourAgentTrigger({ variant }: { variant: TriggerVariant }) {
 function PromptPopover({ variant }: { variant: TriggerVariant }) {
   return (
     <Popover.Root>
-      <Popover.Trigger className={triggers[variant].className}>
+      <Popover.Trigger {...triggerProps(variant)}>
         <TriggerContent variant={variant} />
       </Popover.Trigger>
       <Popover.Portal>
@@ -94,7 +93,7 @@ function PromptPopover({ variant }: { variant: TriggerVariant }) {
 function PromptDrawer({ variant }: { variant: TriggerVariant }) {
   return (
     <Drawer showSwipeHandle>
-      <DrawerTrigger className={triggers[variant].className}>
+      <DrawerTrigger {...triggerProps(variant)}>
         <TriggerContent variant={variant} />
       </DrawerTrigger>
       <DrawerContent>

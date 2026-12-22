@@ -8,7 +8,7 @@ describe("resumeContactLines", () => {
         "Springfield",
         [
           { id: "github", href: "https://github.com/owner" },
-          { id: "twitter", href: "https://x.com/owner" },
+          { id: "x", href: "https://x.com/owner" },
           { id: "telegram", href: "https://t.me/owner" },
           { id: "linkedin", href: "https://www.linkedin.com/in/-ada-/" },
           { id: "email", href: "mailto:ada@owner.example" },
