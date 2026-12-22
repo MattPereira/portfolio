@@ -11,6 +11,7 @@ export const jobSearch: JobSearch = {
     },
     { label: "Location", value: `${owner.location} (Pacific Time)` },
     { label: "Work mode", value: "Remote, hybrid or on-site" },
+    { label: "Work authorization", value: "US, no sponsorship needed" },
     { label: "Open to relocating to", value: "Austin, Houston or Denver" },
     {
       label: "Best achievement",
