@@ -32,8 +32,9 @@ agent-browser get count 'section[id]'
 # What does a Section say?
 agent-browser get text '#projects'
 
-# Does the theme toggle flip the class on <html>?
-agent-browser find role button click --name "Toggle theme"
+# Does the Dark setting flip the class on <html>?
+agent-browser find role button click --name "Display settings"
+agent-browser find role button click --name "Dark"
 agent-browser eval "document.documentElement.classList.contains('dark')"
 
 # The mobile menu: shrink the viewport, open it, read its links.
@@ -65,7 +66,7 @@ the mobile menu's nav share a label, so a CSS selector hits the hidden one
 first and `is visible` says `false` with the menu open. Use `snapshot -i` or
 `find role …` instead.
 
-**Hydration lags the server HTML.** The theme toggle and menu button are in
+**Hydration lags the server HTML.** The settings and menu buttons are in
 the HTML before React attaches their `onClick`, so the first click can be a
 silent no-op. Poll for the click's effect and click again, rather than
 waiting a fixed time.
