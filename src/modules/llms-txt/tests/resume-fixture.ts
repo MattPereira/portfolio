@@ -17,7 +17,7 @@ export const resume: ResumeInput = {
   owner: { name: "Ada Owner", location: "Springfield, IL" },
   socials: [
     { id: "github", href: "https://github.com/owner" },
-    { id: "twitter", href: "https://x.com/owner" },
+    { id: "x", href: "https://x.com/owner" },
     { id: "email", href: "mailto:ada@owner.example" },
   ],
   summary: "Engineer focused on tight feedback loops.",

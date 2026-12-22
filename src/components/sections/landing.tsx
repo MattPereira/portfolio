@@ -40,11 +40,14 @@ export async function Landing() {
             <Link href={resumeUrl} className={cn(primaryButtonClass, "w-full max-w-xs justify-center sm:w-auto")}>
               Resume
             </Link>
-            <AskYourAgentTrigger variant="hero" />
-            <SocialLinks
-              iconClassName="size-6"
-              linkClassName={socialIconButtonClass}
-            />
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
+              <AskYourAgentTrigger variant="hero" />
+              <SocialLinks
+                className="gap-1.5 sm:gap-3"
+                iconClassName="size-6"
+                linkClassName={socialIconButtonClass}
+              />
+            </div>
           </div>
           <dl className="mt-4 grid w-full grid-cols-3 gap-4 border-t border-border pt-8 sm:max-w-xl">
             {stats.map(({ value, label, mobileLabel }) => (
