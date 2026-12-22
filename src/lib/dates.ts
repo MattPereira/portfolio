@@ -5,7 +5,7 @@ export interface DateRange {
   end: string | null;
 }
 
-function formatYearMonth(yearMonth: string): string {
+export function formatYearMonth(yearMonth: string): string {
   const [year, month] = yearMonth.split("-");
   return `${months[Number(month) - 1]} ${year}`;
 }

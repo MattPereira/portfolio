@@ -1,23 +1,24 @@
-import { ListPanel, ListRow, LogoMedia } from "@/components/list-row";
+import { DatedRow } from "@/components/dated-row";
+import { ListPanel } from "@/components/list-row";
 import { Section } from "@/components/section";
 import { roles } from "@/content/roles";
 import { hasDetailPage } from "@/lib/detail-page";
-import { formatDates } from "@/lib/dates";
 
 export function Experience() {
   return (
     <Section id="experience" title="Experience">
       <ListPanel>
         {roles.map(role => (
-          <ListRow
-            mobileLayout="header"
+          <DatedRow
             key={role.slug}
-            media={<LogoMedia logo={role.logo} />}
-            tag={[role.employer, formatDates(role)]}
+            logo={role.logo}
             title={role.title}
-            description={role.summary}
+            organization={role.employer}
+            dates={role}
             link={hasDetailPage(role) ? { href: `/roles/${role.slug}`, external: false } : undefined}
-          />
+          >
+            <p>{role.summary}</p>
+          </DatedRow>
         ))}
       </ListPanel>
     </Section>

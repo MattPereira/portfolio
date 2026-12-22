@@ -10,7 +10,6 @@ export function Hackathons() {
         {hackathonWins.map(win => (
           <ListRow
             key={win.slug}
-            mobileLayout="stack"
             media={
               <ThumbnailMedia
                 thumbnail={win.thumbnail}
