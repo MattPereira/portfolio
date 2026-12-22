@@ -7,3 +7,6 @@ export const secondaryButtonClass = `${buttonBase} border border-foreground/20 f
 
 export const socialIconButtonClass =
   "size-[46px] rounded-[9px] border border-foreground/20 text-muted-foreground hover:border-foreground/40 hover:bg-secondary hover:text-foreground";
+
+export const linkArrowClass =
+  "size-5 shrink-0 transition-colors dark:group-hover:text-primary";
