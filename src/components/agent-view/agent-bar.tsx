@@ -31,7 +31,7 @@ export function AgentBar() {
             Raw <ArrowUpRight className="size-3.5" />
           </a>
           <div className="max-sm:hidden">
-            <AskYourAgentTrigger variant="strip" />
+            <AskYourAgentTrigger />
           </div>
         </div>
       </div>
