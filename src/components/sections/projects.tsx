@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Star, Users } from "lucide-react";
-import { linkArrowClass, monoLabelClass } from "@/components/class-names";
+import { ArrowUpRight, Star, Users } from "lucide-react";
+import { monoLabelClass } from "@/components/class-names";
 import { DateLabel } from "@/components/date-label";
+import { LinkArrow } from "@/components/link-arrow";
 import { cn } from "@/lib/utils";
 import { RepoThumbnail } from "@/components/repo-thumbnail";
 import { Section } from "@/components/section";
@@ -89,7 +90,7 @@ async function ProjectCard({ project }: { project: Project }) {
             <span className="truncate">{project.repo}</span>
             <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
           </a>
-          {detailHref && <ArrowRight className={linkArrowClass} aria-hidden />}
+          {detailHref && <LinkArrow />}
         </div>
       </div>
     </li>

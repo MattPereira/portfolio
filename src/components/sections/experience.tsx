@@ -15,7 +15,7 @@ export function Experience() {
             title={role.title}
             organization={role.employer}
             dates={role}
-            link={hasDetailPage(role) ? { href: `/roles/${role.slug}`, external: false } : undefined}
+            href={hasDetailPage(role) ? `/roles/${role.slug}` : undefined}
           >
             <p>{role.summary}</p>
           </DatedRow>

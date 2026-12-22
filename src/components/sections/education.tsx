@@ -14,7 +14,7 @@ export function Education() {
             title={credential.title}
             organization={credential.institution}
             dates={credential}
-            link={credential.url === null ? undefined : { href: credential.url, external: true }}
+            organizationHref={credential.url ?? undefined}
           >
             <ul className="space-y-1 lg:space-y-0">
               {credential.bullets.map(bullet => (

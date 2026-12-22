@@ -1,7 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
+import { goldTintClass } from "@/components/class-names";
 import { ListPanel, ListRow, ThumbnailMedia } from "@/components/list-row";
 import { Section } from "@/components/section";
 import { hackathonWins } from "@/content/hackathon-wins";
+import { cn } from "@/lib/utils";
 
 export function Hackathons() {
   return (
@@ -27,9 +28,12 @@ export function Hackathons() {
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-8 items-center gap-1 rounded-[9px] border border-foreground/20 px-2.5 text-xs font-medium transition-colors hover:border-foreground/40 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className={cn(
+                        goldTintClass,
+                        "inline-flex h-8 items-center rounded-[9px] px-3 text-sm font-medium hover:bg-primary dark:hover:bg-primary dark:hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                      )}
                     >
-                      {link.label} <ArrowUpRight className="size-3" />
+                      {link.label}
                     </a>
                   </li>
                 ))}

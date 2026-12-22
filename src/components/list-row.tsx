@@ -11,11 +11,6 @@ export function ListPanel({ children, split = false }: { children: ReactNode; sp
   return <ul className={`${layout} overflow-hidden rounded-[13px] border bg-card`}>{children}</ul>;
 }
 
-export interface RowLink {
-  href: string;
-  external: boolean;
-}
-
 interface ListRowProps {
   media: ReactNode;
   tag: string[];
