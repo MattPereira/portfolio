@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { dmSans, jetbrainsMono, resumePrintFont } from "./fonts";
 import { owner, siteMetadata, siteUrl } from "@/content/site";
-import { AgentStrip } from "@/components/agent-view/agent-strip";
+import { AgentBar } from "@/components/agent-view/agent-bar";
 import { AgentViewSwap } from "@/components/agent-view/agent-view";
 import { AgentViewProvider } from "@/components/agent-view/agent-view-provider";
 import { AskYourAgent } from "@/components/agent-view/ask-your-agent";
@@ -43,8 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto flex w-full max-w-[1456px] flex-1 flex-col px-2 print:max-w-none print:px-0">
             <div className="flex flex-1 flex-col border-x bg-background print:border-0">
               <AgentViewProvider>
-                <AgentStrip />
                 <SiteHeader />
+                <AgentBar />
                 <main className="flex-1">
                   <AgentViewSwap>{children}</AgentViewSwap>
                 </main>

@@ -10,3 +10,6 @@ export const socialIconButtonClass =
 
 export const linkArrowClass =
   "size-5 shrink-0 transition-colors dark:group-hover:text-primary";
+
+export const agentActionClass =
+  "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] border border-foreground/20 px-3 text-xs font-medium transition-colors hover:border-foreground/40 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
