@@ -17,10 +17,10 @@ describe("Agent View", () => {
     }
   });
 
-  it("offers the switch and the agent prompt on every kind of page", async () => {
+  it("offers the display settings and the agent prompt on every kind of page", async () => {
     for (const pathname of ["/", "/resume"]) {
       const html = await (await fetch(`${baseUrl}${pathname}`)).text();
-      expect(html, pathname).toContain("View this page as");
+      expect(html, pathname).toContain('aria-label="Display settings"');
       expect(html, pathname).toContain('id="ask-your-agent"');
     }
   });

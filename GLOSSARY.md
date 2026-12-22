@@ -78,7 +78,7 @@ A Detail Page or the Resume rendered as Markdown for LLMs, served at the page's 
 _Avoid_: Markdown version, .md page
 
 **Agent View**:
-The current page shown as the text an agent would fetch: `/llms.txt` on the home page, the Markdown Twin elsewhere. A reader reaches it with the Human / Agent switch.
+The current page shown as the text an agent would fetch: `/llms.txt` on the home page, the Markdown Twin elsewhere. A reader reaches it with the Human / Agent mode in the settings menu.
 _Avoid_: Raw mode, LLM mode
 
 **Highlight**:

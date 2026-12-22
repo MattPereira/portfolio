@@ -68,7 +68,7 @@ export function MobileNav() {
 
         <nav aria-label="Sections" className="px-4 py-3">
           <ul>
-            {sections.map(({ id, label }) => (
+            {[{ id: "landing", label: "Home" }, ...sections].map(({ id, label }) => (
               <li key={id}>
                 <button type="button" className={linkClassName} onClick={() => goToSection(id)}>
                   {label}

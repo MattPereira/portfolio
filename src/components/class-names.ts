@@ -13,3 +13,6 @@ export const linkArrowClass =
 
 export const agentActionClass =
   "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] border border-foreground/20 px-3 text-xs font-medium transition-colors hover:border-foreground/40 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
+
+export const popoverClass =
+  "origin-(--transform-origin) rounded-[13px] border bg-popover p-4 text-popover-foreground shadow-[0_16px_40px_-16px_rgb(0_0_0/0.28)] outline-none transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none print:hidden";
