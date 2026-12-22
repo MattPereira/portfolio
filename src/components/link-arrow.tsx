@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { goldTintClass } from "@/components/class-names";
+import { compactOutlineClass } from "@/components/class-names";
 import { cn } from "@/lib/utils";
 
 export function LinkArrow({ className }: { className?: string }) {
@@ -7,8 +7,8 @@ export function LinkArrow({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        goldTintClass,
-        "inline-flex size-8 shrink-0 items-center justify-center rounded-[9px] group-hover:bg-primary dark:group-hover:bg-primary dark:group-hover:text-primary-foreground",
+        compactOutlineClass,
+        "inline-flex size-8 shrink-0 items-center justify-center group-hover:border-foreground/40 dark:group-hover:text-primary",
         className,
       )}
     >

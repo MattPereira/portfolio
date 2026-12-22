@@ -14,4 +14,4 @@ export const agentActionClass =
 export const popoverClass =
   "origin-(--transform-origin) rounded-[13px] border bg-popover p-4 text-popover-foreground shadow-[0_16px_40px_-16px_rgb(0_0_0/0.28)] outline-none transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none print:hidden";
 
-export const goldTintClass = "bg-primary/35 transition-colors dark:bg-primary/15 dark:text-primary";
+export const compactOutlineClass = "rounded-[9px] border border-foreground/20 transition-colors";

@@ -1,4 +1,4 @@
-import { goldTintClass } from "@/components/class-names";
+import { compactOutlineClass } from "@/components/class-names";
 import { ListPanel, ListRow, ThumbnailMedia } from "@/components/list-row";
 import { Section } from "@/components/section";
 import { hackathonWins } from "@/content/hackathon-wins";
@@ -29,8 +29,8 @@ export function Hackathons() {
                       target="_blank"
                       rel="noreferrer"
                       className={cn(
-                        goldTintClass,
-                        "inline-flex h-8 items-center rounded-[9px] px-3 text-sm font-medium hover:bg-primary dark:hover:bg-primary dark:hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                        compactOutlineClass,
+                        "inline-flex h-8 items-center px-3 text-sm font-medium hover:border-foreground/40 hover:bg-secondary dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                       )}
                     >
                       {link.label}
