@@ -81,7 +81,7 @@ export function ListRow({ media, tag, title, description, link, extra, mobileLay
         <Link href={link.href} className={linkClass}>
           {content}
           <ArrowRight className={cn(arrowClass, "sm:hidden")} />
-          <span className={cn(secondaryButtonClass, "hidden shrink-0 group-hover:border-foreground/40 sm:inline-flex")}>
+          <span className={cn(secondaryButtonClass, "hidden shrink-0 group-hover:border-foreground/40 dark:group-hover:text-primary sm:inline-flex")}>
             Details
             <ArrowRight className="size-4" />
           </span>

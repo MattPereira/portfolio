@@ -87,7 +87,7 @@ async function ProjectCard({ project }: { project: Project }) {
             <>
               <span
                 aria-hidden
-                className={cn(secondaryButtonClass, "hidden shrink-0 group-hover:border-foreground/40 sm:inline-flex")}
+                className={cn(secondaryButtonClass, "hidden shrink-0 group-hover:border-foreground/40 dark:group-hover:text-primary sm:inline-flex")}
               >
                 Details
                 <ArrowRight className="size-4" />
