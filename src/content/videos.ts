@@ -26,12 +26,4 @@ export const videos = [
     url: "https://www.youtube.com/watch?v=oJAXQCMVdfA&list=PLFKRKS7Isj-LPvafy-qMuRSlnIFYxHNJw",
     thumbnail: "/content/videos/create-custom-amms/thumbnail.jpg",
   },
-  {
-    slug: "create-a-router",
-    title: "Create a Router",
-    description:
-      "Walkthrough of a custom router that manages liquidity positions with hooks and NFTs",
-    url: "https://www.youtube.com/watch?v=pO1ChmSFTaY&list=PLFKRKS7Isj-LPvafy-qMuRSlnIFYxHNJw",
-    thumbnail: "/content/videos/create-a-router/thumbnail.jpg",
-  },
 ] satisfies Video[];
