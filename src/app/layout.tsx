@@ -5,7 +5,7 @@ import { owner, siteMetadata, siteUrl } from "@/content/site";
 import { AgentBar } from "@/components/agent-view/agent-bar";
 import { AgentViewSwap } from "@/components/agent-view/agent-view";
 import { AgentViewProvider } from "@/components/agent-view/agent-view-provider";
-import { AskYourAgent } from "@/components/agent-view/ask-your-agent";
+import { ClosingAskYourAgent } from "@/components/agent-view/closing-ask-your-agent";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <main className="flex-1">
                   <AgentViewSwap>{children}</AgentViewSwap>
                 </main>
-                <AskYourAgent />
+                <ClosingAskYourAgent />
                 <SiteFooter />
               </AgentViewProvider>
             </div>

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { scaffoldBalancerV3 } from "@/content/projects/scaffold-balancer-v3";
 import { roles } from "@/content/roles";
 import { owner, resumeUrl, socials } from "@/content/site";
-import { AskYourAgentTrigger } from "@/components/agent-view/ask-your-agent-trigger";
 import { primaryButtonClass, socialIconButtonClass } from "@/components/class-names";
 import { SocialLinks } from "@/components/social-links";
 import { fetchMergedPullRequestCount, fetchStarCount } from "@/lib/github-counts";
@@ -40,14 +39,11 @@ export async function Landing() {
             <Link href={resumeUrl} className={cn(primaryButtonClass, "w-full max-w-xs justify-center sm:w-auto")}>
               Resume
             </Link>
-            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
-              <AskYourAgentTrigger variant="hero" />
-              <SocialLinks
-                className="gap-1.5 sm:gap-3"
-                iconClassName="size-6"
-                linkClassName={socialIconButtonClass}
-              />
-            </div>
+            <SocialLinks
+              className="gap-1.5 sm:gap-3"
+              iconClassName="size-6"
+              linkClassName={socialIconButtonClass}
+            />
           </div>
           <dl className="mt-4 grid w-full grid-cols-3 gap-4 border-t border-border pt-8 sm:max-w-xl">
             {stats.map(({ value, label, mobileLabel }) => (
