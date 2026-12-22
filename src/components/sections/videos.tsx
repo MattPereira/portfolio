@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { secondaryButtonClass } from "@/components/class-names";
 import { Section } from "@/components/section";
 import { videos, videosPlaylistUrl } from "@/content/videos";
@@ -32,12 +32,15 @@ export function Videos() {
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 224px, 100vw"
                   className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]"
                 />
+                <span
+                  aria-hidden
+                  className="absolute bottom-3 left-3 inline-flex size-10 sm:max-lg:bottom-2 sm:max-lg:left-2 sm:max-lg:size-8 items-center justify-center rounded-[9px] bg-primary text-primary-foreground transition-colors group-hover:bg-accent"
+                >
+                  <Play className="size-5 fill-current sm:max-lg:size-4" />
+                </span>
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="flex items-start justify-between gap-3 text-lg font-bold leading-snug group-hover:underline">
-                  {video.title}
-                  <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden />
-                </h3>
+                <h3 className="text-lg font-bold leading-snug group-hover:underline">{video.title}</h3>
                 <p className="mt-1 line-clamp-2 text-pretty text-[15px] text-foreground/70">{video.description}</p>
               </div>
             </a>
