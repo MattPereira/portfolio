@@ -24,7 +24,7 @@ export const credentials = [
     ],
     start: "2022-01",
     end: "2022-09",
-    url: "https://www.springboard.com/landing/software-engineering-career-track/",
+    url: null,
   },
   {
     slug: "azusa-pacific",
